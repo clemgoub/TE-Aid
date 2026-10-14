@@ -1,0 +1,1042 @@
+{
+  "thresholds": {
+    "contradiction_ceiling": 0.025,
+    "agreeing_kept": 0.94,
+    "a1_lower_bound": 0.85,
+    "a2_median_span": 0.8,
+    "a2_high_span": 0.9,
+    "a2_high_share": 0.6,
+    "a4_cost_ratio": 2.0
+  },
+  "species": [
+    "dmel",
+    "human"
+  ],
+  "sets": {
+    "maverick": {
+      "specificity": {
+        "grid": [
+          {
+            "evalue": 0.001,
+            "floor": 0.0,
+            "drawn": 57,
+            "agree": 56,
+            "contradict": 1,
+            "rate": 0.017543859649122806,
+            "kept": 1.0
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.1,
+            "drawn": 56,
+            "agree": 56,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 1.0
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.2,
+            "drawn": 55,
+            "agree": 55,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9821428571428571
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.3,
+            "drawn": 53,
+            "agree": 53,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9464285714285714
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.4,
+            "drawn": 52,
+            "agree": 52,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9285714285714286
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.5,
+            "drawn": 52,
+            "agree": 52,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9285714285714286
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.6,
+            "drawn": 49,
+            "agree": 49,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.875
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.7,
+            "drawn": 47,
+            "agree": 47,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8392857142857143
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.8,
+            "drawn": 46,
+            "agree": 46,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8214285714285714
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.9,
+            "drawn": 39,
+            "agree": 39,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.6964285714285714
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.0,
+            "drawn": 54,
+            "agree": 54,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.1,
+            "drawn": 54,
+            "agree": 54,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.2,
+            "drawn": 53,
+            "agree": 53,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9814814814814815
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.3,
+            "drawn": 53,
+            "agree": 53,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9814814814814815
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.4,
+            "drawn": 52,
+            "agree": 52,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9629629629629629
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.5,
+            "drawn": 52,
+            "agree": 52,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9629629629629629
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.6,
+            "drawn": 49,
+            "agree": 49,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9074074074074074
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.7,
+            "drawn": 47,
+            "agree": 47,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8703703703703703
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.8,
+            "drawn": 45,
+            "agree": 45,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8333333333333334
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.9,
+            "drawn": 38,
+            "agree": 38,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.7037037037037037
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.0,
+            "drawn": 50,
+            "agree": 50,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.1,
+            "drawn": 50,
+            "agree": 50,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.2,
+            "drawn": 49,
+            "agree": 49,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.98
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.3,
+            "drawn": 49,
+            "agree": 49,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.98
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.4,
+            "drawn": 49,
+            "agree": 49,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.98
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.5,
+            "drawn": 49,
+            "agree": 49,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.98
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.6,
+            "drawn": 48,
+            "agree": 48,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.96
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.7,
+            "drawn": 46,
+            "agree": 46,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.92
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.8,
+            "drawn": 44,
+            "agree": 44,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.88
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.9,
+            "drawn": 38,
+            "agree": 38,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.76
+          }
+        ],
+        "chosen": {
+          "0.001": 0.0,
+          "1e-05": 0.0,
+          "1e-10": 0.0
+        }
+      },
+      "criteria": {
+        "A1": {
+          "regions": 69,
+          "found": 56,
+          "wilson": [
+            0.7038706402339336,
+            0.8864525172150917
+          ],
+          "pass": false
+        },
+        "A2": {
+          "median_span": 1.0,
+          "share_high": 1.0,
+          "pass": true
+        },
+        "A3": {
+          "regions": 69,
+          "missed": 13,
+          "by_group": {
+            "piggyBac": 0,
+            "Maverick": 69,
+            "Crypton": 0,
+            "Penelope": 0
+          },
+          "pass": false
+        },
+        "A4": {
+          "deep_median_s": 293.30949999999996,
+          "default_median_s": 9.871,
+          "timed_on": "timing",
+          "ratio": 29.71426400567318,
+          "pass": true
+        }
+      }
+    },
+    "dmel": {
+      "specificity": {
+        "grid": [
+          {
+            "evalue": 0.001,
+            "floor": 0.0,
+            "drawn": 878,
+            "agree": 778,
+            "contradict": 75,
+            "rate": 0.08792497069167643,
+            "kept": 1.0
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.1,
+            "drawn": 873,
+            "agree": 777,
+            "contradict": 71,
+            "rate": 0.08372641509433962,
+            "kept": 0.9987146529562982
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.2,
+            "drawn": 869,
+            "agree": 777,
+            "contradict": 67,
+            "rate": 0.07938388625592417,
+            "kept": 0.9987146529562982
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.3,
+            "drawn": 858,
+            "agree": 768,
+            "contradict": 66,
+            "rate": 0.07913669064748201,
+            "kept": 0.987146529562982
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.4,
+            "drawn": 844,
+            "agree": 763,
+            "contradict": 57,
+            "rate": 0.06951219512195123,
+            "kept": 0.980719794344473
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.5,
+            "drawn": 832,
+            "agree": 767,
+            "contradict": 42,
+            "rate": 0.0519159456118665,
+            "kept": 0.9858611825192802
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.6,
+            "drawn": 817,
+            "agree": 775,
+            "contradict": 19,
+            "rate": 0.02392947103274559,
+            "kept": 0.9961439588688946
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.7,
+            "drawn": 790,
+            "agree": 768,
+            "contradict": 1,
+            "rate": 0.0013003901170351106,
+            "kept": 0.987146529562982
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.8,
+            "drawn": 740,
+            "agree": 721,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9267352185089974
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.9,
+            "drawn": 648,
+            "agree": 631,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8110539845758354
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.0,
+            "drawn": 832,
+            "agree": 748,
+            "contradict": 64,
+            "rate": 0.07881773399014778,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.1,
+            "drawn": 830,
+            "agree": 747,
+            "contradict": 63,
+            "rate": 0.07777777777777778,
+            "kept": 0.9986631016042781
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.2,
+            "drawn": 830,
+            "agree": 747,
+            "contradict": 63,
+            "rate": 0.07777777777777778,
+            "kept": 0.9986631016042781
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.3,
+            "drawn": 825,
+            "agree": 743,
+            "contradict": 62,
+            "rate": 0.07701863354037267,
+            "kept": 0.9933155080213903
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.4,
+            "drawn": 818,
+            "agree": 742,
+            "contradict": 56,
+            "rate": 0.07017543859649122,
+            "kept": 0.9919786096256684
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.5,
+            "drawn": 809,
+            "agree": 748,
+            "contradict": 41,
+            "rate": 0.051964512040557666,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.6,
+            "drawn": 797,
+            "agree": 758,
+            "contradict": 19,
+            "rate": 0.02445302445302445,
+            "kept": 1.0133689839572193
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.7,
+            "drawn": 775,
+            "agree": 754,
+            "contradict": 1,
+            "rate": 0.0013245033112582781,
+            "kept": 1.0080213903743316
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.8,
+            "drawn": 729,
+            "agree": 710,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9491978609625669
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.9,
+            "drawn": 640,
+            "agree": 623,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8328877005347594
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.0,
+            "drawn": 642,
+            "agree": 591,
+            "contradict": 48,
+            "rate": 0.07511737089201878,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.1,
+            "drawn": 641,
+            "agree": 590,
+            "contradict": 48,
+            "rate": 0.07523510971786834,
+            "kept": 0.9983079526226735
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.2,
+            "drawn": 641,
+            "agree": 590,
+            "contradict": 48,
+            "rate": 0.07523510971786834,
+            "kept": 0.9983079526226735
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.3,
+            "drawn": 640,
+            "agree": 589,
+            "contradict": 48,
+            "rate": 0.07535321821036106,
+            "kept": 0.9966159052453468
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.4,
+            "drawn": 635,
+            "agree": 590,
+            "contradict": 42,
+            "rate": 0.06645569620253164,
+            "kept": 0.9983079526226735
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.5,
+            "drawn": 628,
+            "agree": 595,
+            "contradict": 30,
+            "rate": 0.048,
+            "kept": 1.0067681895093064
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.6,
+            "drawn": 614,
+            "agree": 601,
+            "contradict": 10,
+            "rate": 0.016366612111292964,
+            "kept": 1.0169204737732656
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.7,
+            "drawn": 600,
+            "agree": 596,
+            "contradict": 1,
+            "rate": 0.0016750418760469012,
+            "kept": 1.0084602368866329
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.8,
+            "drawn": 585,
+            "agree": 582,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9847715736040609
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.9,
+            "drawn": 535,
+            "agree": 533,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9018612521150592
+          }
+        ],
+        "chosen": {
+          "0.001": 0.6,
+          "1e-05": 0.6,
+          "1e-10": 0.6
+        }
+      },
+      "criteria": {
+        "A1": {
+          "regions": 504,
+          "found": 252,
+          "wilson": [
+            0.45651354331154426,
+            0.5434864566884557
+          ],
+          "pass": false
+        },
+        "A2": {
+          "median_span": 0.4510493917154101,
+          "share_high": 0.03571428571428571,
+          "pass": false
+        },
+        "A3": {
+          "regions": 3,
+          "missed": 0,
+          "by_group": {
+            "piggyBac": 3,
+            "Maverick": 0,
+            "Crypton": 0,
+            "Penelope": 0
+          },
+          "pass": true
+        },
+        "A4": {
+          "deep_median_s": 293.30949999999996,
+          "default_median_s": 9.871,
+          "timed_on": "timing",
+          "ratio": 29.71426400567318,
+          "pass": true
+        }
+      }
+    },
+    "human": {
+      "specificity": {
+        "grid": [
+          {
+            "evalue": 0.001,
+            "floor": 0.0,
+            "drawn": 831,
+            "agree": 744,
+            "contradict": 30,
+            "rate": 0.03875968992248062,
+            "kept": 1.0
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.1,
+            "drawn": 815,
+            "agree": 742,
+            "contradict": 17,
+            "rate": 0.022397891963109356,
+            "kept": 0.9973118279569892
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.2,
+            "drawn": 781,
+            "agree": 713,
+            "contradict": 12,
+            "rate": 0.016551724137931035,
+            "kept": 0.9583333333333334
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.3,
+            "drawn": 767,
+            "agree": 707,
+            "contradict": 6,
+            "rate": 0.008415147265077139,
+            "kept": 0.9502688172043011
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.4,
+            "drawn": 741,
+            "agree": 685,
+            "contradict": 3,
+            "rate": 0.00436046511627907,
+            "kept": 0.9206989247311828
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.5,
+            "drawn": 700,
+            "agree": 649,
+            "contradict": 2,
+            "rate": 0.0030721966205837174,
+            "kept": 0.8723118279569892
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.6,
+            "drawn": 661,
+            "agree": 615,
+            "contradict": 1,
+            "rate": 0.0016233766233766235,
+            "kept": 0.8266129032258065
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.7,
+            "drawn": 622,
+            "agree": 577,
+            "contradict": 1,
+            "rate": 0.0017301038062283738,
+            "kept": 0.7755376344086021
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.8,
+            "drawn": 595,
+            "agree": 551,
+            "contradict": 1,
+            "rate": 0.0018115942028985507,
+            "kept": 0.7405913978494624
+          },
+          {
+            "evalue": 0.001,
+            "floor": 0.9,
+            "drawn": 530,
+            "agree": 488,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.6559139784946236
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.0,
+            "drawn": 754,
+            "agree": 700,
+            "contradict": 3,
+            "rate": 0.004267425320056899,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.1,
+            "drawn": 752,
+            "agree": 698,
+            "contradict": 3,
+            "rate": 0.0042796005706134095,
+            "kept": 0.9971428571428571
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.2,
+            "drawn": 726,
+            "agree": 672,
+            "contradict": 3,
+            "rate": 0.0044444444444444444,
+            "kept": 0.96
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.3,
+            "drawn": 719,
+            "agree": 669,
+            "contradict": 1,
+            "rate": 0.0014925373134328358,
+            "kept": 0.9557142857142857
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.4,
+            "drawn": 708,
+            "agree": 660,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9428571428571428
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.5,
+            "drawn": 682,
+            "agree": 634,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9057142857142857
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.6,
+            "drawn": 652,
+            "agree": 607,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8671428571428571
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.7,
+            "drawn": 617,
+            "agree": 573,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8185714285714286
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.8,
+            "drawn": 592,
+            "agree": 549,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.7842857142857143
+          },
+          {
+            "evalue": 1e-05,
+            "floor": 0.9,
+            "drawn": 529,
+            "agree": 487,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.6957142857142857
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.0,
+            "drawn": 552,
+            "agree": 509,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 1.0
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.1,
+            "drawn": 551,
+            "agree": 508,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9980353634577603
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.2,
+            "drawn": 551,
+            "agree": 508,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9980353634577603
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.3,
+            "drawn": 551,
+            "agree": 508,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9980353634577603
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.4,
+            "drawn": 551,
+            "agree": 508,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9980353634577603
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.5,
+            "drawn": 548,
+            "agree": 505,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9921414538310412
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.6,
+            "drawn": 542,
+            "agree": 500,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9823182711198428
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.7,
+            "drawn": 535,
+            "agree": 493,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9685658153241651
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.8,
+            "drawn": 524,
+            "agree": 482,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.9469548133595285
+          },
+          {
+            "evalue": 1e-10,
+            "floor": 0.9,
+            "drawn": 490,
+            "agree": 449,
+            "contradict": 0,
+            "rate": 0.0,
+            "kept": 0.8821218074656189
+          }
+        ],
+        "chosen": {
+          "0.001": 0.1,
+          "1e-05": 0.0,
+          "1e-10": 0.0
+        }
+      },
+      "criteria": {
+        "A1": {
+          "regions": 1130,
+          "found": 391,
+          "wilson": [
+            0.3188456807637562,
+            0.3742331026286293
+          ],
+          "pass": false
+        },
+        "A2": {
+          "median_span": 0.44120032441200324,
+          "share_high": 0.0639386189258312,
+          "pass": false
+        },
+        "A3": {
+          "regions": 6,
+          "missed": 2,
+          "by_group": {
+            "piggyBac": 3,
+            "Maverick": 0,
+            "Crypton": 2,
+            "Penelope": 1
+          },
+          "pass": false
+        },
+        "A4": {
+          "deep_median_s": 293.30949999999996,
+          "default_median_s": 9.871,
+          "timed_on": "timing",
+          "ratio": 29.71426400567318,
+          "pass": true
+        }
+      }
+    }
+  },
+  "files": {
+    "shuffled/deep/hits.tsv": "49f4fc1262f3391030dd9b95f30a1c14467819fbcfe44e60a337ab997580af6a",
+    "shuffled/default/hits.tsv": "b0d467f0cc2ee23f09de9a9c221ac771f9e2534b00d97373da8b07086e53b996",
+    "shuffled/nofs/hits.tsv": "b0d467f0cc2ee23f09de9a9c221ac771f9e2534b00d97373da8b07086e53b996",
+    "shuffled/pfam-orf/hits.tsv": "b0d467f0cc2ee23f09de9a9c221ac771f9e2534b00d97373da8b07086e53b996",
+    "shuffled/tier3/hits.tsv": "b0d467f0cc2ee23f09de9a9c221ac771f9e2534b00d97373da8b07086e53b996",
+    "maverick/deep/hits.tsv": "28347658185df5622b54d793d912d91b808c8282a63a4c830dc4a32f03b4a38e",
+    "maverick/default/hits.tsv": "289225b8b5128440423aa05055cb27a4f745368b6e1d1428b10d815629e55963",
+    "maverick/nofs/hits.tsv": "10d88f428b506f07fbe2d0e8a1c422b48fbd0bc4ca7e6d63f790ebaafc950fcc",
+    "maverick/pfam-orf/hits.tsv": "1542637faa53f37bbb3cf42b1f5e16790ebfdeb6b7cc855b8c9d81e5b208c16a",
+    "maverick/tier3/hits.tsv": "dba1e9ad4f83c31741594a60c2f2b5686cb93f3bacb20676fd1e7af678e6e718",
+    "dmel/deep/hits.tsv": "8acb884a59e4ebfe99f3be4291b99350bbba55ea538acb617f2ebbfc10ee3240",
+    "dmel/default/hits.tsv": "f779a45c5282bfdde9d23ca47fe95152a41f92842797dafe297dc58472c710d3",
+    "dmel/nofs/hits.tsv": "ad8f50e8571f6cfa85136634dc543071da5e1b223e1dc77e91dca6a13b733057",
+    "dmel/pfam-orf/hits.tsv": "6ac655f05934896265413e48ecf740c8b176ee7d251d2d1f565ecb3e660af3d8",
+    "dmel/tier3/hits.tsv": "988040c2f3c6a587fcd66d66c71d868e3e65d1d59ba0cf5451cf631bc2e0a8f7",
+    "human/deep/hits.tsv": "6322cda0e8faf543a68295523001a3b5b0a5eff8e68ae8b42780c332304deb19",
+    "human/default/hits.tsv": "7b5b3735f539db840301e5aebc82a7975d1d714eda01a427794eacbd4202a04a",
+    "human/nofs/hits.tsv": "48a731f138fb9c9b0faba5849b860731db344bc896540a8303e65834b3aca56c",
+    "human/pfam-orf/hits.tsv": "4d6bac83bfcb3f12de8aed28c5820da2380db9d3f9a9dbd51aaddcebeccab0d0",
+    "human/tier3/hits.tsv": "2362402065527fba5219379499604c41c7f10b173acc09c63822bf43f5c50e34",
+    "timing/deep/hits.tsv": "8681cee935b5d5ea6b4fe4b01d327f391d05586b881d80567e649187aaebb44f",
+    "timing/default/hits.tsv": "30b6d12b741f6de44f37fb44d99fe3686032b33e3eee39a7c2aed0dc76c759ba"
+  },
+  "question1_joint": {
+    "species": [
+      "dmel",
+      "human"
+    ],
+    "floor": {
+      "0.001": null,
+      "1e-05": null,
+      "1e-10": 0.6
+    }
+  },
+  "pooled": {
+    "sets": [
+      "dmel",
+      "human"
+    ],
+    "a3_sets": [
+      "maverick",
+      "dmel",
+      "human"
+    ],
+    "criteria": {
+      "A1": {
+        "regions": 1634,
+        "found": 643,
+        "wilson": [
+          0.37010196373475984,
+          0.41742325849419976
+        ],
+        "pass": false
+      },
+      "A2": {
+        "median_span": 0.4426512968299712,
+        "share_high": 0.05287713841368585,
+        "pass": false
+      },
+      "A3": {
+        "regions": 78,
+        "missed": 15,
+        "by_group": {
+          "piggyBac": 6,
+          "Maverick": 69,
+          "Crypton": 2,
+          "Penelope": 1
+        },
+        "pass": false
+      },
+      "A4": {
+        "deep_median_s": 293.30949999999996,
+        "default_median_s": 9.871,
+        "timed_on": "timing",
+        "ratio": 29.71426400567318,
+        "pass": true
+      }
+    }
+  }
+}

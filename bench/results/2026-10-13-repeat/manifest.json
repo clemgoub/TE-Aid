@@ -1,0 +1,46 @@
+{
+  "created": "2026-10-14T05:23:35+00:00",
+  "teaid_commit": "61e87e32275086752cac187be746723e965fa396",
+  "protocol": {
+    "commit": "ce5151613ccf3a48b58a0b41ffe82678407af20c",
+    "committed_at": 1791920826,
+    "modified": false,
+    "signed": true
+  },
+  "tools": {
+    "bathsearch": "# BATH 2.0 (May 2026); https://github.com/TravisWheelerLab/BATH",
+    "hmmsearch": "# HMMER 3.4 (Aug 2023); http://hmmer.org/",
+    "blastp": "blastp: 2.16.0+",
+    "getorf": "EMBOSS:6.6.0.0"
+  },
+  "search_evalue": 1.0,
+  "sets": {
+    "maverick": {
+      "fasta": "dev-data/dfam/maverick.fa",
+      "sha256": "787a9588b31e36829c987a659db00fe50ab1ad5afca3bffb90131963741386fc",
+      "families": 15,
+      "limit": null
+    }
+  },
+  "arms": {
+    "maverick": {
+      "default": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-14T05:24:22+00:00"
+      },
+      "deep": {
+        "cpus": 8,
+        "min_orf": 400,
+        "jobs": 1,
+        "batch": true,
+        "batch_z_mb": 1.0,
+        "evalue_rescale": "E * consensus length / (Z * 1e6)",
+        "evalue_precision": "BATH prints 2 significant digits, so rescaled E-values are +/-5%",
+        "finished": "2026-10-14T05:38:23+00:00"
+      }
+    }
+  }
+}
