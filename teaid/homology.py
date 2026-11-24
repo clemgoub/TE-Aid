@@ -70,6 +70,10 @@ class ProteinHit:
     # sequences can only be split back into families by this, since the model
     # and the coordinates alone do not say which sequence they belong to.
     target: str = ""
+    # Why panel 5 does not draw this hit; empty when it may. Set by
+    # select_for_sheet and printed in the hit table's last column, so a curator
+    # can tell a hit that lost its region from one held back as weak.
+    left_out: str = ""
 
     @property
     def is_disrupted(self) -> bool:
@@ -359,6 +363,17 @@ def search_repeatpeps(
     return hits
 
 
+# Tier 2 is single-sequence pHMMs built from RepeatPeps proteins. The default
+# sheet draws one of its hits only at this E-value or better, and lets a Pfam
+# domain keep a region against one. On the fly and human families of the
+# 2026-10-13 benchmark run, those two rules cut the drawn hits naming the wrong
+# order from 105 to 21, and the hits naming the right one rose from 1,522 to
+# 1,605. On the Maverick set they did worse (bench/README.md). --weak-hits and
+# --deep turn both off.
+CONFIDENT_TIER2_EVALUE = 1e-5
+_TIER2 = "repeatpeps-gaps"
+
+
 def apply_coverage_floor(hits, floor: float) -> tuple[list, list]:
     """Split hits into those spanning at least ``floor`` of their model, and the rest.
 
@@ -366,8 +381,9 @@ def apply_coverage_floor(hits, floor: float) -> tuple[list, list]:
     covering 80%, and the short ones are what a curator reported as spurious:
     brief tier-2 Maverick hits on LTR elements that survive wherever no strong
     hit overlaps them, since ``best_per_region`` only removes a hit that loses to
-    another. ``floor=0`` keeps everything, and is the default until a
-    calibration against genomes with curated classes sets a number.
+    another. ``floor=0`` keeps everything, and is the default: the 2026-10-13
+    benchmark run found no floor that met its two conditions on both species
+    (bench/README.md).
 
     Tier 3 is exempt: a blastp hit's coverage is the fraction of its ORF, not of
     a model, so the same floor would mean something else there.
@@ -397,6 +413,7 @@ def best_per_region(
     overlap: float = 0.5,
     *,
     per_source: bool = True,
+    pfam_first: bool = False,
 ) -> list[ProteinHit]:
     """Collapse competing hits, keeping the best-scoring per region.
 
@@ -417,6 +434,12 @@ def best_per_region(
       encodes; tier 3 says *which named element* it most resembles. A region
       showing both is more informative than a region showing whichever number
       happened to be larger.
+
+    With ``pfam_first``, tier-2 hits take only the regions no tier-1 hit
+    claims: every Pfam domain is placed before any tier-2 model, whatever
+    their scores. A tier-2 model is one protein from one element. On the
+    2026-10-13 benchmark run such models outscored an overlapping Pfam domain
+    on families of a different order.
     """
     if per_source:
         groups: dict[str, list[ProteinHit]] = {}
@@ -425,23 +448,86 @@ def best_per_region(
         merged = [
             h
             for group in groups.values()
-            for h in best_per_region(group, overlap, per_source=False)
+            for h in best_per_region(group, overlap, per_source=False, pfam_first=pfam_first)
         ]
         merged.sort(key=lambda h: h.start)
         return merged
 
+    def rank(h):
+        second = pfam_first and getattr(h, "source", "pfam") == _TIER2
+        return (second, -h.score, h.evalue)
+
     kept: list[ProteinHit] = []
-    for hit in sorted(hits, key=lambda h: (-h.score, h.evalue)):
-        span = hit.end - hit.start
-        if span <= 0:
-            continue
-        clash = False
-        for other in kept:
-            shared = min(hit.end, other.end) - max(hit.start, other.start)
-            if shared > 0 and shared / min(span, other.end - other.start) >= overlap:
-                clash = True
-                break
-        if not clash:
+    for hit in sorted(hits, key=rank):
+        if hit.end - hit.start > 0 and not any(_compete(hit, other, overlap) for other in kept):
             kept.append(hit)
     kept.sort(key=lambda h: h.start)
     return kept
+
+
+def _compete(a, b, overlap: float) -> bool:
+    """Whether two hits share at least ``overlap`` of the shorter one."""
+    shared = min(a.end, b.end) - max(a.start, b.start)
+    return shared > 0 and shared / min(a.end - a.start, b.end - b.start) >= overlap
+
+
+@dataclass(slots=True)
+class Selection:
+    """What select_for_sheet decided: the hits to draw, and the rest by reason."""
+
+    drawn: list[ProteinHit]
+    weak: list[ProteinHit]
+    short: list[ProteinHit]
+    collapsed: list[ProteinHit]
+
+
+def select_for_sheet(
+    hits: list[ProteinHit],
+    *,
+    gate: bool = True,
+    floor: float = 0.0,
+    overlap: float = 0.5,
+) -> Selection:
+    """Choose the hits panel 5 may draw, and record why each other hit is left out.
+
+    Three filters, in this order:
+
+    1. With ``gate`` on, a tier-2 hit weaker than ``CONFIDENT_TIER2_EVALUE``
+       is left out.
+    2. A tier 1-2 hit spanning less than ``floor`` of its model is left out
+       (``--min-model-coverage``; 0 keeps everything).
+    3. Where hits compete for a region, :func:`best_per_region` keeps one.
+       With ``gate`` on, a Pfam domain keeps its region against a tier-2 model.
+
+    Tier 3 passes filters 1 and 2 untouched and competes only with itself in
+    filter 3. Every hit left out has the reason in ``left_out``; the hits
+    stay in the list the hit table is built from.
+    """
+    for hit in hits:
+        hit.left_out = ""
+
+    weak = [h for h in hits
+            if gate and h.source == _TIER2 and h.evalue > CONFIDENT_TIER2_EVALUE]
+    for hit in weak:
+        hit.left_out = f"tier-2 hit weaker than E {CONFIDENT_TIER2_EVALUE:g}"
+    held = {id(h) for h in weak}
+
+    covered, short = apply_coverage_floor([h for h in hits if id(h) not in held], floor)
+    for hit in short:
+        hit.left_out = f"spans under {floor:.0%} of its model"
+
+    drawn = best_per_region(covered, overlap, pfam_first=gate)
+    placed = {id(h) for h in drawn}
+    collapsed = [h for h in covered if id(h) not in placed]
+    for hit in collapsed:
+        rivals = [w for w in drawn
+                  if ranking_group(w) == ranking_group(hit) and _compete(hit, w, overlap)]
+        if not rivals:
+            hit.left_out = "empty interval"
+            continue
+        winner = max(rivals, key=lambda w: w.score)
+        by_rule = gate and hit.source == _TIER2 and all(w.source == "pfam" for w in rivals) \
+            and hit.score > winner.score
+        hit.left_out = (f"overlaps {winner.display_name}; a Pfam domain keeps the region"
+                        if by_rule else f"overlaps {winner.display_name}, which scores higher")
+    return Selection(drawn=drawn, weak=weak, short=short, collapsed=collapsed)

@@ -26,9 +26,9 @@ deep  the whole of RepeatPeps as pHMMs            ~6.4 GB    opt-in
 
 Tiers 1+2 concatenate to the 233 MB ``default.bhmm`` that is actually searched.
 
-``--deep`` **replaces** tiers 1–2 rather than adding to them, and also turns off
-tier 3 (``cli.py``): a deep run therefore has no Pfam accessions, so panel 5
-loses the order-derived colours that ``tetypes`` takes from the curated table.
+``--deep`` **replaces** tiers 1–2 rather than adding to them: a deep run has no
+Pfam accessions, so panel 5 loses the order-derived colours that ``tetypes``
+takes from the curated table. Tier 3 runs in every mode.
 
 **This is not a sensitivity claim.** Whether tiers 1–2 recover what ``--deep``
 would is what the §5.5 benchmark exists to measure; the framework is built first

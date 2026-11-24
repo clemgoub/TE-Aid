@@ -411,7 +411,12 @@ def read_hits(path: Path) -> dict[str, list[Hit]]:
 
 
 def drawn(hits: list[Hit], evalue: float, floor: float) -> list[Hit]:
-    """What the sheet would draw for one family: E filter, coverage floor, best per region."""
+    """What the sheet drew for one family when the protocol was signed.
+
+    E filter, coverage floor, best per region. The registered analysis is
+    defined on this rule, so it stays as it was. The sheet's default has since
+    changed to homology.select_for_sheet (bench/README.md).
+    """
     kept = [h for h in hits if h.evalue <= evalue]
     kept, _ = homology.apply_coverage_floor(kept, floor)
     return homology.best_per_region(kept, OVERLAP)

@@ -328,11 +328,83 @@ class TestProteinProvenance:
         monkeypatch.setattr(proteins, "build", lambda **k: library)
         base = ["--annot", annot, "-c", fasta, "-n", "fam1", "-o", tmp_path, "--no-dotplot"]
         for extra, reason in (([], "RepeatPeps.lib not found"),
-                              (["--no-orfs"], "--no-orfs"),
-                              (["--deep"], "--deep")):
+                              (["--no-orfs"], "--no-orfs")):
             run(base + extra)
             notes = " | ".join(captured["data"].notes)
             assert "tier 3" in notes and reason in notes, (extra, notes)
+
+    def test_a_deep_search_still_runs_tier_three(self, inputs, tmp_path, captured, monkeypatch):
+        """An ORF matching a known TE protein is evidence in every mode. --deep
+        used to turn the ORF search off."""
+        from teaid import proteins
+
+        fasta, annot = inputs
+        peps = tmp_path / "RepeatPeps.lib"
+        peps.write_text(">x\nMK\n")
+        library = proteins.Library(hmm=tmp_path / "x.bhmm", repeatpeps=peps,
+                                   tiers=("deep:RepeatPeps",))
+        monkeypatch.setattr(proteins, "build", lambda **k: library)
+        run(["--annot", annot, "-c", fasta, "-n", "fam1", "-o", tmp_path, "--no-dotplot",
+             "--deep"])
+        assert captured["repeatpeps"] == peps
+        assert not any("tier 3" in note for note in captured["data"].notes)
+
+
+class TestConfidentDefault:
+    """What the sheet draws by default, and what the two overrides add."""
+
+    @pytest.fixture
+    def sheet(self, inputs, tmp_path, monkeypatch):
+        from teaid import homology, orfs, proteins, report
+        from teaid.homology import ProteinHit
+
+        def found(*a, **k):
+            common = dict(strand="+", identity=30.0, hmm_from=1, hmm_to=180, hmm_len=200,
+                          frameshifts=0, stop_codons=0)
+            return [
+                ProteinHit(query="RVT_1", query_accession="PF00078.33", start=10, end=110,
+                           evalue=1e-30, score=90.0, source="pfam", **common),
+                ProteinHit(query="Polinton-5_NVi_int#DNA/Maverick", query_accession="-",
+                           start=200, end=300, evalue=3.8e-4, score=30.0,
+                           source="repeatpeps-gaps", **common),
+            ]
+
+        library = proteins.Library(hmm=tmp_path / "x.bhmm", repeatpeps=None,
+                                   tiers=("pfam:130", "repeatpeps-gaps"))
+        monkeypatch.setattr(proteins, "build", lambda **k: library)
+        monkeypatch.setattr(homology, "search", found)
+        monkeypatch.setattr(orfs, "find_orfs", lambda *a, **k: [])
+        seen = {}
+        original = report.build_figure
+
+        def keep(data, theme):
+            seen["data"] = data
+            return original(data, theme)
+
+        monkeypatch.setattr(report, "build_figure", keep)
+        fasta, annot = inputs
+
+        def draw(*extra):
+            run(["--annot", annot, "-c", fasta, "-n", "fam1", "-o", tmp_path, "--no-dotplot",
+                 "-t", *extra])
+            return seen["data"], (tmp_path / "fam1.protein_hits.tsv").read_text()
+
+        return draw
+
+    def test_the_default_holds_the_weak_tier_two_hit_back_and_lists_it(self, sheet):
+        data, table = sheet()
+        assert [h.query for h in data.homology] == ["RVT_1"]
+        assert len(data.homology_all) == 2
+        assert any("--weak-hits draws them" in note for note in data.notes)
+        row = next(line for line in table.splitlines() if line.startswith("fam1\tPolinton"))
+        assert row.endswith("no\ttier-2 hit weaker than E 1e-05")
+
+    @pytest.mark.parametrize("flag", ["--weak-hits", "--deep"])
+    def test_either_override_draws_it_and_says_so_on_the_sheet(self, sheet, flag):
+        data, _ = sheet(flag)
+        assert len(data.homology) == 2
+        assert any(note.startswith(f"{flag}: protein hits are drawn down to E 0.001")
+                   for note in data.notes)
 
 
 SPLIT = """\

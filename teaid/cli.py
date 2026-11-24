@@ -296,7 +296,7 @@ def build_parser() -> argparse.ArgumentParser:
     homology_group.add_argument(
         "--min-model-coverage", type=float, default=0.0, metavar="FRAC",
         help=("leave out tier 1-2 hits spanning less than FRAC of their model (0-1). "
-              "Off by default until calibrated; left-out hits stay in the hit table"),
+              "Off by default; left-out hits stay in the hit table"),
     )
     homology_group.add_argument(
         "--cpus", type=int, default=None, metavar="N",
@@ -313,9 +313,17 @@ def build_parser() -> argparse.ArgumentParser:
              "superfamilies Pfam cannot model: piggyBac, Maverick, Crypton, Penelope",
     )
     homology_group.add_argument(
+        "--weak-hits", action="store_true",
+        help=("also draw the tier-2 hits the default holds back: those weaker than "
+              f"E {homology.CONFIDENT_TIER2_EVALUE:g}, and those overlapping a Pfam domain "
+              "that they outscore. At your own risk: on the benchmark families these "
+              "hits named the wrong order more often than the ones drawn by default"),
+    )
+    homology_group.add_argument(
         "--deep", action="store_true",
         help="search all of RepeatPeps as pHMMs rather than only the Pfam-blind "
-             "superfamilies. Builds a ~6.4 GB library on first use; see docs/BRIEF_v2.md §5.1a",
+             "superfamilies, and hold no hit back as weak. At your own risk. Builds a "
+             "~6.4 GB library on first use; see docs/BRIEF_v2.md §5.1a",
     )
     homology_group.add_argument(
         "--homology-evalue", type=float, default=1e-3, metavar="E",
@@ -384,11 +392,10 @@ def _protein_homology(args, consensus, found_orfs, notes, sources,
 
     # Tier 3: named-element evidence from RepeatPeps, via the ORF peptides.
     # Answers a different question from tiers 1-2 -- which named element this
-    # resembles, rather than which domain it encodes -- and costs 17 MB.
-    if args.deep:
-        notes.append("tier 3 (blastp vs RepeatPeps) off: --deep already searches "
-                     "all of RepeatPeps")
-    elif args.no_orfs:
+    # resembles, rather than which domain it encodes -- and costs 17 MB. It
+    # runs under --deep too: the maintainer wants every ORF compared with
+    # RepeatPeps whatever the mode (2026-11-24).
+    if args.no_orfs:
         notes.append("tier 3 (blastp vs RepeatPeps) off: it searches the ORF "
                      "peptides, and --no-orfs turned those off")
     elif library.repeatpeps is None:
@@ -398,17 +405,31 @@ def _protein_homology(args, consensus, found_orfs, notes, sources,
                                            target=consensus.bare_name)
         sources.append(f"<b>{library.repeatpeps.name}</b> (blastp)")
 
-    covered, short = homology.apply_coverage_floor(hits, args.min_model_coverage)
-    if short:
-        notes.append(f"{len(short)} protein hit{'s' if len(short) != 1 else ''} spanning "
+    # The default draws confident hits only. --weak-hits and --deep are the two
+    # ways to ask for the rest, and the sheet says when either was used.
+    gated = not (args.deep or args.weak_hits)
+    chosen = homology.select_for_sheet(hits, gate=gated, floor=args.min_model_coverage)
+
+    def count(found: list) -> str:
+        return f"{len(found)} protein hit{'s' if len(found) != 1 else ''}"
+
+    if chosen.weak:
+        notes.append(f"{count(chosen.weak)} from tier 2 weaker than "
+                     f"E {homology.CONFIDENT_TIER2_EVALUE:g} left out; --weak-hits draws "
+                     f"them, and they are in the table")
+    if chosen.short:
+        notes.append(f"{count(chosen.short)} spanning "
                      f"under {args.min_model_coverage:.0%} of their model left out "
                      f"(--min-model-coverage); they are in the table")
-    kept = homology.best_per_region(covered)
-    dropped = len(covered) - len(kept)
-    if dropped:
-        notes.append(f"{dropped} competing protein hit{'s' if dropped != 1 else ''} "
+    if chosen.collapsed:
+        notes.append(f"{len(chosen.collapsed)} competing protein "
+                     f"hit{'s' if len(chosen.collapsed) != 1 else ''} "
                      f"collapsed — all {len(hits)} are listed under the sheet")
-    return kept, hits
+    if not gated:
+        flag = "--deep" if args.deep else "--weak-hits"
+        notes.append(f"{flag}: protein hits are drawn down to "
+                     f"E {args.homology_evalue:g}, and none is held back as weak")
+    return chosen.drawn, hits
 
 
 def _grouping_note(rows: Annotation, insertions: list, disabled: bool) -> str | None:

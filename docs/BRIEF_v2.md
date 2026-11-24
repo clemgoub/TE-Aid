@@ -58,7 +58,7 @@ opinion. Do not add a "predicted class" line.
 | EMBOSS | **Kept** — `getorf` for the ORF track (§5.3). `dotmatcher` retired (self-blastn dot plot replaces it, §5.2) |
 | Seed-QC panels | Flag-gated `--seed-qc`; off by default. Appended as a row *below* the 2×2 grid, so the default sheet has the **same layout** whatever the input was — only the provenance line under the title differs |
 | Classification | Never asserted (§1) |
-| Protein library | **Three tiers (decided 2026-08-25, see §5.1a).** Default = curated Pfam pHMMs ∪ pHMMs for only the superfamilies Pfam cannot model — 233 MB searched. Fallback = `blastp` vs full RepeatPeps, as v1. `--deep` = full RepeatPeps as single-sequence pHMMs (~6.4 GB), built on demand and cached; it **replaces** tiers 1–2 and turns off tier 3. The original "Pfam ∪ all of RepeatPeps as pHMMs" is **superseded**: it is a 6.4 GB model file |
+| Protein library | **Three tiers (decided 2026-08-25, see §5.1a).** Default = curated Pfam pHMMs ∪ pHMMs for only the superfamilies Pfam cannot model — 233 MB searched. Fallback = `blastp` vs full RepeatPeps, as v1. `--deep` = full RepeatPeps as single-sequence pHMMs (~6.4 GB), built on demand and cached; it **replaces** tiers 1–2; tier 3 also runs under `--deep` (2026-11-24). The default draws confident hits only (2026-11-24, §5.1a). The original "Pfam ∪ all of RepeatPeps as pHMMs" is **superseded**: it is a 6.4 GB model file |
 | Nucleotide library | Dfam FamDB only requirement; user-supplied merged famdb works via the same path |
 | Benchmark set | ~20 families from `GCA_963082875.1` (the dev-data goby) stratified by order, **plus** a Dfam-curated subset for recall — see §5.5 |
 | Sheet layout | **v1's 2×2 quadrant grid is load-bearing and must be preserved** — the whole sheet readable at a glance, with the dot-plot at a true 1:1 aspect. This is a large part of why v1 is used. Do not replace it with a vertical stack. |
@@ -327,8 +327,10 @@ beside the code that builds them; what belongs here is only the decision:
   it answers a different question — *which named element does this resemble*,
   rather than *which domain does it encode* — at negligible cost.
 - **`--deep` replaces tiers 1–2** with all of RepeatPeps as single-sequence
-  pHMMs (~6.4 GB), and turns tier 3 off as well. For anyone who wants
-  frameshift-aware search across everything and has the disk.
+  pHMMs (~6.4 GB). For anyone who wants frameshift-aware search across
+  everything and has the disk. Until 2026-11-24 it also turned tier 3 off.
+  Tier 3 now runs under `--deep` too, because the maintainer wants every ORF of
+  `--min-orf` nt or more compared with RepeatPeps whatever the mode.
 
 **What is deliberately *not* claimed here.** This is a cost decision, not a
 sensitivity one. Whether tiers 1–2 actually recover what tier 3 or `--deep`
@@ -344,6 +346,28 @@ would be drawn. E-value does not separate them, so `--min-model-coverage FRAC`
 exists and defaults to 0 (off). Its value, and whether the E-value default
 should move, are to be set by calibrating against genomes with curated
 classes (D. melanogaster, then human), not chosen by hand.
+
+**Decided 2026-11-24 by the maintainer, after the 2026-10-13 benchmark run.**
+On that run the default search failed A1, A2 and A3 as registered and passed
+A4, and no coverage floor met Question 1 on both species
+(`bench/results/2026-10-13/verdict.md`). The maintainer chose not to iterate on
+it, because the species TE-Aid is for have no truth set and a threshold tuned on
+fly and human may not hold for them. The maintainer fixed the protein module
+for v2.0 as follows:
+
+- The default draws confident hits only. A tier-2 hit needs E ≤ 1e-5, and a
+  Pfam domain keeps its region against an overlapping tier-2 model
+  (`homology.select_for_sheet`). `--min-model-coverage` stays at 0.
+- Weaker hits are opt-in, at the user's risk: `--weak-hits` on the default
+  library, or `--deep`.
+- Tier 3 runs whenever there are ORFs and RepeatPeps is found, `--deep`
+  included. The maintainer regards RepeatPeps as a unique source of TE
+  proteins.
+- `--fs` stays on. On the run, the search without `--fs` found no family that
+  the search with it missed.
+
+We chose the two tier-2 rules after the run, on its own hits.
+`bench/README.md` gives the counts on those hits and lists what is still open.
 
 **Nucleotide row — `nhmmer` against a taxonomic slice of Dfam FamDB.**
 - `--species <taxon>` extracts a famdb slice, cached under

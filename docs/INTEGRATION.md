@@ -229,9 +229,14 @@ curated domain table. Three consequences for anyone calling TE-Aid:
   note says why whenever tier 3 did not run.
 
 `--rebuild-proteins` forces a rebuild; it is the recovery path if a cache is
-ever suspect. `--deep` **replaces** tiers 1–2 rather than adding to them, and
-turns off tier 3 as well, so a deep run carries no Pfam accessions and panel 5
-loses its order-derived colours.
+ever suspect. `--deep` **replaces** tiers 1–2 rather than adding to them, so a
+deep run carries no Pfam accessions and panel 5 loses its order-derived colours.
+Tier 3 runs in every mode.
+
+**Hits held back.** By default panel 5 leaves out tier-2 hits weaker than
+E 1e-5 and lets a Pfam domain keep its region against a tier-2 model.
+`--weak-hits` or `--deep` draws them. Every hit is in `<stem>.protein_hits.tsv`
+(`-t`) either way: `drawn` is `yes` or `no`, and `reason` says why not.
 
 **Fragments.** Rows that share an ID are one copy: BED16 column 16, the `.out`
 `ID` column, or the GFF3 `ID` attribute, all read into `Copy.hit_id`. TE-Aid

@@ -575,6 +575,28 @@ class TestHitsTable:
         assert "2 protein hits" in html
         assert 'class="collapsed"' in html
 
+    def test_a_hit_that_is_not_drawn_says_why(self):
+        drawn = hit(query="kept", start=0, end=300)
+        weak = hit(query="weak", start=500, end=800)
+        weak.left_out = "tier-2 hit weaker than E 1e-05"
+        beaten = hit(query="beaten", start=10, end=290, score=1.0)
+        rows = {r["name"]: r for r in report.protein_hit_rows(
+            make_data(homology=[drawn], homology_all=[drawn, weak, beaten]))}
+        assert (rows["kept"]["drawn"], rows["kept"]["reason"]) == ("yes", "")
+        assert rows["weak"]["reason"] == "tier-2 hit weaker than E 1e-05"
+        assert rows["beaten"]["reason"] == "lost its region to a stronger hit"
+
+    def test_a_hit_past_the_lane_cap_says_so(self):
+        many = [hit(query=f"d{i}", start=i * 400, end=i * 400 + 300, score=200.0 - i,
+                    evalue=10.0 ** -(60 - i))
+                for i in range(report.MAX_HOMOLOGY_LANES + 2)]
+        rows = report.protein_hit_rows(
+            make_data(consensus_length=10000, homology=many, homology_all=many))
+        capped = [r for r in rows if r["drawn"] == "no"]
+        assert len(capped) == 2
+        assert all(r["reason"] == f"beyond the {report.MAX_HOMOLOGY_LANES} strongest hits "
+                   "the panel draws" for r in capped)
+
     def test_offers_export(self, tmp_path):
         data = make_data(homology=[hit()], homology_all=[hit()])
         fig = report.build_figure(data, theme.LIGHT)
