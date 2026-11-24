@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 
@@ -114,6 +115,20 @@ class TestQuadrantGrid:
         fig = report.build_figure(make_data(), theme.LIGHT)  # no self-hits, no ORFs
         referenced = {t.xaxis or "x" for t in fig.data}
         assert {"x3", "x4"} <= referenced
+
+
+class TestTheLogo:
+    def test_the_sheet_carries_the_logo_inline(self, tmp_path):
+        """Users move a sheet around as one file, so the logo is embedded as a
+        data URI. A relative link would break once the file leaves its folder."""
+        data = make_data()
+        fig = report.build_figure(data, theme.LIGHT)
+        path = tmp_path / "sheet.html"
+        report.write_html(fig, path, data, theme.LIGHT)
+        page = path.read_text()
+        match = re.search(r'<img class="teaid-logo" src="data:image/png;base64,([A-Za-z0-9+/=]+)"', page)
+        assert match, "logo missing from the toolbar"
+        assert base64.b64decode(match.group(1))[:8] == b"\x89PNG\r\n\x1a\n"
 
 
 class TestResetControl:
@@ -285,7 +300,10 @@ class TestThemes:
         chosen = theme.get(name)
         fig = report.build_figure(make_data(), chosen)
         assert fig.layout.paper_bgcolor == chosen.paper
-        assert fig.layout.plot_bgcolor == chosen.surface
+        # The cards paint the surface; the plot background is clear so they show.
+        assert fig.layout.plot_bgcolor == "rgba(0,0,0,0)"
+        cards = [s for s in fig.layout.shapes if s.name == "quadrant"]
+        assert cards and all(s.fillcolor == chosen.surface for s in cards)
 
     def test_unknown_theme_is_rejected(self):
         with pytest.raises(ValueError):
@@ -429,29 +447,50 @@ class TestPanelTitleOrdering:
         assert len(self._titles(fig)) == len(axes) == 7
 
 
+def _domain_names(fig) -> list[str]:
+    """The names panel 5 writes above its arrows, in drawing order."""
+    for trace in fig.data:
+        if trace.meta and trace.meta.get("teaidDomainName"):
+            return list(trace.text)
+    return []
+
+
 class TestHomologyPanel:
-    def test_repeatpeps_names_are_shortened_for_the_axis(self):
+    def test_repeatpeps_names_are_shortened_for_the_panel(self):
         """A tier-2 model is named after the whole FASTA header; the class after
-        the '#' is redundant with the panel and pushes the name off the axis."""
+        the '#' is redundant with the panel and runs far past the arrow."""
         fig = report.build_figure(
             make_data(homology=[hit(query="ACROBAT1_tnp#DNA/PiggyBac")]), theme.LIGHT
         )
-        assert "ACROBAT1_tnp" in list(fig.layout.yaxis5.ticktext)[0]
-        assert "#DNA/PiggyBac" not in list(fig.layout.yaxis5.ticktext)[0]
+        assert "ACROBAT1_tnp" in _domain_names(fig)[0]
+        assert "#DNA/PiggyBac" not in _domain_names(fig)[0]
 
-    def test_a_disrupted_hit_is_counted_on_the_axis_not_only_in_hover(self):
+    def test_a_disrupted_hit_is_counted_on_the_sheet_not_only_in_hover(self):
         """The counts, not a bare mark: 2 frameshifts and 4 is a different
         finding from 1 and 0, and a static export has no hover."""
         fig = report.build_figure(
             make_data(homology=[hit(frameshifts=2, stop_codons=1)]), theme.LIGHT
         )
-        tick = list(fig.layout.yaxis5.ticktext)[0]
-        assert "2fs" in tick and "1⊗" in tick
+        name = _domain_names(fig)[0]
+        assert "2fs" in name and "1⊗" in name
 
     def test_intact_hits_carry_no_mark(self):
         fig = report.build_figure(make_data(homology=[hit()]), theme.LIGHT)
-        tick = list(fig.layout.yaxis5.ticktext)[0]
-        assert "fs" not in tick and "⊗" not in tick
+        name = _domain_names(fig)[0]
+        assert "fs" not in name and "⊗" not in name
+
+    def test_a_row_with_domains_keeps_its_tick_gutter_empty(self):
+        """Long model names ran out of the panel's card from the tick gutter,
+        so the names sit above their arrows and only a bare ORF row has a
+        gutter label."""
+        orf = ORF(0, 900, "+", "M" * 300)
+        fig = report.build_figure(
+            make_data(orfs=[orf, ORF(1000, 1600, "-", "M" * 200)],
+                      homology=[hit(start=100, end=400)]), theme.LIGHT
+        )
+        ticks = list(fig.layout.yaxis5.ticktext)
+        assert "" in ticks
+        assert any(t.endswith("aa -") for t in ticks)
 
     def test_lane_count_is_capped_and_stated(self):
         hits = [hit(query=f"D{i}", start=i * 400, end=i * 400 + 200, score=100.0 - i)
@@ -499,6 +538,18 @@ class TestHomologyLaneSelection:
         shown = report.homology_lanes(pfam + blast)
         sources = {getattr(h, "source", "pfam") for h in shown}
         assert sources == {"pfam", "repeatpeps-blastp"}
+
+    def test_tiers_one_and_two_are_ranked_together(self):
+        """Tier-1 and tier-2 hits both have profile-HMM bit scores, so
+        homology_lanes draws the stronger tier-2 hits instead of giving half the
+        lanes to tier 1 by round-robin."""
+        n = report.MAX_HOMOLOGY_LANES
+        pfam = self._hits(n, source="pfam")
+        gaps = [hit(query=f"G{i}", start=i * 300 + 50, end=i * 300 + 250,
+                    evalue=1e-50, score=300.0, source="repeatpeps-gaps")
+                for i in range(n)]
+        shown = report.homology_lanes(pfam + gaps)
+        assert {h.source for h in shown} == {"repeatpeps-gaps"}
 
     def test_the_table_agrees_with_the_panel(self, tmp_path):
         hits = self._hits(report.MAX_HOMOLOGY_LANES + 5)
@@ -592,29 +643,24 @@ class TestTheInlineScriptParses:
             )
 
 
-class TestRosterMatchesTheArrows:
-    """Panel 5 names each row's domains in the y-axis gutter. The names must
-    read top-to-bottom in the order the arrows actually sit, or the roster
-    labels the wrong bar -- sub-lane 0 draws at the *bottom* of a row, while the
-    hits arrive sorted by start, so listing them as they came inverted it.
+class TestNamesSitOnTheirArrows:
+    """Panel 5 writes each domain's name above its arrow. The name's anchor
+    must share the arrow's y, or it labels the wrong bar on a multi-lane row.
     """
 
     @staticmethod
-    def _roster_and_positions(fig):
-        roster = None
-        for name in fig.layout:
-            if not name.startswith("yaxis"):
-                continue
-            ticktext = fig.layout[name].ticktext
-            if ticktext and any("LOWER" in t for t in ticktext):
-                roster = next(t for t in ticktext if "LOWER" in t)
+    def _names_and_positions(fig):
+        named = {}
+        for trace in fig.data:
+            if trace.meta and trace.meta.get("teaidDomainName"):
+                named = dict(zip(trace.text, trace.y))
         drawn = {}
         for trace in fig.data:
             tpl = getattr(trace, "hovertemplate", None) or ""
             for label in ("LOWER", "UPPER"):
                 if f"<b>{label}</b>" in tpl and label not in drawn:
                     drawn[label] = trace.y[0]
-        return roster, drawn
+        return named, drawn
 
     def _two_lane_figure(self):
         # Both hits share the ORF's reading frame (frame 1) and overlap each
@@ -628,22 +674,19 @@ class TestRosterMatchesTheArrows:
     def test_the_two_hits_really_do_land_on_different_lanes(self):
         """Guards the fixture: if they shared a lane the test would pass for
         the wrong reason."""
-        _, drawn = self._roster_and_positions(self._two_lane_figure())
+        _, drawn = self._names_and_positions(self._two_lane_figure())
         assert set(drawn) == {"LOWER", "UPPER"}
         assert drawn["LOWER"] != drawn["UPPER"]
 
-    def test_the_name_listed_first_is_the_arrow_drawn_highest(self):
-        roster, drawn = self._roster_and_positions(self._two_lane_figure())
-        assert roster is not None, "expected a roster naming both hits"
-        listed = roster.split("<br>")
-        highest = max(drawn, key=lambda k: drawn[k])
-        assert listed[0].strip().endswith(highest), (
-            f"roster reads {listed} but {highest} is drawn on top"
-        )
+    def test_each_name_is_anchored_on_its_own_arrow(self):
+        named, drawn = self._names_and_positions(self._two_lane_figure())
+        assert set(named) == {"LOWER", "UPPER"}
+        for label, y in drawn.items():
+            assert named[label] == pytest.approx(y), f"{label} is named at another y"
 
-    def test_a_single_lane_row_centres_its_arrow_on_its_label(self):
-        """Row height also grows with the tick roster, so sizing the arrow
-        spread by height dropped a lone arrow below its own centred label."""
+    def test_a_single_lane_row_centres_its_arrow_on_the_row(self):
+        """Row height also grows with the name count, so sizing the arrow
+        spread by height dropped a lone arrow below the row's centre."""
         orf = ORF(0, 6000, "+", "M" * 2000)
         hits = [hit(query=f"D{i}", start=i * 900, end=i * 900 + 300)
                 for i in range(6)]
@@ -653,16 +696,10 @@ class TestRosterMatchesTheArrows:
         ys = {t.y[0] for t in fig.data
               if "<b>D" in (getattr(t, "hovertemplate", None) or "")}
         assert len(ys) == 1, "six non-overlapping hits belong on one lane"
-        centres = []
-        for name in fig.layout:
-            if name.startswith("yaxis") and fig.layout[name].ticktext:
-                for val, txt in zip(fig.layout[name].tickvals,
-                                    fig.layout[name].ticktext):
-                    if "D0" in txt:
-                        centres.append(val)
-        assert centres, "expected the roster tick for this row"
+        centres = list(fig.layout.yaxis5.tickvals)
+        assert len(centres) == 1, "expected one row"
         assert ys.pop() == pytest.approx(centres[0]), (
-            "the arrow must sit on the same y as the label naming it"
+            "the arrow must sit on the row's centre"
         )
 
 
@@ -699,8 +736,26 @@ class TestInsertionsOnTheSheet:
         names = [t.name for t in fig.data if t.name]
         assert "insertion in the copy (n=1)" in names
         assert "consensus missing from the copy (n=1)" in names
-        brackets = [t for t in fig.data if t.mode == "text" and list(t.text or []) == ["]", "["]]
-        assert brackets, "the deletion keeps its ]··[ brackets"
+        gap = [t for t in fig.data if t.name and t.name.startswith("consensus missing")][0]
+        assert gap.line.dash == "dash"
+        assert gap.line.color == theme.LIGHT.muted, "grey, not the copy's colour"
+        assert gap.line.width < report.COPY_WIDTH, "thinner than the copy it belongs to"
+        assert not [t for t in fig.data if t.mode == "text" and "]" in list(t.text or [])]
+
+    def test_a_full_length_copy_shares_the_gap_trace(self):
+        data = fragmented_data()
+        data = make_data(insertions=data.insertions, full_length=list(data.insertions))
+        fig = report.build_figure(data, theme.LIGHT)
+        gaps = [t for t in fig.data if t.legendgroup == "missing" and t.mode == "lines"]
+        assert len(gaps) == 1 and gaps[0].line.color == theme.LIGHT.muted
+
+    def test_panel_1_lines_carry_their_resting_width(self):
+        fig = report.build_figure(fragmented_data(), theme.LIGHT)
+        lines = [t for t in fig.data if t.meta and t.meta.get("teaidWidth")]
+        assert sorted(t.meta["teaidWidth"] for t in lines) == [report.GAP_WIDTH, report.COPY_WIDTH]
+        for trace in lines:
+            assert trace.line.width == trace.meta["teaidWidth"]
+        assert "line.width" in report._HTML_TEMPLATE and "teaidWidth" in report._HTML_TEMPLATE
 
     def test_a_gap_that_is_not_a_deletion_is_still_drawn(self):
         """A join that skips 40 bp of consensus but carries 1,000 bp of extra
@@ -719,13 +774,209 @@ class TestInsertionsOnTheSheet:
         assert list(gap.x[:2]) == [300, 340]
         assert "insertion in the copy (n=1)" in [t.name for t in fig.data if t.name]
 
-    def test_junction_sizes_wait_for_a_zoom(self):
+    def test_insertion_sizes_start_hidden_and_gap_lengths_stay_in_the_hover(self):
+        """At rest the sizes are hover-only: printed at a join they landed on
+        neighbouring copies as often as on their own (rnd-1_family-21,
+        2026-11-04). The page script shows the insertion sizes above their
+        ticks once the view is zoomed in past INSERTION_LABEL_ZOOM."""
         fig = report.build_figure(fragmented_data(), theme.LIGHT)
-        carried = [t for t in fig.data if t.meta and t.meta.get("teaidJunction")]
-        texts = {tuple(t.meta["near"]) for t in carried}
-        assert ("[1,000 bp]",) in texts and ("200 bp",) in texts
-        for trace in carried:
-            assert list(trace.text) == list(trace.meta["far"])
+        tick = [t for t in fig.data if t.name and t.name.startswith("insertion in the copy")][0]
+        assert tick.mode == "markers" and tick.marker.symbol == "line-ns-open"
+        assert list(tick.x) == [300]
+        labels = [t for t in fig.data if t.mode == "text"]
+        assert len(labels) == 1
+        label = labels[0]
+        assert list(label.text) == ["1,000 bp"] and list(label.x) == [300]
+        assert label.visible is False and label.textposition == "top center"
+        assert label.meta == {"teaidInsertionLabel": True}
+        assert "teaidInsertionLabel" in report._HTML_TEMPLATE
+        assert "LABEL_ZOOM" in report._HTML_TEMPLATE
+
+
+def _legend_of(fig, trace):
+    return fig.layout[trace.legend or "legend"]
+
+
+class TestQuadrantCards:
+    def _cards(self, fig):
+        return [s for s in fig.layout.shapes if s.name == "quadrant"]
+
+    def test_one_card_per_quadrant(self):
+        fig = report.build_figure(make_data(), theme.LIGHT)
+        cards = self._cards(fig)
+        assert len(cards) == 4
+        for card in cards:
+            assert (card.type, card.xref, card.yref, card.layer) == (
+                "path", "paper", "paper", "below")
+            assert card.fillcolor == theme.LIGHT.surface
+            assert (card.line.color, card.line.width) == (theme.LIGHT.grid, 1)
+
+    def test_corners_are_rounded_by_the_card_radius(self):
+        fig = report.build_figure(make_data(), theme.LIGHT)
+        card = self._cards(fig)[0]
+        x0, x1, y0, y1 = report.card_bounds(card)
+        first = card.path.split()[1]  # the path starts one radius in from the corner
+        assert float(first.split(",")[0]) == pytest.approx(
+            x0 + report._CARD_RADIUS_PX / report._PLOT_WIDTH, abs=1e-6)
+        assert card.path.count("Q") == 4
+
+    def test_cards_in_a_row_end_at_the_same_depth(self):
+        """Panel 1 has a legend and panel 2 none; their cards still align."""
+        fig = report.build_figure(make_data(), theme.LIGHT)
+        tops = {}
+        for card in self._cards(fig):
+            x0, x1, y0, y1 = report.card_bounds(card)
+            tops.setdefault(round(y1, 6), set()).add(round(y0, 6))
+        assert len(tops) == 2 and all(len(bottoms) == 1 for bottoms in tops.values())
+
+    def test_cards_go_under_a_panel_s_own_shading(self):
+        """The seed-depth shading is a 'below' shape too; a card appended after
+        it would cover it, so the cards go first."""
+        fig = report.build_figure(make_data(), theme.LIGHT)
+        names = [s.name for s in fig.layout.shapes]
+        assert names[:4] == ["quadrant"] * 4
+
+    def test_a_card_holds_its_panel_title_and_legend(self):
+        fig = report.build_figure(make_data(), theme.LIGHT)
+        xaxis, yaxis = fig.layout.xaxis, fig.layout.yaxis
+        bounds = [report.card_bounds(c) for c in self._cards(fig)]
+        x0, x1, y0, y1 = min(bounds, key=lambda b: (b[0], -b[3]))
+        plot_height = report._plot_height(2)
+        assert x0 < xaxis.domain[0] and x1 > xaxis.domain[1]
+        assert y1 > yaxis.domain[1] + report._TITLE_PX / plot_height
+        legend_bottoms = [
+            fig.layout[name].y - report._LEGEND_ROW_PX / plot_height
+            for name in fig.layout if name.startswith("legend")
+            and abs(fig.layout[name].x - sum(xaxis.domain) / 2) < 1e-9
+        ]
+        assert legend_bottoms and y0 < min(legend_bottoms)
+
+    def test_panels_4_and_5_share_one_card(self):
+        data = fragmented_data(
+            terminal_repeats={"LTR": [SelfHit(100, 200, 800, 900, 98.0, 1e-30, 400.0)],
+                              "TIR": []},
+            homology=[hit()],
+        )
+        fig = report.build_figure(data, theme.LIGHT)
+        cards = self._cards(fig)
+        assert len(cards) == 4
+        structure = fig.get_subplot(2, 2)
+        homology = fig.get_subplot(3, 2)
+        bounds = [report.card_bounds(c) for c in cards]
+        right = [b for b in bounds if b[1] > 0.9]
+        shared = [b for b in right if b[3] > structure.yaxis.domain[1]
+                  and b[2] < homology.yaxis.domain[0]]
+        assert len(shared) == 1
+        # Panel 4 shows no tick labels, so it grows down towards panel 5.
+        gap_px = (structure.yaxis.domain[0] - homology.yaxis.domain[1]) * report._plot_height(2)
+        assert abs(gap_px - report._STACK_GAP_PX) < 0.5
+
+    def test_the_toolbar_stays_at_the_top_of_the_page(self, tmp_path):
+        data = make_data()
+        fig = report.build_figure(data, theme.LIGHT)
+        path = tmp_path / "sheet.html"
+        report.write_html(fig, path, data, theme.LIGHT)
+        page = path.read_text()
+        bar = re.search(r"\.teaid-bar \{(.*?)\}", page, re.S)
+        assert bar and "position: sticky" in bar.group(1)
+
+    def test_the_page_gives_the_cards_a_shadow(self, tmp_path):
+        """Plotly shapes have no shadow, so the page adds one in CSS to the
+        shape layer below the traces, where the cards are drawn."""
+        data = make_data()
+        fig = report.build_figure(data, theme.LIGHT)
+        path = tmp_path / "sheet.html"
+        report.write_html(fig, path, data, theme.LIGHT)
+        assert re.search(r"\.layer-below \.shapelayer path \{\s*filter: drop-shadow",
+                         path.read_text())
+
+
+class TestLegendsSitUnderTheirPanels:
+    def _sheet(self):
+        data = fragmented_data(
+            terminal_repeats={"LTR": [SelfHit(100, 200, 800, 900, 98.0, 1e-30, 400.0)],
+                              "TIR": []},
+            homology=[hit()],
+        )
+        return report.build_figure(data, theme.LIGHT)
+
+    def test_each_panel_legend_is_centred_below_its_own_panel(self):
+        fig = self._sheet()
+        for trace in fig.data:
+            if not (trace.name and trace.showlegend is not False):
+                continue
+            legend = _legend_of(fig, trace)
+            xaxis = fig.layout[(trace.xaxis or "x").replace("x", "xaxis", 1)]
+            yaxis = fig.layout[(trace.yaxis or "y").replace("y", "yaxis", 1)]
+            assert legend.x == pytest.approx(sum(xaxis.domain) / 2), trace.name
+            assert legend.y < yaxis.domain[0], trace.name
+            assert legend.xanchor == "center" and legend.yanchor == "top"
+
+    def test_panel_1_entries_wrap_into_rows_no_wider_than_the_panel(self):
+        """Three entries at ~5.8 px a character do not fit a 489 px panel on one
+        row; Plotly would wrap them at the full plot width, across panel 2."""
+        fig = self._sheet()
+        panel_1 = [t for t in fig.data if (t.xaxis or "x") == "x"
+                   and t.name and t.showlegend is not False]
+        assert len(panel_1) == 3
+        ids = list(dict.fromkeys(t.legend or "legend" for t in panel_1))
+        assert len(ids) == 2
+        first, second = (fig.layout[i] for i in ids)
+        plot_height = report._plot_height(2)
+        assert first.y - second.y == pytest.approx(report._LEGEND_ROW_PX / plot_height)
+        assert first.y == pytest.approx(
+            fig.layout.yaxis.domain[0] - report._LEGEND_OFFSET_PX / plot_height)
+
+    def test_panels_do_not_share_a_legend(self):
+        fig = self._sheet()
+        by_panel = {}
+        for trace in fig.data:
+            if trace.name and trace.showlegend is not False:
+                by_panel.setdefault(trace.xaxis or "x", set()).add(trace.legend or "legend")
+        assert len(by_panel) >= 3
+        seen = [i for ids in by_panel.values() for i in ids]
+        assert len(seen) == len(set(seen))
+
+    def test_a_group_member_follows_the_entry_that_shows_it(self):
+        """The arrowhead of a terminal-repeat arm is drawn without a legend
+        entry but in the arm's legend group; it must sit in the arm's legend
+        or a click on the entry would hide the arm and not the head."""
+        fig = self._sheet()
+        arms = [t for t in fig.data if t.legendgroup and t.legendgroup.startswith("direct pair")]
+        assert len(arms) >= 2 and len({t.legend or "legend" for t in arms}) == 1
+
+    def test_the_structure_legend_sits_close_under_a_bare_axis(self):
+        """Panel 4 shows no tick labels when panel 5 is beneath it, so its
+        legend starts right under the axis line rather than 46 px down, where
+        it would sit midway between the two panels."""
+        fig = self._sheet()
+        arm = [t for t in fig.data if t.name and t.name.startswith("direct pair")][0]
+        xaxis = fig.layout[(arm.xaxis or "x").replace("x", "xaxis", 1)]
+        yaxis = fig.layout[(arm.yaxis or "y").replace("y", "yaxis", 1)]
+        assert xaxis.showticklabels is False
+        assert _legend_of(fig, arm).y == pytest.approx(
+            yaxis.domain[0] - report._LEGEND_OFFSET_BARE_PX / report._plot_height(2))
+
+    def test_the_notes_clear_the_deepest_bottom_legend(self):
+        """Six class keys and two ORF strands under panel 5 are more than one
+        row holds; the notes line and the bottom margin move down by the
+        extra rows."""
+        orders = ["PF00078", "PF00077", "PF00517", "PF02994", "PF01541", "PF00589",
+                  "PF01609", "PF01359"]
+        many = [hit(query=f"dom{i}", query_accession=f"{acc}.1", start=100 + 60 * i,
+                    end=150 + 60 * i) for i, acc in enumerate(orders)]
+        orfs = [ORF(0, 600, "+", "M" * 200), ORF(600, 900, "-", "M" * 100)]
+        data = fragmented_data(homology=many, orfs=orfs)
+        data.notes.append("a note")
+        fig = report.build_figure(data, theme.LIGHT)
+        plot_height = report._plot_height(2)
+        panel_5 = [t for t in fig.data if t.xaxis == "x5" and t.name and t.showlegend is not False]
+        rows = {t.legend for t in panel_5}
+        assert len(rows) >= 2
+        deepest = min(fig.layout[k].y for k in rows)
+        note = [a for a in fig.layout.annotations if a.text == "a note"][0]
+        assert note.y < deepest - report._LEGEND_ROW_PX / plot_height * 0.5
+        assert fig.layout.margin.b >= report._MARGIN_B + (len(rows) - 1) * report._LEGEND_ROW_PX
 
 
 class TestResetIsNotAliased:

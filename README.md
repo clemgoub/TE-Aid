@@ -58,8 +58,11 @@ implies (ORFs with their protein domains inlaid).
 
 Copies are counted as insertions, not annotation rows: rows that share an ID
 (RepeatMasker `ID`, BED16 column 16) are one copy, and panel 1 marks where each
-was split, with `]··[` for consensus the copy lacks and `|` for sequence the
-genome carries that the consensus does not. `--no-group-fragments` counts rows.
+was split, with a dashed grey stretch for consensus the copy lacks and a tick for
+sequence the genome carries that the consensus does not. Hover either for its
+length. The lines thicken as you zoom in on panel 1, and zoomed in to a quarter
+of the consensus or closer each tick carries its insertion's size.
+`--no-group-fragments` counts rows. Each panel's legend sits under that panel.
 
 ORFs keep v1's strand convention — black outline forward, red reverse — and
 protein domains keep **v1's TE-class colours**: green LTR, blue LINE, salmon DNA
@@ -163,8 +166,9 @@ silent:
 from  seed families.stk (Stockholm, 44 sequences)  +  annotation genome.fa.out (rmout)
 ```
 
-In the HTML sheet you can drag to pan, scroll to zoom, and double-click a panel
-to autoscale it. **Reset view** returns all four quadrants to the full consensus
+Each quadrant sits on its own card. The toolbar stays at the top of the page as
+you scroll. In the HTML sheet you can drag to pan, scroll to zoom, and
+double-click a panel to autoscale it. **Reset view** returns all four quadrants to the full consensus
 span at once — unlike Plotly's built-in reset, which autoscales each panel
 independently and so leaves them on different x-ranges. Each panel title carries
 a faded **?**: hover it for what the panel shows and the trap it exists to avoid.

@@ -118,13 +118,41 @@ concern.
         what the dot-plot says  |  what annotation says
 ```
 
+Each panel's legend sits under that panel, centred, in rows no wider than
+the panel (the maintainer asked for this on 2026-11-05; before, one legend
+under the grid mixed every panel's entries). Plotly wraps a horizontal legend at the full plot width, so
+`report._place_legends` packs a panel's entries into rows itself and makes
+each row a legend of its own. Each quadrant sits on a card, a rectangle in
+the surface colour with a 1 px border in the grid colour and 6 px rounded
+corners. `report._quadrant_cards` draws it as a paper-coordinate path on the
+layer below the traces, so it extends under the panel's title, tick labels,
+axis title and legend. The HTML page adds a faint shadow in CSS; the static
+export has none. The maintainer asked for cards and a toolbar that stays
+at the top of the page on 2026-11-05, saw a flat version, and asked for it a
+little softer. Panels 4 and 5 share the bottom-right card, and cards in one
+row end at the same depth. The band between quadrant rows holds the tick
+labels, the axis title, two legend rows, the card paddings, a 20 px gap
+between cards and the next title (`_V_SPACING`).
+
 1. Genomic hits vs divergence (from the annotation / seed / blastn). One line
    per **copy**, not per annotation row (decided 2026-09-24): rows sharing an
    ID are one insertion, drawn as the consensus blocks its rows align to at one
-   length-weighted divergence. Each join between rows carries a glyph: `]··[`
-   around consensus the copy lacks (a deletion), `|` where the genome carries
-   sequence the consensus lacks (an insertion, usually a nested element).
-   Zoomed in, the glyphs read their sizes (`]··658 bp··[`, `[1,045 bp]`).
+   length-weighted divergence. Each join between rows carries a glyph: a
+   thin dashed grey stretch for consensus the copy lacks, a short
+   vertical tick where the genome carries sequence the consensus lacks (an
+   insertion, usually a nested element). A gap's length is in the hover only;
+   an insertion's size is in the hover and, once the view is zoomed in to a
+   quarter of the consensus or closer (`INSERTION_LABEL_ZOOM`), printed above
+   its tick (2026-11-05). The lines thicken with the square root of the zoom
+   factor, up to 8 px. We dropped the `]··[` brackets, the plum gap colour
+   and the sizes printed at rest on 2026-11-04: the brackets were hard to
+   read at 1.2 px, a dashed line reads as a piece missing, and a size printed
+   at a join landed on neighbouring copies as often as on its own, because
+   the y axis is divergence and copies at close divergences share pixels.
+   That is also why panel 1 cannot give an IGV-style packed view of gaps;
+   see the SODA item in §open items. The dashes are grey and thinner than
+   the copies (0.8 px at rest) because in the copy's own colour, on
+   rnd-1_family-21, they stood out more than the copies.
 2. Consensus coverage pileup — copies **spanning** each position. A copy counts
    once per base its rows align to and **not across the gap between rows**,
    since panel 1 draws that gap; full length likewise tests the union of the
@@ -170,8 +198,10 @@ concern.
    on top of it. A hit with no open frame in its own register gets a bare row
    over a dotted ground rule. Domain colour is **v1's TE-class scheme** (green
    LTR, blue LINE, salmon DNA transposon) so type reads at a glance the way
-   curators are used to; colour is never the only channel, since every row names
-   its contents in the tick gutter. Also: best nucleotide hits (§5.1), pending.
+   curators are used to; colour is never the only channel, since each domain's
+   name sits above its arrow (moved out of the tick gutter on 2026-11-05, where
+   long names ran out of the card) and a bare ORF row names its length and
+   strand in the gutter. Also: best nucleotide hits (§5.1), pending.
 
    Two rules the layout depends on, both argued in full where the code lives:
    **a hit is housed by reading frame, not by coordinate overlap**
@@ -609,7 +639,11 @@ This section is status and direction only.
   second rendering stack beside Plotly. We think the least disruptive way in
   is a separate viewer that reads the files `--all-tables` already writes
   (`copies.tsv` carries every row with its copy number), leaving the sheet as
-  it is. Not started.
+  it is. Not started. Checked again on 2026-11-04: `@sodaviz/soda` is at
+  0.13.1, last commit 2023-04-07, depends on d3 5 and ships no browser bundle.
+  We did panel 1's zoom-dependent widths and dashed gaps in Plotly instead.
+  Plotly cannot draw a packed one-row-per-copy track well; that view, the
+  separate viewer above, is where SODA or igv.js would fit.
 - **GUI.** Unscoped. The sheet is already a standalone HTML page, so the
   smallest useful version may be an index over many sheets rather than a new
   application. One correction to that idea: the sheet is **not** self-contained
