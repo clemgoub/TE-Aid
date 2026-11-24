@@ -38,7 +38,7 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from . import annotation_rows, classcheck, homology, nomenclature, tetypes
+from . import annotation_rows, classcheck, homology, knowntes, nomenclature, tetypes
 from .analysis import SelfHit
 from .orfs import ORF
 from .records import Annotation, DivergenceKind, Insertion, JunctionKind
@@ -130,8 +130,10 @@ _NOTE_OFFSET_PX = 95
 # wraps onto.
 _NOTE_CHAR_PX = 5.6
 _NOTE_LINE_PX = 14
-# Extra top margin for the provenance line under the subtitle.
+# Extra top margin for each provenance line under the subtitle, and the
+# characters of 11px text one line holds across the sheet's width.
 _SOURCE_LINE_PX = 17
+_SOURCE_LINE_CHARS = 185
 # Average glyph width of a 12px subplot title, and the gap before its '?'.
 _TITLE_CHAR_PX = 6.6
 _HELP_GAP_PX = 7
@@ -284,6 +286,28 @@ def card_bounds(shape) -> tuple[float, float, float, float]:
     return min(xs), max(xs), min(ys), max(ys)
 
 
+def _source_lines(sources: list[str]) -> list[list[str]]:
+    """The provenance entries, wrapped onto as many lines as the sheet's width needs.
+
+    One line held them until the known-TE library added an entry; a sheet with
+    an annotation, a consensus, two protein sources and that one ran off the
+    right edge.
+    """
+    import re as _re
+
+    lines: list[list[str]] = []
+    used = 0
+    for source in sources:
+        length = len(_re.sub(r"<[^>]+>", "", source)) + 3
+        if lines and used + length <= _SOURCE_LINE_CHARS:
+            lines[-1].append(source)
+            used += length
+        else:
+            lines.append([source])
+            used = length + 5
+    return lines
+
+
 def _note_lines(notes: list[str]) -> list[str]:
     """The notes line, wrapped to the plot's width.
 
@@ -316,6 +340,8 @@ MAX_PILEUP_LANES = 40
 # Protein hits drawn in panel 5 before the list is cut. Hits arrive sorted by
 # E-value, so the cut keeps the strongest.
 MAX_HOMOLOGY_LANES = 14
+# Average glyph width of the 9px names above panel 5's bars.
+_KNOWN_TE_CHAR_PX = 5.0
 
 # Panel 5 row metrics, in axis units. A sub-lane is one domain's height; a row
 # is as many sub-lanes as its busiest overlap needs.
@@ -389,7 +415,10 @@ PANEL_HELP = {
         "Finding a broken domain and finding nothing are different results, and "
         "an ORF-finder-then-align search cannot tell them apart.<br><br>"
         "A hollow arrow marked <b>=</b> is a named element from blastp, not a "
-        "domain model. Hits are evidence, never a classification."
+        "domain model.<br><br>"
+        "The pale bars under the ORFs are <b>known TEs</b>: stretches of the "
+        "consensus that rmblastn aligns to a known family's DNA, the strongest "
+        "hit per region. Hits are evidence, never a classification."
     ),
     6: (
         "The seed alignment, in the shape of Dfam's own seed track.<br><br>"
@@ -443,6 +472,13 @@ class SheetData:
     # those past the lane cap. Panel 5 draws a readable subset; this is what the
     # sheet's expandable table lists, so nothing found is only in a log file.
     homology_all: list = field(default_factory=list)
+    # Panel 5's known-TE rows: rmblastn alignments to known TE families. The
+    # first list is what knowntes.select_for_sheet placed, the second every
+    # alignment found, for the table under the sheet. known_library names
+    # what was searched.
+    known_tes: list = field(default_factory=list)
+    known_tes_all: list = field(default_factory=list)
+    known_library: str = ""
     # Seed-QC (--seed-qc): per-consensus-position alignment depth from the
     # Stockholm seed, and the externally supplied expected classification.
     seed_depth: np.ndarray | None = None
@@ -541,11 +577,12 @@ def build_figure(data: SheetData, theme: Theme) -> go.Figure:
     heights: list[float] = [1.0]
     # Panel 5 now carries the ORFs as well as the homology, so it takes the
     # larger share; panel 4 is down to terminal-repeat candidates alone.
-    if data.has_homology or data.orfs:
+    if data.has_homology or data.orfs or data.known_tes:
         specs += [[{"rowspan": 2}, {}], [None, {}]]
         heights += [0.42, 0.58]
         structure_row, homology_row = 2, 3
-        titles += ["5 · ORFs and protein homology"]
+        titles += ["5 · ORFs, protein homology and known TEs" if data.known_tes
+                   else "5 · ORFs and protein homology"]
     else:
         specs += [[{}, {}]]
         heights += [1.0]
@@ -1318,7 +1355,7 @@ def _panel_homology(fig: go.Figure, data: SheetData, theme: Theme, row: int, col
         )
 
     rows = annotation_rows.build(list(data.orfs), hits, data.consensus_length)
-    if not rows:
+    if not rows and not data.known_tes:
         _empty_note(fig, "no ORFs and no protein homology", theme, row, col)
         fig.update_yaxes(showticklabels=False, showgrid=False, zeroline=False, row=row, col=col)
         fig.update_xaxes(title_text="consensus (bp)", row=row, col=col)
@@ -1439,6 +1476,36 @@ def _panel_homology(fig: go.Figure, data: SheetData, theme: Theme, row: int, col
         tickvals.append(centre)
         y -= height * _SUBLANE + _ROW_GAP
 
+    # Known TEs: one row per lane, under the ORFs. A pale bar with a light core,
+    # so it cannot be taken for a protein domain's solid arrow.
+    known_names: list[tuple] = []
+    for lane, placed in enumerate(_known_te_lanes(data.known_tes, data.consensus_length)):
+        for hit, text_x, text_position in placed:
+            named = nomenclature.resolve(hit.class_label)
+            key = tetypes.class_of_repeatmasker_label(named.label if named else hit.class_label)
+            tint = tetypes.colour(key)
+            _known_te_bar(fig, hit, y, tint, theme, row, col,
+                          named.short if named else hit.class_label)
+            seen_classes.setdefault(key, tint)
+            # The name alone: the class is the bar's colour, and it is spelled
+            # out in the hover and in the table under the sheet.
+            known_names.append((text_x, y, hit.name, text_position))
+        ticktext.append("known TEs" if lane == 0 else "")
+        tickvals.append(y)
+        y -= _SUBLANE + _ROW_GAP
+    if known_names:
+        fig.add_trace(
+            go.Scatter(
+                x=[n[0] for n in known_names], y=[n[1] for n in known_names], mode="text",
+                text=[n[2] for n in known_names],
+                textposition=[n[3] for n in known_names],
+                textfont=dict(size=9, color=theme.muted),
+                showlegend=False, hoverinfo="skip",
+                meta={"teaidKnownTEName": True},
+            ),
+            row=row, col=col,
+        )
+
     if name_text:
         fig.add_trace(
             go.Scatter(
@@ -1474,6 +1541,72 @@ def _panel_homology(fig: go.Figure, data: SheetData, theme: Theme, row: int, col
         col=col,
     )
     fig.update_xaxes(title_text="consensus (bp)", row=row, col=col)
+
+
+def _known_te_lanes(hits: list, consensus_length: int) -> list[list[tuple]]:
+    """Pack known-TE hits into rows so that neither bars nor names collide.
+
+    Returns rows of ``(hit, name_x, name_position)``. A hit takes the width of
+    its bar or of its name, whichever is wider: a 130 bp hit on a 12 kb
+    consensus is a few pixels under a name of twenty characters. The name sits
+    centred above the bar, except near an end of the consensus, where it
+    starts or ends with the bar so the axis does not cut it.
+    """
+    per_px = consensus_length * (1 + 2 * X_PAD_FRACTION) / _CELL
+    lanes: list[list[tuple]] = []
+    reach: list[float] = []
+    for hit in sorted(hits, key=lambda h: h.start):
+        width = (len(hit.name) + 1) * _KNOWN_TE_CHAR_PX * per_px
+        middle = (hit.start + hit.end) / 2
+        if middle - width / 2 < 0:
+            left, right, placed = hit.start, max(hit.end, hit.start + width), (hit.start, "top right")
+        elif middle + width / 2 > consensus_length:
+            left, right, placed = min(hit.start, hit.end - width), hit.end, (hit.end, "top left")
+        else:
+            half = max((hit.end - hit.start) / 2, width / 2)
+            left, right, placed = middle - half, middle + half, (middle, "top center")
+        for index, edge in enumerate(reach):
+            if edge <= left:
+                lanes[index].append((hit, *placed))
+                reach[index] = right
+                break
+        else:
+            lanes.append([(hit, *placed)])
+            reach.append(right)
+    return lanes
+
+
+def _known_te_bar(fig, hit, y, tint, theme, row, col, class_text: str) -> None:
+    """One known-TE alignment: a pale bar with a light core and a strand tick."""
+    tail, head = (hit.start, hit.end) if hit.strand == "+" else (hit.end, hit.start)
+    first, last = hit.coordinates_1based()
+    hover = (
+        f"<b>{hit.name}</b> {class_text}<br>"
+        f"consensus {first:,}-{last:,} ({hit.strand})<br>"
+        f"score {hit.score:,.0f} · {hit.divergence:.1f}% substitutions<br>"
+        f"aligns to {hit.te_start:,}-{hit.te_end:,} of its {hit.te_length:,} bp "
+        f"({hit.te_coverage:.0%})<extra></extra>"
+    )
+    for colour, width, opacity, hovering in ((tint, 7, 0.55, True), (theme.surface, 2.5, 1.0, False)):
+        fig.add_trace(
+            go.Scatter(
+                x=[tail, head], y=[y, y], mode="lines",
+                line=dict(color=colour, width=width), opacity=opacity, showlegend=False,
+                hovertemplate=hover if hovering else None,
+                hoverinfo=None if hovering else "skip",
+                meta={"teaidKnownTE": True},
+            ),
+            row=row, col=col,
+        )
+    fig.add_trace(
+        go.Scatter(
+            x=[head], y=[y], mode="markers",
+            marker=dict(symbol="triangle-right-open" if head >= tail else "triangle-left-open",
+                        size=7, color=tint, line=dict(width=1.5, color=tint)),
+            showlegend=False, hoverinfo="skip",
+        ),
+        row=row, col=col,
+    )
 
 
 def _hit_bar(fig, hit, y, tint, theme, row, col, *, hollow: bool) -> None:
@@ -1680,13 +1813,15 @@ def _layout(
         f"<span style='font-size:12px;color:{theme.text_secondary}'>"
         f"{' &nbsp;·&nbsp; '.join(subtitle_bits)}</span>"
     )
-    if data.sources:
+    source_lines = _source_lines(data.sources)
+    if source_lines:
         title_text += (
-            f"<br><span style='font-size:11px;color:{theme.muted}'>"
-            f"from &nbsp;{' &nbsp;+&nbsp; '.join(data.sources)}</span>"
+            f"<br><span style='font-size:11px;color:{theme.muted}'>from &nbsp;"
+            + " &nbsp;+<br>".join(" &nbsp;+&nbsp; ".join(line) for line in source_lines)
+            + "</span>"
         )
-    # The provenance line needs its own room in the top margin.
-    top_margin = _MARGIN_T + (_SOURCE_LINE_PX if data.sources else 0)
+    # Each provenance line needs its own room in the top margin.
+    top_margin = _MARGIN_T + _SOURCE_LINE_PX * len(source_lines)
 
     fig.update_layout(
         title=dict(
@@ -1954,27 +2089,26 @@ _HTML_TEMPLATE = r"""<!doctype html>
     if (gd.on) attach(); else window.addEventListener('load', attach);
   }})();
 
-  // Protein-hit table: export what the panel could not draw.
-  (function () {{
-    var rows = window.__teaidHits;
+  // Hit tables: export what the panel could not draw.
+  function exportTable(rows, saveId, copyId, fileName) {{
     if (!rows || !rows.length) return;
     var head = Object.keys(rows[0]);
     var tsv = [head.join('\t')].concat(
       rows.map(function (r) {{ return head.map(function (k) {{ return r[k]; }}).join('\t'); }})
     ).join('\n');
 
-    var save = document.getElementById('teaid-hits-download');
+    var save = document.getElementById(saveId);
     if (save) save.addEventListener('click', function () {{
       // A blob URL rather than a data: URI — a large table exceeds what some
       // browsers accept in a URL.
       var url = URL.createObjectURL(new Blob([tsv], {{type: 'text/tab-separated-values'}}));
       var a = document.createElement('a');
-      a.href = url; a.download = {tsv_name!r};
+      a.href = url; a.download = fileName;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () {{ URL.revokeObjectURL(url); }}, 1000);
     }});
 
-    var copy = document.getElementById('teaid-hits-copy');
+    var copy = document.getElementById(copyId);
     if (copy) copy.addEventListener('click', function () {{
       // Clipboard works where a download is blocked, e.g. a sandboxed viewer.
       navigator.clipboard.writeText(tsv).then(
@@ -1982,7 +2116,9 @@ _HTML_TEMPLATE = r"""<!doctype html>
         function () {{ copy.textContent = 'Copy failed — select the table'; }}
       );
     }});
-  }})();
+  }}
+  exportTable(window.__teaidHits, 'teaid-hits-download', 'teaid-hits-copy', {tsv_name!r});
+  exportTable(window.__teaidKnown, 'teaid-known-download', 'teaid-known-copy', {known_name!r});
 </script>
 </body>
 </html>
@@ -2030,6 +2166,42 @@ def protein_hit_rows(data: SheetData) -> list[dict]:
             "reason": _undrawn_reason(hit, id(hit) in drawn, id(hit) in selected),
         })
     return rows
+
+
+KNOWN_TE_COLUMNS = ("consensus", "name", "class", "wicker", "lineage", "start", "end",
+                    "strand", "score", "divergence_pct", "te_start", "te_end", "te_length",
+                    "te_coverage_pct", "drawn", "reason")
+# Rows of the known-TE table the HTML sheet carries. A consensus of a large
+# family aligns to hundreds of known entries; --tables writes every one.
+MAX_KNOWN_TE_ROWS = 200
+
+
+def known_te_rows(data: SheetData, limit: int | None = None) -> list[dict]:
+    """Every known-TE alignment as one row, 1-based, strongest first."""
+    drawn = {id(h) for h in data.known_tes}
+    rows = []
+    for hit in sorted(data.known_tes_all or data.known_tes, key=lambda h: (-h.score, h.start)):
+        named = nomenclature.resolve(hit.class_label)
+        start, end = hit.coordinates_1based()
+        rows.append({
+            "consensus": data.family,
+            "name": hit.name,
+            "class": named.label if named else hit.class_label,
+            "wicker": named.wicker if named else "",
+            "lineage": named.lineage if named else "",
+            "start": start,
+            "end": end,
+            "strand": hit.strand,
+            "score": f"{hit.score:.0f}",
+            "divergence_pct": f"{hit.divergence:.1f}",
+            "te_start": hit.te_start,
+            "te_end": hit.te_end,
+            "te_length": hit.te_length,
+            "te_coverage_pct": f"{hit.te_coverage * 100:.0f}",
+            "drawn": "yes" if id(hit) in drawn else "no",
+            "reason": "" if id(hit) in drawn else (hit.left_out or "not selected"),
+        })
+    return rows if limit is None else rows[:limit]
 
 
 def _undrawn_reason(hit, drawn: bool, selected: bool) -> str:
@@ -2102,6 +2274,59 @@ def _hits_table(data: SheetData, theme: Theme, tsv_name: str) -> tuple[str, str]
     return markup, _json.dumps(rows)
 
 
+def _known_te_table(data: SheetData) -> tuple[str, str]:
+    """The expandable table of known-TE alignments, and its JSON for export."""
+    import html as _html
+    import json as _json
+
+    every = data.known_tes_all or data.known_tes
+    if not every:
+        return "", "null"
+    rows = known_te_rows(data, MAX_KNOWN_TE_ROWS)
+    headers = ["name", "class", "wicker", "start", "end", "strand", "score", "divergence_pct",
+               "te_start", "te_end", "te_length", "te_coverage_pct", "drawn", "reason"]
+    labels = ["known TE", "class", "Wicker", "start", "end", "str", "score", "% subst.",
+              "TE start", "TE end", "TE bp", "% of TE", "drawn", "why not drawn"]
+    body = []
+    for row in rows:
+        cells = []
+        for key in headers:
+            value = _html.escape(str(row[key]))
+            tip = (f' title="{_html.escape(row["lineage"])}"'
+                   if key == "class" and row["lineage"] else "")
+            css = ' class="name"' if key == "name" else ""
+            cells.append(f"<td{css}{tip}>{value}</td>")
+        body.append(f'<tr class="{"" if row["drawn"] == "yes" else "collapsed"}">'
+                    f'{"".join(cells)}</tr>')
+
+    by_class = knowntes.families_by_class(every)
+    families = sum(n for _, n in by_class)
+    spread = ", ".join(f"{nomenclature.short(label)} {n}" for label, n in by_class[:4])
+    summary = (
+        f"{len(every):,} known-TE hit{'s' if len(every) != 1 else ''}"
+        + (f" in {data.known_library}" if data.known_library else "")
+        + f" — {len(data.known_tes)} drawn; {families:,} "
+        + ("family" if families == 1 else "families") + f" hit: {spread}"
+        + (f" and {len(by_class) - 4} more classes" if len(by_class) > 4 else "")
+        + (f"; the {MAX_KNOWN_TE_ROWS} strongest are listed, and --tables writes all"
+           if len(every) > MAX_KNOWN_TE_ROWS else "")
+    )
+    markup = (
+        '<details class="teaid-hits">'
+        f"<summary>{_html.escape(summary)}</summary>"
+        '<div class="teaid-hits-actions">'
+        '<button type="button" id="teaid-known-download">Download TSV</button>'
+        '<button type="button" id="teaid-known-copy">Copy TSV</button>'
+        "</div>"
+        '<div class="teaid-hits-scroll"><table><thead><tr>'
+        + "".join(f"<th>{_html.escape(l)}</th>" for l in labels)
+        + "</tr></thead><tbody>"
+        + "".join(body)
+        + "</tbody></table></div></details>"
+    )
+    return markup, _json.dumps(rows)
+
+
 LOGO = Path(__file__).parent / "data" / "logo.png"
 
 
@@ -2153,6 +2378,10 @@ def write_html(fig: go.Figure, path, data: SheetData, theme: Theme) -> None:
     hits_markup, hits_json = _hits_table(data, theme, tsv_name)
     if hits_markup:
         plot_div += f"\n<script>window.__teaidHits = {hits_json};</script>"
+    known_name = f"{data.family}.known_te_hits.tsv"
+    known_markup, known_json = _known_te_table(data)
+    if known_markup:
+        plot_div += f"\n<script>window.__teaidKnown = {known_json};</script>"
 
     path = str(path)
     with open(path, "w", encoding="utf-8") as handle:
@@ -2172,8 +2401,9 @@ def write_html(fig: go.Figure, path, data: SheetData, theme: Theme) -> None:
                 plot=plot_div,
                 reset=json.dumps(reset),
                 div_id=div_id,
-                hits_table=hits_markup,
+                hits_table=hits_markup + known_markup,
                 tsv_name=tsv_name,
+                known_name=known_name,
                 alarm=STATUS_BELOW_FLOOR,
                 junction_full=data.consensus_length,
                 width_max=WIDTH_ZOOM_MAX,

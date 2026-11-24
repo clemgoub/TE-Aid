@@ -27,8 +27,8 @@ from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from pathlib import Path
 
-from . import (__version__, analysis, classcheck, genome, homology, orfs, proteins,
-               readers, report, tables, theme)
+from . import (__version__, analysis, classcheck, genome, homology, knowntes, orfs,
+               proteins, readers, report, rmblast, tables, theme)
 from .readers import stockholm
 from .records import Annotation, DivergenceKind
 from .sequences import Consensus, read_fasta
@@ -334,8 +334,94 @@ def build_parser() -> argparse.ArgumentParser:
         help="rebuild the cached protein library even if it is present",
     )
 
+    known = parser.add_argument_group("known TEs (panel 5)")
+    known.add_argument(
+        "--no-known-tes", action="store_true",
+        help="skip the known-TE rows (no rmblastn call)",
+    )
+    known.add_argument(
+        "--known-tes", metavar="FILE",
+        help="a FASTA library of known TEs to search instead of Dfam's curated families; "
+             "headers as RepeatMasker writes them, name#Class/Family",
+    )
+    known.add_argument(
+        "--rebuild-known-tes", action="store_true",
+        help="fetch the curated families of the current Dfam release again, "
+             "replacing the cached copy",
+    )
+
+    parser.add_argument(
+        "--setup", action="store_true",
+        help="install what TE-Aid installs for itself (RMBlast, Dfam's curated families "
+             "and the protein library), then exit. Run it once where there is network "
+             "access; later runs need none",
+    )
     parser.add_argument("--version", action="version", version=f"teaid {__version__}")
     return parser
+
+
+def _known_te_library(args, log) -> tuple[dict, object]:
+    """(programs, library) for the known-TE search, installing and building as needed.
+
+    Raises rmblast.Unavailable or knowntes.LibraryError with a message fit for
+    a sheet note.
+    """
+    programs = rmblast.ensure(log=log)
+    library = knowntes.build(programs=programs, fasta=args.known_tes,
+                             force=args.rebuild_known_tes, log=log)
+    return programs, library
+
+
+def _known_tes(args, consensus, notes, sources, prep: "_Prepared") -> tuple[list, list, str]:
+    """Known-TE hits for panel 5: (hits drawn, every hit, the library's name).
+
+    Like the protein row, this degrades to nothing drawn and a note saying
+    why. A machine without network access on its first run, or a platform
+    RMBlast has no package for, loses these rows and keeps the other panels.
+    """
+    log = lambda m: print(f"teaid: {m}", file=sys.stderr)  # noqa: E731
+    if prep.known_error:
+        notes.append(f"known-TE rows skipped: {prep.known_error}")
+        return [], [], ""
+    try:
+        if prep.known_library is not None:
+            programs, library = prep.known_programs, prep.known_library
+        else:
+            programs, library = _known_te_library(args, log)
+        hits = knowntes.search(consensus.sequence, library, programs, cpus=args.cpus)
+    except (rmblast.Unavailable, knowntes.LibraryError, RuntimeError, OSError) as exc:
+        print(f"teaid: warning: known-TE rows skipped: {exc}", file=sys.stderr)
+        notes.append(f"known-TE rows skipped: {exc}")
+        return [], [], ""
+    sources.append(f"known TEs <b>{library.label}</b> ({rmblast.describe(programs)})")
+    drawn = knowntes.select_for_sheet(hits)
+    if len(hits) > len(drawn):
+        notes.append(f"{len(hits) - len(drawn):,} further known-TE "
+                     f"hit{'s' if len(hits) - len(drawn) != 1 else ''} not drawn: one hit "
+                     f"per region, the {knowntes.MAX_DRAWN} strongest; see the table "
+                     f"under the sheet")
+    return drawn, hits, library.label
+
+
+def _setup(args) -> int:
+    """--setup: install RMBlast and build both libraries, reporting each."""
+    log = lambda m: print(f"teaid: {m}", file=sys.stderr)  # noqa: E731
+    failed = False
+    try:
+        programs, library = _known_te_library(args, log)
+        print(f"known TEs: {library.label}, {library.families:,} families "
+              f"({rmblast.describe(programs)})")
+    except (rmblast.Unavailable, knowntes.LibraryError, OSError) as exc:
+        print(f"teaid: known-TE rows will be skipped: {exc}", file=sys.stderr)
+        failed = True
+    try:
+        library = proteins.build(deep=args.deep, repeatpeps=args.repeatpeps,
+                                 force=args.rebuild_proteins, log=log)
+        print(f"proteins: {', '.join(library.tiers)}")
+    except proteins.LibraryError as exc:
+        print(f"teaid: the protein row will be skipped: {exc}", file=sys.stderr)
+        failed = True
+    return EXIT_NO_INPUT if failed else EXIT_OK
 
 
 def _protein_homology(args, consensus, found_orfs, notes, sources,
@@ -489,6 +575,9 @@ class _Prepared:
     genome_db: Path | None = None
     protein_library: object | None = None
     protein_error: str | None = None
+    known_library: object | None = None
+    known_programs: dict | None = None
+    known_error: str | None = None
     stem: str | None = None
     # Filled in by the run, for the batch manifest and index.
     facts: dict = dataclass_field(default_factory=dict)
@@ -747,6 +836,8 @@ def _load_seed(args, prep: _Prepared) -> _Loaded | int:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.setup:
+        return _setup(args)
 
     if not 0 < args.full_length_threshold <= 1:
         parser.error("--full-length-threshold must be in (0, 1]")
@@ -875,6 +966,13 @@ def _draw(args, chosen: str, prep: _Prepared) -> int:
         if protein_hits and seed is not None and args.seed_qc:
             class_check = classcheck.check(seed.expected_class, protein_hits)
 
+    known_drawn: list = []
+    known_all: list = []
+    known_label = ""
+    if not args.no_known_tes:
+        known_drawn, known_all, known_label = _known_tes(
+            args, consensus, notes, loaded.sources, prep)
+
     data = report.SheetData(
         family=consensus.bare_name,
         consensus_length=consensus_length,
@@ -892,6 +990,9 @@ def _draw(args, chosen: str, prep: _Prepared) -> int:
         notes=notes,
         homology=protein_hits,
         homology_all=all_hits if not args.no_homology else [],
+        known_tes=known_drawn,
+        known_tes_all=known_all,
+        known_library=known_label,
         class_check=class_check,
         partial_opacity=0.65 if args.alpha is None else args.alpha,
         full_opacity=0.9 if args.full_length_alpha is None else args.full_length_alpha,
@@ -1075,6 +1176,13 @@ def _batch(args, chosen: str) -> int:
         except proteins.LibraryError as exc:
             base.protein_error = str(exc)
             log(f"warning: protein row skipped for every family: {exc}")
+    if not args.no_known_tes:
+        # Installed and built once here, like the protein library above.
+        try:
+            base.known_programs, base.known_library = _known_te_library(args, log)
+        except (rmblast.Unavailable, knowntes.LibraryError, OSError) as exc:
+            base.known_error = str(exc)
+            log(f"warning: known-TE rows skipped for every family: {exc}")
 
     families = _family_list(args, names)
     if isinstance(families, int):
@@ -1090,7 +1198,10 @@ def _batch(args, chosen: str) -> int:
     def prep_for(family: str) -> _Prepared:
         prep = _Prepared(library=base.library, genome_db=base.genome_db,
                          protein_library=base.protein_library,
-                         protein_error=base.protein_error, stem=stems[family])
+                         protein_error=base.protein_error,
+                         known_library=base.known_library,
+                         known_programs=base.known_programs,
+                         known_error=base.known_error, stem=stems[family])
         if chosen == "stk":
             prep.seed = seeds.get(family)
         if annotation is not None:

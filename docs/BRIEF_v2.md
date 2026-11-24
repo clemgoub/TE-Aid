@@ -34,8 +34,8 @@ structure (TIR/LTR suggestions, ORFs, protein hits).
 3. **Stockholm (Dfam seed) input** — copies, coordinates, the alignment *and*
    the consensus all come from the seed (§7). Combines with `--annot`.
 4. **Stronger homology evidence**: frameshift-aware translated pHMM search
-   (BATH) for protein hits, and optional nucleotide hits against a taxonomic
-   slice of Dfam.
+   (BATH) for protein hits, and nucleotide hits against Dfam's curated
+   families (RMBlast; see §5.1, changed 2026-11-24).
 
 **Hard scope boundary: TE-Aid never asserts a classification.** It renders
 evidence — best protein hits, best nucleotide hits, structure — and leaves the
@@ -59,7 +59,7 @@ opinion. Do not add a "predicted class" line.
 | Seed-QC panels | Flag-gated `--seed-qc`; off by default. Appended as a row *below* the 2×2 grid, so the default sheet has the **same layout** whatever the input was — only the provenance line under the title differs |
 | Classification | Never asserted (§1) |
 | Protein library | **Three tiers (decided 2026-08-25, see §5.1a).** Default = curated Pfam pHMMs ∪ pHMMs for only the superfamilies Pfam cannot model — 233 MB searched. Fallback = `blastp` vs full RepeatPeps, as v1. `--deep` = full RepeatPeps as single-sequence pHMMs (~6.4 GB), built on demand and cached; it **replaces** tiers 1–2; tier 3 also runs under `--deep` (2026-11-24). The default draws confident hits only (2026-11-24, §5.1a). The original "Pfam ∪ all of RepeatPeps as pHMMs" is **superseded**: it is a 6.4 GB model file |
-| Nucleotide library | Dfam FamDB only requirement; user-supplied merged famdb works via the same path |
+| Nucleotide library | **Changed 2026-11-24:** the curated families of the current Dfam release, fetched from dfam.org as EMBL and searched with `rmblastn`; no FamDB. `--known-tes FILE` searches a user's FASTA library instead. The FamDB-slice plan below is superseded |
 | Benchmark set | ~20 families from `GCA_963082875.1` (the dev-data goby) stratified by order, **plus** a Dfam-curated subset for recall — see §5.5 |
 | Sheet layout | **v1's 2×2 quadrant grid is load-bearing and must be preserved** — the whole sheet readable at a glance, with the dot-plot at a true 1:1 aspect. This is a large part of why v1 is used. Do not replace it with a vertical stack. |
 | Panel 4 / 5 | The bottom-right quadrant splits into stacked sub-panels (0.42 / 0.58) **by provenance**: panel 4 is what the *dot-plot* implies (terminal-repeat candidates only), panel 5 is what *sequence annotation* implies (ORFs with their domain hits). Revised 2026-08-25 — ORFs moved out of panel 4 |
@@ -201,7 +201,8 @@ between cards and the next title (`_V_SPACING`).
    curators are used to; colour is never the only channel, since each domain's
    name sits above its arrow (moved out of the tick gutter on 2026-11-05, where
    long names ran out of the card) and a bare ORF row names its length and
-   strand in the gutter. Also: best nucleotide hits (§5.1), pending.
+   strand in the gutter. Under the ORFs: the known TE families the consensus
+   aligns to (§5.1), one pale bar per hit, added 2026-11-24.
 
    Two rules the layout depends on, both argued in full where the code lives:
    **a hit is housed by reading frame, not by coordinate overlap**
@@ -368,6 +369,26 @@ for v2.0 as follows:
 
 We chose the two tier-2 rules after the run, on its own hits.
 `bench/README.md` gives the counts on those hits and lists what is still open.
+
+**Known-TE rows — `rmblastn` against Dfam's curated families. Decided
+2026-11-24 by the maintainer; the `nhmmer` plan under it is superseded.**
+- The search is RepeatClassifier's search against known consensi, with its
+  settings, and none of its decision: TE-Aid draws the hits (`teaid/knowntes.py`).
+- The maintainer chose `rmblastn` over `blastn` because it is built for TEs
+  and more sensitive on them.
+- The library is the curated families of the Dfam release current when the
+  library is built, taken from `Dfam-curated_only-#.embl.gz`. It needs no
+  FamDB and no `--species`: searching all 30,646 families of Dfam 4.0 took
+  0.3 to 17 s per consensus in the first tests.
+- **Any dependency of TE-Aid is delivered with it or installed by it**
+  (maintainer, 2026-11-24). RMBlast is the first to follow the rule:
+  `teaid/rmblast.py` pins a release from repeatmasker.org/rmblast and installs
+  it. `comparison.matrix`, from RepeatModeler, ships in `teaid/data/matrices/`;
+  the maintainer confirmed that this raises no licensing issue. BLAST+, EMBOSS
+  and BATH are still installed by the user, and moving them under the rule is
+  open.
+
+*Superseded plan, kept for the record:*
 
 **Nucleotide row — `nhmmer` against a taxonomic slice of Dfam FamDB.**
 - `--species <taxon>` extracts a famdb slice, cached under
@@ -617,7 +638,7 @@ This section is status and direction only.
 | 5 | `--stk`, `--pipeline`, `--seed-qc`, panels 6 and 8, fail-soft contract | done bar panel 7 |
 | 6 | `te_domains.tsv`, BATH, three-tier library, panel 5, `TP` flag | done, table **awaiting review** |
 | 7 | Benchmark (§5.5) → set the default protein path | next |
-| 8 | Nucleotide row: famdb slice + `nhmmer` + cache + docs | |
+| 8 | Known-TE rows: `rmblastn` vs Dfam's curated families + install + cache + docs | done 2026-11-24 |
 | 9 | TSD detection in the flank path (§5.2) + `#=GF TD` | |
 | 10 | `--blastn` legacy path, with the leakiness warning | done 2026-09-24/25 as `--genome` (`-g`, `--blastn`); every v1 flag accepted with its v1 meaning (`-f` threshold, `-t`/`-T` tables, `-a`, `-F`, `-y`) except `-D`, ignored, and `-r`, given a new rule on 2026-09-28 (best hit per locus, interrupted copies joined); family moved to `-n` |
 | 11 | Tag `v2.0` | |
