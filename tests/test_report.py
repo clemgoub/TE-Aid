@@ -9,7 +9,7 @@ import re
 import numpy as np
 import pytest
 
-from teaid import report, theme
+from teaid import classcheck, nomenclature, report, theme
 from teaid.analysis import SelfHit
 from teaid.homology import ProteinHit
 from teaid.orfs import ORF
@@ -562,6 +562,24 @@ class TestHomologyLaneSelection:
         assert drawn_in_table == len(fig.layout.yaxis5.ticktext)
 
 
+class TestClassLabel:
+    """The title prints the class under its Dfam/RepeatMasker label, with the
+    Wicker code, and keeps the input's own name when the label replaces it."""
+
+    @staticmethod
+    def _title(label):
+        return report.build_figure(make_data(class_label=label), theme.LIGHT).layout.title.text
+
+    def test_a_dfam_label_gains_its_wicker_code(self):
+        assert "LTR/Gypsy · RLG" in self._title("LTR/Gypsy")
+
+    def test_a_replaced_name_is_kept_beside_the_label(self):
+        assert "DNA/hAT · DTA (given as DNA/DTA)" in self._title("DNA/DTA")
+
+    def test_an_unknown_label_is_printed_as_given(self):
+        assert "Banana/Split" in self._title("Banana/Split")
+
+
 class TestHitsTable:
     def test_lists_every_hit_including_collapsed_ones(self, tmp_path):
         drawn = hit(query="kept", start=0, end=300)
@@ -585,6 +603,31 @@ class TestHitsTable:
         assert (rows["kept"]["drawn"], rows["kept"]["reason"]) == ("yes", "")
         assert rows["weak"]["reason"] == "tier-2 hit weaker than E 1e-05"
         assert rows["beaten"]["reason"] == "lost its region to a stronger hit"
+
+    def test_classes_are_printed_under_their_dfam_label_with_the_wicker_code(self):
+        """A RepeatPeps model carries its class in its name, here under a label
+        Dfam has retired; a Pfam domain takes its order from the curated table."""
+        model = hit(query="Penelope-1_DR_pol#LINE/Penelope", query_accession="-",
+                    source="repeatpeps-gaps")
+        domain = hit(query="RVT_1", query_accession="PF00078.33", start=900, end=1200)
+        rows = {r["name"]: r for r in report.protein_hit_rows(
+            make_data(homology=[model, domain], homology_all=[model, domain]))}
+        assert (rows["Penelope-1_DR_pol"]["class"], rows["Penelope-1_DR_pol"]["wicker"]) == (
+            "PLE", "RPP")
+        assert rows["Penelope-1_DR_pol"]["lineage"].endswith("Penelope-like_Elements")
+        given = classcheck.domain_orders()["PF00078"]
+        assert rows["RVT_1"]["class"] == (nomenclature.resolve(given).label
+                                          if nomenclature.resolve(given) else given)
+
+    def test_the_lineage_is_the_class_cells_tooltip(self, tmp_path):
+        model = hit(query="Polinton-1_DR_int#DNA/Maverick", query_accession="-",
+                    source="repeatpeps-gaps")
+        data = make_data(homology=[model], homology_all=[model])
+        path = tmp_path / "sheet.html"
+        report.write_html(report.build_figure(data, theme.LIGHT), path, data, theme.LIGHT)
+        html = path.read_text()
+        assert '<th>Wicker</th>' in html and "<td>DMM</td>" in html
+        assert 'title="Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;' in html
 
     def test_a_hit_past_the_lane_cap_says_so(self):
         many = [hit(query=f"d{i}", start=i * 400, end=i * 400 + 300, score=200.0 - i,

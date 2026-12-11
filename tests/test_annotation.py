@@ -134,6 +134,8 @@ class TestV1Palette:
         ("DNA/Cryp", "CRY"),
         ("LINE/Penelope", "PLE"),
         ("LTR/DIRS", "DIRS"),
+        ("YR/Ngaro", "DIRS"),             # Dfam classification 2.0.0
+        ("DNA/RC-Helitron1", "RC"),
     ])
     def test_v1_relabelling_beats_the_general_prefix(self, label, key):
         """v1 rewrote these before collapsing DNA -> TIR and they must still

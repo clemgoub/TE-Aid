@@ -1,0 +1,237 @@
+# Built by tools/build_classification.py; do not edit by hand.
+# Dfam classification 2.0.0, https://github.com/Dfam-consortium/dfam-classification (commit 4dda422), CC0, read 2026-12-11.
+# label: the Dfam/RepeatMasker label. dfc_id: the term's identifier in the classification.
+# wicker: the three-letter code of Wicker et al. 2007 (class, order, superfamily), X where
+#   Dfam leaves a level open. wicker_from: dfam, or parent when taken from the nearest ancestor.
+label	dfc_id	wicker	wicker_from	lineage	curcio_derbyshire	piegu
+Other/DNA_virus	DFC:0000002			Accidental;Normally_Non-integrating_Virus		
+ARTEFACT	DFC:0000003			Artifact		
+DNA/Casposons	DFC:0000014			Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DNA_Polymerase;Casposon		
+DNA/Maverick	DFC:0000015	DMM	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DNA_Polymerase;Maverick		
+DNA/Maverick-Mavirus	DFC:0000016	DMM	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DNA_Polymerase;Maverick;Mavirus		
+DNA/Replitron	DFC:0000302	DHH	parent	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Replitron		
+DNA/RC-Helitron	DFC:0000303	DHH	parent	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Rolling_Circle		
+DNA/RC-Helitron1	DFC:0000019	DHH	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Rolling_Circle;Helitron-1	Y2-transposons	
+DNA/RC-Helitron2	DFC:0000020	DHH	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Rolling_Circle;Helitron-2	Y2-transposons	
+DNA/RC-Helentron	DFC:0000018	DHH	parent	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Rolling_Circle;Helitron-2;Helentron		
+DNA	DFC:0000021	DXX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase		
+DNA/AcademX	DFC:0000023	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Academ;AcademX	DDE-transposons	DDE-transposons/CutOPasI/Academ
+DNA/AcademH	DFC:0000025	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Academ;AcademH	DDE-transposons	DDE-transposons/CutOPasI/Academ
+DNA/CMC	DFC:0000027	DTC	parent	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC		
+DNA/CMC-Chapaev	DFC:0000029	DTC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Chapaev-group;Chapaev	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DNA/CMC-Chapaev-3	DFC:0000030	DTC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Chapaev-group;Chapaev-3	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DNA/CMC-EnSpm	DFC:0000031	DTC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;EnSpm	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DNA/CMC-Mirage	DFC:0000032	DTC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Mirage	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DNA/CMC-Plavaka	DFC:0000309	DTC	parent	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Plavaka		
+DNA/CMC-Transib	DFC:0000033	DTR	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;Transib	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DNA/Dada	DFC:0000034	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Dada	DDE-transposons	DDE-transposons/CutOPasI/Dada
+DNA/Ginger	DFC:0000035	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Ginger	DDE-transposons	DDE-transposons
+DNA/Ginger-1	DFC:0000036	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Ginger;Ginger-1	DDE-transposons	DDE-transposons
+DNA/Ginger-2	DFC:0000037	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Ginger;Ginger-2	DDE-transposons	DDE-transposons
+DNA/IS3EU	DFC:0000038	DXX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;IS3EU		DDE-transposons/CopOPasI/IS3
+DNA/Kolobok	DFC:0000039	DXX	parent	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok		
+DNA/Kolobok-Hydra	DFC:0000040	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok;Hydra-specific_Branch	DDE-transposons	DDE-transposons/CutOPasI/Kolobok
+DNA/Kolobok-E	DFC:0000041	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok;Kolobok-E	DDE-transposons	DDE-transposons/CutOPasI/Kolobok
+DNA/Kolobok-H	DFC:0000042	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok;Kolobok-H	DDE-transposons	DDE-transposons/CutOPasI/Kolobok
+DNA/Kolobok-T2	DFC:0000043	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok;T2	DDE-transposons	DDE-transposons/CutOPasI/Kolobok
+DNA/Merlin	DFC:0000044	DTE	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Merlin	DDE-transposons	DDE-transposons/CutOPasI/IS1595-Merlin
+DNA/MULE	DFC:0000045	DTM	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DNA/MULE-F	DFC:0000046	DTM	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like;F	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DNA/MULE-MuDR	DFC:0000047	DTM	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like;MuDR	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DNA/MULE-NOF	DFC:0000048	DTM	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like;NOF	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DNA/MULE-Ricksha	DFC:0000049	DTM	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like;Ricksha	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DNA/Novosib	DFC:0000050	DXX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Novosib		
+DNA/PIF	DFC:0000051	DTH	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger		
+DNA/PIF-HarbS	DFC:0000052	DTH	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;HarbS	DDE-transposons	DDE-transposons/CutOPasI/IS5/PIF/Harbinger
+DNA/PIF-Harbinger	DFC:0000053	DTH	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;Harbinger	DDE-transposons	DDE-transposons/CutOPasI/IS5/PIF/Harbinger
+DNA/PIF-ISL2EU	DFC:0000054	DTH	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;ISL2EU-group;ISL2EU	DDE-transposons	DDE-transposons/CutOPasI/IS5/PIF/Harbinger
+DNA/PIF-Spy	DFC:0000055	DTH	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;ISL2EU-group;Spy	DDE-transposons	DDE-transposons/CutOPasI/IS5/PIF/Harbinger
+DNA/P	DFC:0000056	DTP	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;P_Element	DDE-transposons	DDE-transposons/CutOPasI/P (?)
+DNA/P-Fungi	DFC:0000057	DTP	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;P_Element;Fungi-specific_Branch	DDE-transposons	DDE-transposons/CutOPasI/P (?)
+DNA/PiggyBac	DFC:0000059	DTB	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PiggyBac-group;PiggyBac	DDE-transposons	DDE-transposons/CutOPasI/ISI380/PiggyBac
+DNA/PiggyBac-A	DFC:0000060	DTB	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PiggyBac-group;PiggyBac-A	DDE-transposons	DDE-transposons/CutOPasI/ISI380/PiggyBac
+DNA/PiggyBac-X	DFC:0000061	DTB	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PiggyBac-group;PiggyBac-X	DDE-transposons	DDE-transposons/CutOPasI/ISI380/PiggyBac
+DNA/Sola-1	DFC:0000063	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Sola;Sola-1	DDE-transposons	DDE-transposons/CutOPasI/Sola
+DNA/Sola-2	DFC:0000064	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Sola;Sola-2	DDE-transposons	DDE-transposons/CutOPasI/Sola
+DNA/Sola-3	DFC:0000065	DTX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Sola;Sola-3	DDE-transposons	DDE-transposons/CutOPasI/Sola
+DNA/TcMar	DFC:0000066	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Ant1	DFC:0000067	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Ant1	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Cweed	DFC:0000068	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Cweed	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Gizmo	DFC:0000069	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Gizmo	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-IS885	DFC:0000070	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;IS885	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-ISRm11	DFC:0000071	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;ISRm11	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Mariner	DFC:0000072	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Mariner	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Mogwai	DFC:0000073	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Mogwai	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Sagan	DFC:0000074	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Sagan	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Stowaway	DFC:0000075	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Stowaway	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Tc1	DFC:0000076	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc1	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Fot1	DFC:0000078	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group;Fot1	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Pogo	DFC:0000079	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group;Pogo	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Tc2	DFC:0000080	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group;Tc2	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Tigger	DFC:0000081	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group;Tigger	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-Tc4	DFC:0000082	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc4	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/TcMar-m44	DFC:0000083	DTT	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;m44	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/Zator	DFC:0000084	DXX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Zator		DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DNA/Zisupton	DFC:0000085	DXX	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Zisupton		Zisupton
+DNA/hAT	DFC:0000086	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-Ac	DFC:0000087	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Activator	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-Blackjack	DFC:0000088	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Blackjack	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-Charlie	DFC:0000089	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Charlie	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-Pegasus	DFC:0000090	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Pegasus	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-Restless	DFC:0000091	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Restless	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-Tag1	DFC:0000092	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Tag1	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-Tip100	DFC:0000093	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Tip100	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-hAT1	DFC:0000094	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hAT1	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-hAT19	DFC:0000095	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hAT19	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-hAT5	DFC:0000096	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hAT5	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-hAT6	DFC:0000097	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hAT6	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-hATm	DFC:0000098	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hATm	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-hATw	DFC:0000099	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hATw	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-hATx	DFC:0000100	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hATx	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/hAT-hobo	DFC:0000101	DTA	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hobo	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DNA/IS481EU	DFC:0000304	DXX	parent	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;IS481EU		
+DNA/Crypton	DFC:0000103	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton	Y1-transposons	
+DNA/Crypton-A	DFC:0000104	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-A	Y1-transposons	
+DNA/Crypton-C	DFC:0000105	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-C	Y1-transposons	
+DNA/Crypton-F	DFC:0000106	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-F	Y1-transposons	
+DNA/Crypton-H	DFC:0000107	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-H	Y1-transposons	
+DNA/Crypton-I	DFC:0000108	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-I	Y1-transposons	
+DNA/Crypton-R	DFC:0000109	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-R	Y1-transposons	
+DNA/Crypton-S	DFC:0000110	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-S	Y1-transposons	
+DNA/Crypton-V	DFC:0000111	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-V	Y1-transposons	
+DNA/Crypton-X	DFC:0000112	DYC	dfam	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-X	Y1-transposons	
+DNA/IS607EU	DFC:0000314			Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Serine_Recombinase;IS607EU		
+LINE	DFC:0000114	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE	TP-retrotransposons	
+LINE/Ambal	DFC:0000116	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Ambal	TP-retrotransposons	
+LINE/CRE	DFC:0000117	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;CRE	TP-retrotransposons	
+LINE/Odin	DFC:0000120	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Odin	TP-retrotransposons	
+LINE/L1	DFC:0000127	RIL	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;L1	TP-retrotransposons	
+LINE/L1-Tx1	DFC:0000128	RIL	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;Tx1	TP-retrotransposons	
+LINE/R2-NeSL	DFC:0000133	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;R2-group;NeSL	TP-retrotransposons	
+LINE/R2	DFC:0000134	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;R2-group;R2	TP-retrotransposons	
+LINE/Proto1	DFC:0000130	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Proto-1	TP-retrotransposons	
+LINE/Hero	DFC:0000132	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Hero	TP-retrotransposons	
+LINE/Deceiver	DFC:0000136	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;Deceiver	TP-retrotransposons	
+LINE/Dong-R4	DFC:0000137	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;Dong-R4	TP-retrotransposons	
+LINE/RandI	DFC:0000138	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;RandI	TP-retrotransposons	
+LINE/RTE	DFC:0000156	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;RTE-like	TP-retrotransposons	
+LINE/RTE-BovB	DFC:0000159	RIT	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;RTE-like;BovB	TP-retrotransposons	
+LINE/RTEX	DFC:0000161	RIT	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;RTE-like;RTEX	TP-retrotransposons	
+LINE/Proto2	DFC:0000140	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Proto-2	TP-retrotransposons	
+LINE/CR1	DFC:0000143	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;CR1-group;CR1	TP-retrotransposons	
+LINE/L2	DFC:0000146	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;CR1-group;L2	TP-retrotransposons	
+LINE/Rex-Babar	DFC:0000147	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;Rex-Babar	TP-retrotransposons	
+LINE/R1-LOA	DFC:0000153	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;R1-group;LOA	TP-retrotransposons	
+LINE/R1	DFC:0000154	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;R1-group;R1	TP-retrotransposons	
+LINE/I	DFC:0000150	RII	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;I-group;I	TP-retrotransposons	
+LINE/I-Jockey	DFC:0000151	RIJ	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;I-group;Jockey	TP-retrotransposons	
+LINE/Tad1	DFC:0000155	RIX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;Tad1	TP-retrotransposons	
+Retroposon	DFC:0000163	RXX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter		
+Retroposon/I-derived	DFC:0000164	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;I-derived		
+Retroposon/L1-dep	DFC:0000165	RXX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;L1-dependent		
+Retroposon/SVA	DFC:0000166	RXX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;L1-dependent;SVA		
+Retroposon/L1-derived	DFC:0000167	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;L1-derived		
+Retroposon/L2-derived	DFC:0000168	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;L2-derived		
+Retroposon/R4-derived	DFC:0000169	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;R4-derived		
+Retroposon/RTE-derived	DFC:0000170	RXX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;RTE-derived		
+SINE	DFC:0000171	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE		
+SINE/5S	DFC:0000172	RSS	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter		
+SINE/5S-Deu-L2	DFC:0000174	RSS	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;Deu-core;L2-end		
+SINE/5S-Deu	DFC:0000175	RSS	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;Deu-core;Unknown_LINE-dependent		
+SINE/5S-Core-RTE	DFC:0000177	RSS	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;MIR-core;RTE-end		
+SINE/5S-RTE	DFC:0000179	RSS	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;No_or_Unknown_Core;RTE-end		
+SINE/5S-Sauria-RTE	DFC:0000181	RSS	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;Sauria-core;RTE-end		
+SINE/7SL	DFC:0000182	RSL	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;7SL-RNA_Promoter		
+SINE/Alu	DFC:0000185	RSL	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;7SL-RNA_Promoter;No-core;L1-dependent;Alu		
+SINE/U-L1	DFC:0000188	RSX	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;U-RNA_Promoter;No_or_Unknown_Core;L1-dependent		
+SINE/U	DFC:0000189	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;U-RNA_Promoter;No_or_Unknown_Core;Unknown_LINE-dependent		
+SINE/Ceph	DFC:0000192	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter;Ceph-core;RTE-end		
+SINE/Core-RTE	DFC:0000194	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter;MIR-core;RTE-end		
+SINE/Core	DFC:0000195	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter;MIR-core;Unknown_LINE-dependent		
+SINE/tRNA-Ceph-RTE	DFC:0000198	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Ceph-core;RTE-end		
+SINE/tRNA-Ceph	DFC:0000199	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Ceph-core;Unknown_LINE-dependent		
+SINE/tRNA-Deu-CR1	DFC:0000201	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;CR1-end		
+SINE/tRNA-Deu-I	DFC:0000202	RST	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;I-end		
+SINE/tRNA-Deu-L2	DFC:0000203	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;L2-end		
+SINE/tRNA-Deu-RTE	DFC:0000204	RST	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;RTE-end		
+SINE/tRNA-Deu	DFC:0000205	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;Unknown_LINE-dependent		
+SINE/MIR	DFC:0000207	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core;L2-end		
+SINE/tRNA-Mermaid	DFC:0000208	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core;Mermaid		
+SINE/tRNA-Core-RTE	DFC:0000209	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core;RTE-end		
+SINE/tRNA-Core	DFC:0000210	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core;Unknown_LINE-dependent		
+SINE/tRNA-Meta	DFC:0000212	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Meta-core;Unknown_LINE-dependent		
+SINE/ID	DFC:0000214	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No-core;L1-dependent		
+SINE/B2	DFC:0000215	RSL	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No-core;L1-dependent;B2		
+SINE/RTE-BovB	DFC:0000217	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;BovB-end		
+SINE/tRNA-CR1	DFC:0000218	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;CR1-end		
+SINE/tRNA-I	DFC:0000219	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;I-end		
+SINE/tRNA-Jockey	DFC:0000220	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Jockey-end		
+SINE/tRNA-L1	DFC:0000221	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;L1-dependent		
+SINE/tRNA-L2	DFC:0000222	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;L2-end		
+SINE/R1	DFC:0000223	RSX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;R1-end		
+SINE/tRNA-R2	DFC:0000224	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;R2-end		
+SINE/tRNA-RTE	DFC:0000225	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;RTE-end		
+SINE/tRNA-Rex	DFC:0000226	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Rex-end		
+SINE/tRNA-Tad1	DFC:0000227	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Tad1-end		
+SINE/tRNA	DFC:0000228	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Unknown_LINE-dependent		
+SINE/tRNA-Sauria-L2	DFC:0000230	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Sauria-core;L2-end		
+SINE/tRNA-Sauria-RTE	DFC:0000231	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Sauria-core;RTE-end		
+SINE/tRNA-Sauria	DFC:0000232	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Sauria-core;Unknown_LINE-dependent		
+SINE/tRNA-V-CR1	DFC:0000234	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core;CR1-end		
+SINE/tRNA-V-L2	DFC:0000235	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core;L2-end		
+SINE/tRNA-V-RTE	DFC:0000236	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core;RTE-end		
+SINE/tRNA-V	DFC:0000237	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core;Unknown_LINE-dependent		
+SINE/tRNA-V-Core-L2	DFC:0000239	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V_and_MIR-core;L2-end		
+SINE/tRNA-5S	DFC:0000242	RSX	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_5S_RNA;No_or_Unknown_Core;Unknown_LINE-dependent		
+SINE/B4	DFC:0000245	RSL	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_7SL_RNA;No-core;L1-dependent		
+SINE/tRNA-7SL	DFC:0000247	RST	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_7SL_RNA;No_or_Unknown_Core;Unknown_LINE-dependent		
+Retroposon/sno	DFC:0000248			Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;snoRNA		
+Retroposon/sno-L1	DFC:0000249			Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;snoRNA;L1-derived		
+LTR	DFC:0000251	RLX	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element		
+LTR/Pao	DFC:0000252	RLB	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Bel-Pao		
+LTR/Gypsy	DFC:0000254	RLG	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Gypsy		
+LTR/Caulimovirus	DFC:0000256	RLR	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Caulimoviridae		
+LTR/ERV	DFC:0000258	RLE	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae		
+LTR/ERV1	DFC:0000259	RLE	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV1		
+SINE/ERV1	DFC:0000260	RLE	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV1;SINE-like		
+LTR/ERVK	DFC:0000262	RLE	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;ERV2		
+LTR/ERVL	DFC:0000263	RLE	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;ERV3		
+LTR/ERVL-MaLR	DFC:0000264	RLE	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;ERV3;MaLR		
+LTR/ERV4	DFC:0000265	RLE	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;ERV4		
+LTR/ERV-Lenti	DFC:0000266	RLE	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;Lenti		
+LTR/ERV-Foamy	DFC:0000267	RLE	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Spumaretrovirinae		
+LTR/Lodin	DFC:0000311	RLX	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Lo-group;Lodin		
+LTR/Loki	DFC:0000312	RLX	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Lo-group;Lokiretrovirus		
+LTR/Copia	DFC:0000269	RLC	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Ty1-Copia		
+LTR/Troyka	DFC:0000308	RLX	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Troyka		
+YR/DIRS	DFC:0000280	RYD	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;DIRS	Y-retrotransposons	
+YR/DIRS-Q	DFC:0000281	RYD	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;DIRS;Q	Y-retrotransposons	
+YR/Ngaro	DFC:0000282	RYN	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;Ngaro	Y-retrotransposons	
+YR/TATE	DFC:0000284			Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;Viper-group;TATE		
+YR/Viper	DFC:0000285	RYV	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;Viper-group;Viper	Y-retrotransposons	
+HEART	DFC:0000306			Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;HEART		
+PLE	DFC:0000270	RPP	dfam	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements	TP-retrotransposons	
+PLE/Athena	DFC:0000271	RPP	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Athena		
+PLE/Coprina	DFC:0000273	RPP	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Coprina		
+PLE/Hydra	DFC:0000274	RPP	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Hydra		
+PLE/Naiad	DFC:0000275	RPP	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Naiad		
+PLE/Nematis	DFC:0000276	RPP	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Nematis		
+PLE/Neptune	DFC:0000277	RPP	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Neptune		
+PLE/Poseidon	DFC:0000278	RPP	parent	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Poseidon		
+Unknown	DFC:0000286			Interspersed_Repeat;Unknown		
+RNA	DFC:0000300			Interspersed_Repeat;Multicopy_RNA_Gene		
+rRNA	DFC:0000007			Interspersed_Repeat;Multicopy_RNA_Gene;rRNA		
+scRNA	DFC:0000008			Interspersed_Repeat;Multicopy_RNA_Gene;scRNA		
+snRNA	DFC:0000009			Interspersed_Repeat;Multicopy_RNA_Gene;snRNA		
+tRNA	DFC:0000010			Interspersed_Repeat;Multicopy_RNA_Gene;tRNA		
+snoRNA	DFC:0000301			Interspersed_Repeat;Multicopy_RNA_Gene;snoRNA		
+Low_complexity	DFC:0000288			Low_Complexity		
+Segmental	DFC:0000290			Segmental_Duplication		
+Satellite	DFC:0000292			Tandem_Repeat;Satellite		
+Satellite/acromeric	DFC:0000293			Tandem_Repeat;Satellite;Acromeric		
+Satellite/centromeric	DFC:0000294			Tandem_Repeat;Satellite;Centromeric		
+Satellite/macro	DFC:0000295			Tandem_Repeat;Satellite;Macro		
+Satellite/subtelomeric	DFC:0000296			Tandem_Repeat;Satellite;Subtelomeric		
+Satellite/W-chromosome	DFC:0000297			Tandem_Repeat;Satellite;W-chromosomal		
+Satellite/Y-chromosome	DFC:0000298			Tandem_Repeat;Satellite;Y-chromosomal		
+Simple_repeat	DFC:0000299			Tandem_Repeat;Simple		

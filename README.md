@@ -296,6 +296,49 @@ are left out of panel 1 and counted in the axis label. For a BED16 file whose
 producer reports something else, such as a tandem caller's array homogeneity,
 `--divergence-kind` says so for the whole file.
 
+### Class names
+
+TE-Aid prints a TE class under one name whatever name the input used: the
+Dfam/RepeatMasker label, then the three-letter code of Wicker et al. (2007)
+when Dfam gives one.
+
+```
+LINE/L1 · RIL      LTR/Gypsy · RLG      DNA/hAT-Charlie · DTA      DNA/Maverick · DMM
+```
+
+It reads the class from the consensus header (`name#Class/Family`), from each
+RepeatPeps protein, from the Pfam table's orders and from a seed's `#=GF TP`
+line. It understands these spellings:
+
+| Given | Printed as |
+|---|---|
+| a Dfam/RepeatMasker label, in any case, with or without a `?` | the label and its code |
+| a label of Dfam 4.0 that has since changed: `LINE/Dualen`, `LTR/DIRS`, `RC/Helitron` | `LINE/RandI · RIX`, `YR/DIRS · RYD`, `DNA/RC-Helitron1 · DHH` |
+| another name for a class: `Polinton`, `Copia`, `Non-LTR Retrotransposon` | `DNA/Maverick · DMM`, `LTR/Copia · RLC`, `LINE · RIX` |
+| the label RepeatPeps still uses for Penelope: `LINE/Penelope` | `PLE · RPP` |
+| a Wicker code, alone or as EDTA writes it: `RLC`, `DNA/DTA` | `LTR/Copia · RLC`, `DNA/hAT · DTA` |
+| a Dfam lineage | its label, or the label of the nearest node above it that has one |
+
+When the label replaces the name in your file, the title keeps both:
+`PLE · RPP (given as LINE/Penelope)`. A name the tables do not know is printed
+as given. For each protein hit, the hit table has the label and the code, and
+the exported TSV adds the Dfam lineage.
+
+- TE-Aid prints the labels of Dfam classification 2.0.0. The Dfam 4.0 families
+  and RepeatPeps still carry the labels of the release before. 30 of those
+  labels have changed, and TE-Aid reads them and prints the 2.0.0 label.
+- A Wicker code is coarser than a Dfam label: `RST` covers 30 SINE labels and
+  `DTT` covers 17.
+- An `X` stands for a level Dfam leaves open, as in `LINE/RandI · RIX`.
+  Wicker et al. write that at an uncertain level "an X must be used".
+- 25 labels have no code, among them the satellites, the RNAs and `Unknown`.
+
+[`tools/build_classification.py`](tools/build_classification.py) builds
+[`classification.tsv`](teaid/data/classification.tsv) and
+[`class_aliases.tsv`](teaid/data/class_aliases.tsv) from the
+[Dfam classification](https://github.com/Dfam-consortium/dfam-classification)
+repository. Run it again for a new release of the classification.
+
 ### Exit codes
 
 Non-zero codes are distinct so a pipeline can tell why a family failed, and the

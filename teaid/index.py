@@ -17,7 +17,7 @@ import html
 from collections import defaultdict
 from pathlib import Path
 
-from . import tetypes
+from . import nomenclature, tetypes
 
 CLASS_ORDER = ["LTR", "LINE", "SINE", "TIR", "RC", "MAV", "PLE", "DIRS", "Satellite",
                "Unknown"]
@@ -145,7 +145,7 @@ def _card(out_dir: Path, r: dict, colour: str) -> str:
             f'<span class="name">{html.escape(r["family"])}</span>']
     if facts.get("class_label"):
         bits.append(f'<span class="badge" style="background:{colour}">'
-                    f'{html.escape(facts["class_label"])}</span>')
+                    f'{html.escape(nomenclature.short(facts["class_label"]))}</span>')
     if not failed:
         bits.append(f'<a class="open" href="{html.escape(stem)}.teaid.html">sheet &rarr;</a>')
         length = facts.get("length", 0)

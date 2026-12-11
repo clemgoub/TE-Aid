@@ -48,6 +48,9 @@ _REPEATPEPS_CLASS = {
     "LTR": "I",
     "LINE": "I",
     "SINE": "I",
+    # Dfam classification 2.0.0 files DIRS, Ngaro and Viper under YR; they
+    # were LTR/DIRS and so on before.
+    "YR": "I",
 }
 
 
@@ -178,6 +181,8 @@ def order_of_label(label: str | None) -> tuple[str | None, str | None]:
         order = "PLE" if sub.startswith("penelope") else "LINE"
     elif head == "PLE":
         order = "PLE"
+    elif head == "YR":
+        order = "DIRS"
     elif head == "SINE":
         order = "SINE"
     elif head == "DNA":
@@ -185,8 +190,10 @@ def order_of_label(label: str | None) -> tuple[str | None, str | None]:
             order = "Maverick"
         elif sub.startswith("crypton"):
             order = "Crypton"
-        elif sub.startswith("helitron"):
+        elif sub.startswith(("helitron", "rc-")):
             order = "Helitron"
+        elif sub.startswith(("replitron", "is607")):
+            order = None  # Class II, but neither a TIR element nor a Helitron
         else:
             order = "TIR" if sub else None
     elif head == "RC":

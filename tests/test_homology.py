@@ -451,6 +451,7 @@ class TestRepeatPepsClassMapping:
 
     def test_penelope_is_class_one(self):
         assert classcheck._class_of_repeatpeps("LINE/Penelope") == "I"
+        assert classcheck._class_of_repeatpeps("YR/DIRS") == "I"
 
     def test_crypton_never_votes(self):
         """Filed under DNA but integrates with a tyrosine recombinase, so it is

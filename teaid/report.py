@@ -38,7 +38,7 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from . import annotation_rows, classcheck, homology, tetypes
+from . import annotation_rows, classcheck, homology, nomenclature, tetypes
 from .analysis import SelfHit
 from .orfs import ORF
 from .records import Annotation, DivergenceKind, Insertion, JunctionKind
@@ -1184,6 +1184,9 @@ def _panel_expected_class(
         path = [p.strip() for p in data.expected_class.split(";") if p.strip()]
         lines.append("<b>#=GF TP</b> (supplied with the seed)")
         lines.append("<br>".join(f"&#8195;{'└ ' if i else ''}{p}" for i, p in enumerate(path)))
+        named = nomenclature.resolve(data.expected_class)
+        if named is not None:
+            lines.append(f"<span style='color:{theme.text_secondary}'>= {named.short}</span>")
     else:
         lines.append(
             f"<span style='color:{theme.muted}'>the seed carries no "
@@ -1670,7 +1673,7 @@ def _layout(
     if data.orfs:
         subtitle_bits.append(f"{len(data.orfs)} ORF{'s' if len(data.orfs) != 1 else ''}")
     if data.class_label:
-        subtitle_bits.append(data.class_label)
+        subtitle_bits.append(nomenclature.given_as(data.class_label))
 
     title_text = (
         f"<b>{data.family}</b><br>"
@@ -1996,13 +1999,22 @@ def protein_hit_rows(data: SheetData) -> list[dict]:
     hits = list(data.homology_all or data.homology)
     drawn = {id(h) for h in homology_lanes(list(data.homology))}
     selected = {id(h) for h in data.homology}
+    orders = classcheck.domain_orders()
     rows = []
     for hit in sorted(hits, key=lambda h: (h.start, h.evalue)):
         start, end = hit.coordinates_1based()
+        # A RepeatPeps model carries its class in its name; a Pfam domain takes
+        # the order the curated table gives it. Either is printed under its
+        # Dfam/RepeatMasker label when the nomenclature knows it.
+        given = (getattr(hit, "source_class", None)
+                 or orders.get(hit.query_accession.split(".")[0], ""))
+        named = nomenclature.resolve(given)
         rows.append({
             "consensus": getattr(hit, "target", "") or data.family,
             "name": getattr(hit, "display_name", hit.query),
-            "class": getattr(hit, "source_class", None) or "",
+            "class": named.label if named else given,
+            "wicker": named.wicker if named else "",
+            "lineage": named.lineage if named else "",
             "accession": hit.query_accession,
             "start": start,
             "end": end,
@@ -2043,10 +2055,12 @@ def _hits_table(data: SheetData, theme: Theme, tsv_name: str) -> tuple[str, str]
     if not rows:
         return "", "null"
 
-    headers = ["name", "class", "accession", "start", "end", "strand", "evalue",
+    # The lineage is too long for a column here: it is the tooltip of the class
+    # cell, and a column of the exported TSV.
+    headers = ["name", "class", "wicker", "accession", "start", "end", "strand", "evalue",
                "score", "identity_pct", "model_coverage_pct", "frameshifts",
                "stop_codons", "source", "drawn", "reason"]
-    labels = ["hit", "class", "accession", "start", "end", "str", "E-value",
+    labels = ["hit", "class", "Wicker", "accession", "start", "end", "str", "E-value",
               "score", "% id", "% model", "shifts", "stops", "tier", "drawn",
               "why not drawn"]
 
@@ -2059,7 +2073,9 @@ def _hits_table(data: SheetData, theme: Theme, tsv_name: str) -> tuple[str, str]
             css = "name" if key == "name" else ""
             if key in ("frameshifts", "stop_codons") and row[key]:
                 css = (css + " flag").strip()
-            cells.append(f'<td class="{css}">{value}</td>' if css else f"<td>{value}</td>")
+            tip = (f' title="{_html.escape(row["lineage"])}"'
+                   if key == "class" and row["lineage"] else "")
+            cells.append(f'<td class="{css}"{tip}>{value}</td>' if css else f"<td{tip}>{value}</td>")
         body.append(f'<tr class="{" ".join(classes)}">{"".join(cells)}</tr>')
 
     n_drawn = sum(1 for r in rows if r["drawn"] == "yes")

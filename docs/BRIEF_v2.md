@@ -386,6 +386,32 @@ We chose the two tier-2 rules after the run, on its own hits.
   merged "withRBRM" famdb it flows through the same code path — identical
   format, no special casing, nothing redistributed.
 
+### 5.1b Class nomenclature
+
+**Decided 2026-11-24 by the maintainer.** TE-Aid prints every class under its
+Dfam/RepeatMasker label (`LINE/L1`) with the Wicker three-letter code beside
+it (`RIL`), whatever vocabulary the input used. `teaid/nomenclature.py` does the
+mapping from two tables that `tools/build_classification.py` builds.
+
+**Updated 2026-12-11.** Dfam released the reconciled classification as
+[dfam-classification](https://github.com/Dfam-consortium/dfam-classification)
+2.0.0 (CC0). `tools/build_classification.py` now builds both tables from that
+repository and a few names written in the script. It no longer reads the
+RepBase-Dfam reconciliation draft.
+
+- TE-Aid prints the 2.0.0 label. Each row keeps the term's `DFC:` identifier.
+- The Dfam 4.0 families and RepeatPeps still carry the labels of release
+  1.0.0. The repository's `paths.tsv` and `terms.tsv` list the term each old
+  label and lineage belonged to, so TE-Aid reads them and prints the current
+  label, with the old one beside it in the title. TE-Aid prints a name no
+  table knows as given.
+- 2.0.0 dropped the RepBase equivalents. TE-Aid takes them from the copy of
+  Dfam 4.0's tree that the repository keeps under `legacy/`.
+
+`classcheck` still uses its own order tables. Nobody has checked whether moving
+it onto the nomenclature changes the agreement calls the 2026-10-13 benchmark
+made, so that waits.
+
 ### 5.2 Dot-plot method, and the TSD correction
 
 The maintainer asked what the best dot-plot method is for identifying LTRs,
