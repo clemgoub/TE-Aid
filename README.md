@@ -25,7 +25,7 @@ The working brief for this rewrite, including every settled design decision, is
 3. **Stockholm (Dfam seed) input** — a seed carries the copies, their loci, the
    alignment and the consensus in one file.
 4. **Stronger homology evidence**: frameshift-aware translated pHMM search (BATH),
-   and optional nucleotide hits against a taxonomic slice of Dfam.
+   and nucleotide hits against the known TE families Dfam has curated (RMBlast).
 
 ## Status
 
@@ -38,8 +38,9 @@ The working brief for this rewrite, including every settled design decision, is
 | `--stk` Stockholm seed input, `--pipeline`, `--seed-qc` | ✅ done |
 | Panel 5 (ORFs + protein homology, BATH) | ✅ done |
 | `#=GF TP` disagreement flag | ✅ done |
-| Benchmark (cost and relative sensitivity) | ⬜ **next** |
-| Nucleotide row (Dfam slice + nhmmer) | ⬜ |
+| Benchmark (cost and relative sensitivity) | ✅ run once and closed, see [`bench/README.md`](bench/README.md) |
+| Known-TE rows in panel 5 (`rmblastn` vs Dfam's curated families) | ✅ done |
+| One class nomenclature (Dfam label + Wicker code) | ✅ done |
 | TSD detection, `#=GF TD` output | ⬜ |
 | `--genome` route (v1's blastn search) and v1's input flags | ✅ done |
 | Panel 7 (consensus vs library entries) | ⬜ needs an agreed input hook |
@@ -86,6 +87,31 @@ Requires Python ≥ 3.10, plus external tools on `PATH`:
 
 Any may be absent: the sheet still renders, and the affected quadrant says what
 is missing rather than disappearing.
+
+TE-Aid installs three more things for itself, on first use or ahead of time
+with `teaid --setup`:
+
+| What | From | Download | Kept on disk |
+|---|---|---|---|
+| RMBlast 2.17.1 (`rmblastn`, `makeblastdb`) | <https://www.repeatmasker.org/rmblast/> | 186 MB (macOS arm64) or 237 MB (Linux x64) | 52 MB |
+| Dfam's curated families, 30,646 in Dfam 4.0 | <https://www.dfam.org/releases/current/families/> | 31 MB | 81 MB |
+| The protein library (below) | InterPro, and your RepeatPeps.lib | 130 small requests | 240 MB |
+
+They go under `~/.teaid/`, or `$TEAID_CACHE` when that is set. TE-Aid checks the
+RMBlast package against a SHA-256 recorded in
+[`teaid/rmblast.py`](teaid/rmblast.py), and Dfam's file against the md5 Dfam
+publishes beside it.
+
+- **A machine without network access:** run `teaid --setup` once where there is
+  access to the same `~/.teaid/` (a login node, say). With `TEAID_OFFLINE=1`
+  TE-Aid downloads nothing and uses what is there.
+- **Another platform:** the RMBlast authors build packages for Linux x64 and
+  macOS arm64 only. Elsewhere TE-Aid uses an `rmblastn` and `makeblastdb` found
+  on `PATH`, and without them it leaves the known-TE rows out and says so.
+- **Usage statistics:** RMBlast reports usage statistics to repeatmasker.org,
+  as BLAST+ does to NCBI: the program version, some options, and the sizes of
+  the database and the query, without sequences. TE-Aid does not change that
+  setting. `export BLAST_USAGE_REPORT=false` turns it off.
 
 > **The v1 files are still in this branch and are not used by v2.** `TE-Aid`,
 > `consensus2genome.R`, `blastndotplot.R`, `Run-c2g.R`, `reduce.cpp`,
@@ -160,6 +186,33 @@ To see what the default holds back, use one of two flags, **at your own risk**:
 - `--deep` searches all of RepeatPeps as pHMMs and holds nothing back.
 
 A sheet made with either flag says so in its notes.
+
+### Known TEs
+
+Under the ORFs, panel 5 draws the **known TE families the consensus aligns to**,
+as pale bars with the family's name above. A SINE, a MITE or a solo LTR encodes
+no protein, so these rows are the only homology evidence on its sheet.
+
+The search is `rmblastn` against Dfam's curated families, with the settings
+RepeatClassifier uses for the same search: minimum score 250, gap penalties
+−25 and −5, word size 7, RepeatModeler's `comparison.matrix`, and scores
+adjusted for low-complexity sequence. TE-Aid draws the hits and goes no
+further. RepeatClassifier then adds the scores up per class and names one
+class; here that is left to the curator. RepeatClassifier also masks simple
+repeats in the query with TRF and RepeatMasker before it searches, and TE-Aid
+does not.
+
+- The panel draws one hit per region, the strongest, and at most six. The
+  table under the grid lists the 200 strongest with the reason each other one
+  was not drawn, and counts how many families were hit in each class. `-t`
+  writes every hit to `<stem>.known_te_hits.tsv`.
+- A consensus that is itself in Dfam hits its own entry at 0% substitutions.
+- `--known-tes FILE` searches your own FASTA library instead. Its headers must
+  be RepeatMasker's, `name#Class/Family`.
+- `--rebuild-known-tes` fetches the current Dfam release again. Until you ask,
+  TE-Aid keeps the release it has, so results do not change between runs.
+- `--no-known-tes` skips the search. On the eight consensi tried so far it
+  took 0.3 to 17 s each on one thread; the slowest was 11.6 kb long.
 
 A hit labelled **`2fs`** or **`1⊗`** carries that many frameshifts or in-frame
 stops: a domain that was once coding and has since been disrupted. Finding one is

@@ -15,7 +15,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from .report import SheetData, protein_hit_rows
+from .report import KNOWN_TE_COLUMNS, SheetData, known_te_rows, protein_hit_rows
 
 
 def _write(path: Path, header: list[str], rows: list[list]) -> Path:
@@ -50,6 +50,12 @@ def write(data: SheetData, out_dir: Path, stem: str, *, copies: bool = False) ->
         "source", "drawn", "reason"]
     written.append(_write(out_dir / f"{stem}.protein_hits.tsv", header,
                           [[row[k] for k in header] for row in hits]))
+    if data.known_library:
+        # Written whenever the known-TE search ran, hits or none, so a pipeline
+        # can tell "searched, nothing found" from "not searched".
+        known = known_te_rows(data)
+        written.append(_write(out_dir / f"{stem}.known_te_hits.tsv", list(KNOWN_TE_COLUMNS),
+                              [[row[k] for k in KNOWN_TE_COLUMNS] for row in known]))
     if copies:
         full = {id(i) for i in data.full_length}
         rows = []

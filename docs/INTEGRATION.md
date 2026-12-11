@@ -233,6 +233,17 @@ ever suspect. `--deep` **replaces** tiers 1–2 rather than adding to them, so a
 deep run carries no Pfam accessions and panel 5 loses its order-derived colours.
 Tier 3 runs in every mode.
 
+**Known TEs.** Panel 5 also draws `rmblastn` hits against Dfam's curated
+families. TE-Aid installs RMBlast and fetches the families itself, under
+`~/.teaid/` or `$TEAID_CACHE`. In a pipeline, run `teaid --setup` once in a
+step that has network access, and set `TEAID_OFFLINE=1` in the steps that draw
+sheets: TE-Aid then downloads nothing, and a sheet whose known-TE rows could
+not be drawn carries a note saying why. Batch mode installs and builds once,
+before the workers start. `known_te_hits.tsv` has one row per alignment,
+strongest first, with the same `class`, `wicker`, `lineage`, `drawn` and
+`reason` columns as the protein table; it is written with a header and no rows
+when the search ran and found nothing.
+
 **Hits held back.** By default panel 5 leaves out tier-2 hits weaker than
 E 1e-5 and lets a Pfam domain keep its region against a tier-2 model.
 `--weak-hits` or `--deep` draws them. Every hit is in `<stem>.protein_hits.tsv`
@@ -308,6 +319,7 @@ The CLI writes into `-o/--output` (default: `.`, created if absent):
 <output>/<stem>.selfhits.tsv          with --tables or --all-tables
 <output>/<stem>.orfs.tsv              with --tables or --all-tables
 <output>/<stem>.protein_hits.tsv      with --tables or --all-tables
+<output>/<stem>.known_te_hits.tsv     with --tables or --all-tables, when the known-TE search ran
 <output>/<stem>.copies.tsv            with --all-tables
 ```
 
@@ -407,7 +419,6 @@ better terminal-repeat heuristic, a panel that any curator would want.
 
 | Wanted | Blocked on |
 |---|---|
-| Panel 5's **nucleotide** row (Dfam slice + `nhmmer`) | work-order step 8 |
 | Panel 7, consensus vs contributing library entries | an agreed input hook — see below |
 | TSD detection, `#=GF TD` output | the flank-analysis path; work-order step 9 |
 
