@@ -1,0 +1,630 @@
+# Built by tools/build_classification.py; do not edit by hand.
+# Dfam classification 2.0.0, https://github.com/Dfam-consortium/dfam-classification (commit 4dda422), CC0, read 2026-12-11.
+# Other names for a label in classification.tsv. A name that is itself a label is not listed.
+alias	label	source
+RC/Helentron	DNA/RC-Helentron	dfam classification 1.0.0 label
+RC/Helitron	DNA/RC-Helitron1	dfam classification 1.0.0 label
+RC/Helitron-2	DNA/RC-Helitron2	dfam classification 1.0.0 label
+DNA/Academ-1	DNA/AcademX	dfam classification 1.0.0 label
+DNA/Academ-2	DNA/AcademH	dfam classification 1.0.0 label
+DNA/Academ-H	DNA/AcademH	dfam classification 1.0.0 label
+LINE/CRE-Ambal	LINE/Ambal	dfam classification 1.0.0 label
+LINE/CRE-1	LINE/CRE	dfam classification 1.0.0 label
+LINE/CRE-2	LINE/CRE	dfam classification 1.0.0 label
+LINE/CRE-Odin	LINE/Odin	dfam classification 1.0.0 label
+LINE/Genie	LINE/CRE	dfam classification 1.0.0 label
+LINE/L1-DRE	LINE/L1-Tx1	dfam classification 1.0.0 label
+LINE/L1-Zorro	LINE/L1	dfam classification 1.0.0 label
+LINE/R2-Hero	LINE/Hero	dfam classification 1.0.0 label
+LINE/Dualen	LINE/RandI	dfam classification 1.0.0 label
+LINE/CR1-Zenon	LINE/CR1	dfam classification 1.0.0 label
+LINE/RTE-ORTE	LINE/RTE	dfam classification 1.0.0 label
+LINE/RTE-RTE	LINE/RTE	dfam classification 1.0.0 label
+LINE/RTE-X	LINE/RTEX	dfam classification 1.0.0 label
+LTR/Cassandra	LTR	dfam classification 1.0.0 label
+LTR/TRIM	LTR	dfam classification 1.0.0 label
+PLE/Chlamys	PLE/Naiad	dfam classification 1.0.0 label
+LTR/DIRS	YR/DIRS	dfam classification 1.0.0 label
+LTR/DIRS-Q	YR/DIRS-Q	dfam classification 1.0.0 label
+LTR/Ngaro	YR/Ngaro	dfam classification 1.0.0 label
+Unknown/TATE	YR/TATE	dfam classification 1.0.0 label
+LTR/Viper	YR/Viper	dfam classification 1.0.0 label
+Unknown/centromeric	Unknown	dfam classification 1.0.0 label
+Other	Unknown	dfam classification 1.0.0 label
+Interspersed_Repeat;Pseudogene	RNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Pseudogene;RNA	RNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Pseudogene;RNA;rRNA	rRNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Pseudogene;RNA;scRNA	scRNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Pseudogene;RNA;snRNA	snRNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Pseudogene;RNA;tRNA	tRNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DNA_Polymerase;Maverick;Maverick-Mavirus	DNA/Maverick-Mavirus	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Helicase;Helentron	DNA/RC-Helentron	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Helicase;Helitron-1	DNA/RC-Helitron1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Helicase;Helitron-2	DNA/RC-Helitron2	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase	DNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Academ	DNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Academ;Academ-1	DNA/AcademX	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Academ;Academ-2	DNA/AcademH	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Academ;Academ-H	DNA/AcademH	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;CACTA	DNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;CACTA;CMC	DNA/CMC	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;CACTA;CMC;Chapaev_group	DNA/CMC	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;CACTA;CMC;Chapaev_group;Chapaev	DNA/CMC-Chapaev	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;CACTA;CMC;Chapaev_group;Chapaev-3	DNA/CMC-Chapaev-3	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;CACTA;CMC;EnSpm	DNA/CMC-EnSpm	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;CACTA;CMC;Mirage	DNA/CMC-Mirage	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;CACTA;Transib	DNA/CMC-Transib	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Dada	DNA/Dada	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Ginger	DNA/Ginger	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Ginger;Ginger-1	DNA/Ginger-1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Ginger;Ginger-2	DNA/Ginger-2	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;IS3EU	DNA/IS3EU	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Kolobok	DNA/Kolobok	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Kolobok;Hydra-specific_Branch	DNA/Kolobok-Hydra	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Kolobok;Kolobok-E	DNA/Kolobok-E	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Kolobok;Kolobok-H	DNA/Kolobok-H	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Kolobok;T2	DNA/Kolobok-T2	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Merlin	DNA/Merlin	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Mutator-like	DNA/MULE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Mutator-like;F	DNA/MULE-F	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Mutator-like;MuDR	DNA/MULE-MuDR	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Mutator-like;NOF	DNA/MULE-NOF	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Mutator-like;Ricksha	DNA/MULE-Ricksha	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Novosib	DNA/Novosib	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PIF-Harbinger	DNA/PIF	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PIF-Harbinger;HarbS	DNA/PIF-HarbS	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PIF-Harbinger;Harbinger	DNA/PIF-Harbinger	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PIF-Harbinger;ISL2EU	DNA/PIF-ISL2EU	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PIF-Harbinger;Spy	DNA/PIF-Spy	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;P_Element	DNA/P	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;P_Element;Fungi-specific_Branch	DNA/P-Fungi	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PiggyBac_Group	DNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PiggyBac_Group;PiggyBac	DNA/PiggyBac	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PiggyBac_Group;PiggyBac-A	DNA/PiggyBac-A	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;PiggyBac_Group;PiggyBac-X	DNA/PiggyBac-X	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Sola	DNA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Sola;Sola-1	DNA/Sola-1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Sola;Sola-2	DNA/Sola-2	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Sola;Sola-3	DNA/Sola-3	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner	DNA/TcMar	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Ant1	DNA/TcMar-Ant1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Cweed	DNA/TcMar-Cweed	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Gizmo	DNA/TcMar-Gizmo	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;IS885	DNA/TcMar-IS885	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;ISRm11	DNA/TcMar-ISRm11	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Mariner	DNA/TcMar-Mariner	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Mogwai	DNA/TcMar-Mogwai	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Sagan	DNA/TcMar-Sagan	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Stowaway	DNA/TcMar-Stowaway	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Tc1	DNA/TcMar-Tc1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Tc2-group	DNA/TcMar	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Tc2-group;Fot1	DNA/TcMar-Fot1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Tc2-group;Pogo	DNA/TcMar-Pogo	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Tc2-group;Tc2	DNA/TcMar-Tc2	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Tc2-group;Tigger	DNA/TcMar-Tigger	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;Tc4	DNA/TcMar-Tc4	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Tc1-Mariner;m44	DNA/TcMar-m44	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Zator	DNA/Zator	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;Zisupton	DNA/Zisupton	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT	DNA/hAT	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;Activator	DNA/hAT-Ac	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;Blackjack	DNA/hAT-Blackjack	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;Charlie	DNA/hAT-Charlie	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;Pegasus	DNA/hAT-Pegasus	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;Restless	DNA/hAT-Restless	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;Tag1	DNA/hAT-Tag1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;Tip100	DNA/hAT-Tip100	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;hAT1	DNA/hAT-hAT1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;hAT19	DNA/hAT-hAT19	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;hAT5	DNA/hAT-hAT5	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;hAT6	DNA/hAT-hAT6	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;hATm	DNA/hAT-hATm	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;hATw	DNA/hAT-hATw	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;hATx	DNA/hAT-hATx	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Transposase;hAT;hobo	DNA/hAT-hobo	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Tad1_End	SINE/tRNA-Tad1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-I	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-I;Ambal	LINE/Ambal	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-I;CRE	LINE/CRE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-I;CRE;CRE-1	LINE/CRE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-I;CRE;CRE-2	LINE/CRE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-I;Odin	LINE/Odin	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Genie	LINE/CRE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like;DRE	LINE/L1-Tx1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like;L1-group	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like;L1-group;L1	LINE/L1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like;L1-group;Tx1	LINE/L1-Tx1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like;Zorro	LINE/L1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;Proto-1	LINE/Proto1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;R2-like	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;R2-like;Hero	LINE/Hero	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;R2-like;NeSL	LINE/R2-NeSL	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;R2-like;R2	LINE/R2	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;R4-like	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;R4-like;Deceiver	LINE/Deceiver	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;R4-like;Dong-R4	LINE/Dong-R4	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;R4-like;Dualen	LINE/RandI	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;Proto-2	LINE/Proto2	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;CR1-group	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;CR1-group;CR1	LINE/CR1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;CR1-group;CR1;Zenon	LINE/CR1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;CR1-group;L2-group	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;CR1-group;L2-group;L2	LINE/L2	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;CR1-group;Rex-Babar	LINE/Rex-Babar	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;R1-group	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;R1-group;I-group	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;R1-group;I-group;I	LINE/I	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;R1-group;I-group;Jockey	LINE/I-Jockey	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;R1-group;R1-subgroup	LINE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;R1-group;R1-subgroup;LOA	LINE/R1-LOA	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;R1-group;R1-subgroup;R1	LINE/R1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;R1-like;Tad1	LINE/Tad1	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;RTE-like	LINE/RTE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;RTE-like;ORTE	LINE/RTE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;RTE-like;RTE-group	LINE/RTE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;RTE-like;RTE-group;BovB	LINE/RTE-BovB	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;RTE-like;RTE-group;RTE	LINE/RTE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-2;RTE-like;RTE-group;RTE-X	LINE/RTEX	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Pararetroviridae	LTR	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Pararetroviridae;Caulimoviridae	LTR/Caulimovirus	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;TRIM	LTR	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements	PLE	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Athena	PLE/Athena	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Chlamys	PLE/Naiad	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Coprina	PLE/Coprina	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Hydra	PLE/Hydra	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Naiad	PLE/Naiad	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Nematis	PLE/Nematis	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Neptune	PLE/Neptune	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Poseidon	PLE/Poseidon	dfam classification 1.0.0 lineage
+Interspersed_Repeat;Unknown;Centromeric	Unknown	dfam classification 1.0.0 lineage
+Polinton	DNA/Maverick	dfam 4.0 alias
+DDE-transposon	DNA	dfam 4.0 alias
+TIR	DNA	dfam 4.0 alias
+Buster	DNA/hAT-Charlie	dfam 4.0 alias
+non-LTR	LINE	dfam 4.0 alias
+TP-retrotransposons	LINE	dfam 4.0 alias
+SINE3	SINE/5S	dfam 4.0 alias
+SINE1	SINE/7SL	dfam 4.0 alias
+LTR element	LTR	dfam 4.0 alias
+Ty3-Gypsy	LTR/Gypsy	dfam 4.0 alias
+Endogenous retroviruses	LTR/ERV	dfam 4.0 alias
+Foamy virus	LTR/ERV-Foamy	dfam 4.0 alias
+DNA/Polinton	DNA/Maverick	dfam 4.0 repbase_equiv
+DNA/Helentron	DNA/RC-Helentron	dfam 4.0 repbase_equiv
+DNA/Helitron	DNA/RC-Helitron	dfam 4.0 repbase_equiv
+DNA/Academ	DNA	dfam 4.0 repbase_equiv
+DNA/Enspm/Cacta	DNA	dfam 4.0 repbase_equiv
+DNA/Ginger1	DNA/Ginger	dfam 4.0 repbase_equiv
+DNA/Ginger2	DNA/Ginger-2	dfam 4.0 repbase_equiv
+DNA/KolobokE	DNA/Kolobok-E	dfam 4.0 repbase_equiv
+DNA/	DNA/Kolobok-H	dfam 4.0 repbase_equiv
+DNA/MuDR	DNA/MULE	dfam 4.0 repbase_equiv
+DNA/MuDRF	DNA/MULE-F	dfam 4.0 repbase_equiv
+DNA/HarbS	DNA/PIF-HarbS	dfam 4.0 repbase_equiv
+DNA/Harbinger	DNA/PIF	dfam 4.0 repbase_equiv
+DNA/ISL2EU	DNA/PIF-ISL2EU	dfam 4.0 repbase_equiv
+DNA/piggyBacA	DNA/PiggyBac-A	dfam 4.0 repbase_equiv
+DNA/piggyBacX	DNA/PiggyBac-X	dfam 4.0 repbase_equiv
+DNA/Sola1	DNA/Sola-1	dfam 4.0 repbase_equiv
+DNA/Sola2	DNA/Sola-2	dfam 4.0 repbase_equiv
+DNA/Sola3	DNA/Sola-3	dfam 4.0 repbase_equiv
+DNA/Mariner	DNA/TcMar	dfam 4.0 repbase_equiv
+DNA/hAT1	DNA/hAT-hAT1	dfam 4.0 repbase_equiv
+DNA/hAT19	DNA/hAT-hAT19	dfam 4.0 repbase_equiv
+DNA/hAT5	DNA/hAT-hAT5	dfam 4.0 repbase_equiv
+DNA/hATa	DNA/hAT-hAT6	dfam 4.0 repbase_equiv
+DNA/hATm	DNA/hAT-hATm	dfam 4.0 repbase_equiv
+DNA/hATw	DNA/hAT-hATw	dfam 4.0 repbase_equiv
+DNA/hATx	DNA/hAT-hATx	dfam 4.0 repbase_equiv
+DNA/CryptonA	DNA/Crypton-A	dfam 4.0 repbase_equiv
+DNA/CryptonC	DNA/Crypton-C	dfam 4.0 repbase_equiv
+DNA/CryptonF	DNA/Crypton-F	dfam 4.0 repbase_equiv
+DNA/CryptonH	DNA/Crypton-H	dfam 4.0 repbase_equiv
+DNA/CryptonI	DNA/Crypton-I	dfam 4.0 repbase_equiv
+DNA/CryptonR	DNA/Crypton-R	dfam 4.0 repbase_equiv
+DNA/CryptonS	DNA/Crypton-S	dfam 4.0 repbase_equiv
+DNA/CryptonV	DNA/Crypton-V	dfam 4.0 repbase_equiv
+DNA/CryptonX	DNA/Crypton-X	dfam 4.0 repbase_equiv
+non-LTR/	LINE	dfam 4.0 repbase_equiv
+non-LTR/Ambal	LINE/Ambal	dfam 4.0 repbase_equiv
+non-LTR/CRE	LINE/CRE	dfam 4.0 repbase_equiv
+non-LTR/-	LINE	dfam 4.0 repbase_equiv
+non-LTR/L1	LINE/L1	dfam 4.0 repbase_equiv
+non-LTR/Tx1	LINE/L1-Tx1	dfam 4.0 repbase_equiv
+non-LTR/Proto1	LINE/Proto1	dfam 4.0 repbase_equiv
+non-LTR/Hero	LINE/Hero	dfam 4.0 repbase_equiv
+non-LTR/NeSL	LINE/R2-NeSL	dfam 4.0 repbase_equiv
+non-LTR/R2	LINE/R2	dfam 4.0 repbase_equiv
+non-LTR/R4	LINE/Dong-R4	dfam 4.0 repbase_equiv
+non-LTR/RandI/Dualen	LINE/RandI	dfam 4.0 repbase_equiv
+non-LTR/Proto2	LINE/Proto2	dfam 4.0 repbase_equiv
+non-LTR/CR1	LINE/CR1	dfam 4.0 repbase_equiv
+non-LTR/L2	LINE/L2	dfam 4.0 repbase_equiv
+non-LTR/Rex1	LINE/Rex-Babar	dfam 4.0 repbase_equiv
+non-LTR/I + Nimb	LINE/I	dfam 4.0 repbase_equiv
+non-LTR/Jockey	LINE/I-Jockey	dfam 4.0 repbase_equiv
+non-LTR/Loa	LINE/R1-LOA	dfam 4.0 repbase_equiv
+non-LTR/R1	LINE/R1	dfam 4.0 repbase_equiv
+non-LTR/Tad1	LINE/Tad1	dfam 4.0 repbase_equiv
+non-LTR/RTE	LINE/RTE	dfam 4.0 repbase_equiv
+non-LTR/RTE (and 1 RTETP)	LINE/RTE-BovB	dfam 4.0 repbase_equiv
+non-LTR/RTEX	LINE/RTEX	dfam 4.0 repbase_equiv
+SINE/SINE3	SINE/5S	dfam 4.0 repbase_equiv
+SINE/SINE1	SINE	dfam 4.0 repbase_equiv
+SINE/SINEU	SINE/U	dfam 4.0 repbase_equiv
+SINE/SINE2	SINE	dfam 4.0 repbase_equiv
+LTR/BEL	LTR/Pao	dfam 4.0 repbase_equiv
+LTR/ERV2	LTR/ERVK	dfam 4.0 repbase_equiv
+LTR/ERV3	LTR/ERVL-MaLR	dfam 4.0 repbase_equiv
+LTR/Lentivirus	LTR/ERV-Lenti	dfam 4.0 repbase_equiv
+non-LTR/Penelope	PLE	dfam 4.0 repbase_equiv
+Maverick-Mavirus	DNA/Maverick-Mavirus	dfam synonym (exact)
+Transposase	DNA	dfam synonym (exact)
+Academ-1	DNA/AcademX	dfam synonym (exact)
+Academ-2	DNA/AcademH	dfam synonym (exact)
+Academ-H	DNA/AcademH	dfam synonym (exact)
+CACTA	DNA	dfam synonym (exact)
+Chapaev_group	DNA/CMC	dfam synonym (exact)
+GingerRoot	DNA/IS3EU	dfam synonym (exact)
+PiggyBac_Group	DNA	dfam synonym (exact)
+Genie	LINE/CRE	dfam synonym (narrow)
+CRE-1	LINE/CRE	dfam synonym (narrow)
+CRE-2	LINE/CRE	dfam synonym (narrow)
+Zorro	LINE/L1	dfam synonym (narrow)
+DRE	LINE/L1-Tx1	dfam synonym (exact)
+R2-like	LINE	dfam synonym (exact)
+Dualen	LINE/RandI	dfam synonym (exact)
+Zenon	LINE/CR1	dfam synonym (narrow)
+ORTE	LINE/RTE	dfam synonym (narrow)
+RTE	LINE/RTE	dfam synonym (narrow)
+RTE-X	LINE/RTEX	dfam synonym (exact)
+SINE2	SINE	dfam synonym (related)
+Tad1_End	SINE/tRNA-Tad1	dfam synonym (exact)
+TRIM	LTR	dfam synonym (narrow)
+Chlamys	PLE/Naiad	dfam synonym (exact)
+Banshee	DNA/IS481EU	dfam synonym (exact)
+Normally_Non-integrating_Virus	Other/DNA_virus	dfam term name
+Casposon	DNA/Casposons	dfam term name
+Maverick	DNA/Maverick	dfam term name
+Mavirus	DNA/Maverick-Mavirus	dfam term name
+Replitron	DNA/Replitron	dfam term name
+Rolling_Circle	DNA/RC-Helitron	dfam term name
+Helitron-1	DNA/RC-Helitron1	dfam term name
+Helitron-2	DNA/RC-Helitron2	dfam term name
+Helentron	DNA/RC-Helentron	dfam term name
+DDE_Transposase	DNA	dfam term name
+AcademX	DNA/AcademX	dfam term name
+AcademH	DNA/AcademH	dfam term name
+CMC	DNA/CMC	dfam term name
+Chapaev	DNA/CMC-Chapaev	dfam term name
+Chapaev-3	DNA/CMC-Chapaev-3	dfam term name
+EnSpm	DNA/CMC-EnSpm	dfam term name
+Mirage	DNA/CMC-Mirage	dfam term name
+Plavaka	DNA/CMC-Plavaka	dfam term name
+Transib	DNA/CMC-Transib	dfam term name
+Dada	DNA/Dada	dfam term name
+Ginger	DNA/Ginger	dfam term name
+Ginger-1	DNA/Ginger-1	dfam term name
+Ginger-2	DNA/Ginger-2	dfam term name
+IS3EU	DNA/IS3EU	dfam term name
+Kolobok	DNA/Kolobok	dfam term name
+Hydra-specific_Branch	DNA/Kolobok-Hydra	dfam term name
+Kolobok-E	DNA/Kolobok-E	dfam term name
+Kolobok-H	DNA/Kolobok-H	dfam term name
+Merlin	DNA/Merlin	dfam term name
+Mutator-like	DNA/MULE	dfam term name
+MuDR	DNA/MULE-MuDR	dfam term name
+NOF	DNA/MULE-NOF	dfam term name
+Ricksha	DNA/MULE-Ricksha	dfam term name
+Novosib	DNA/Novosib	dfam term name
+PIF-Harbinger	DNA/PIF	dfam term name
+HarbS	DNA/PIF-HarbS	dfam term name
+Harbinger	DNA/PIF-Harbinger	dfam term name
+ISL2EU	DNA/PIF-ISL2EU	dfam term name
+Spy	DNA/PIF-Spy	dfam term name
+P_Element	DNA/P	dfam term name
+Fungi-specific_Branch	DNA/P-Fungi	dfam term name
+PiggyBac	DNA/PiggyBac	dfam term name
+PiggyBac-A	DNA/PiggyBac-A	dfam term name
+PiggyBac-X	DNA/PiggyBac-X	dfam term name
+Sola-1	DNA/Sola-1	dfam term name
+Sola-2	DNA/Sola-2	dfam term name
+Sola-3	DNA/Sola-3	dfam term name
+Tc1-Mariner	DNA/TcMar	dfam term name
+Ant1	DNA/TcMar-Ant1	dfam term name
+Cweed	DNA/TcMar-Cweed	dfam term name
+Gizmo	DNA/TcMar-Gizmo	dfam term name
+IS885	DNA/TcMar-IS885	dfam term name
+ISRm11	DNA/TcMar-ISRm11	dfam term name
+Mariner	DNA/TcMar-Mariner	dfam term name
+Mogwai	DNA/TcMar-Mogwai	dfam term name
+Sagan	DNA/TcMar-Sagan	dfam term name
+Stowaway	DNA/TcMar-Stowaway	dfam term name
+Tc1	DNA/TcMar-Tc1	dfam term name
+Fot1	DNA/TcMar-Fot1	dfam term name
+Pogo	DNA/TcMar-Pogo	dfam term name
+Tc2	DNA/TcMar-Tc2	dfam term name
+Tigger	DNA/TcMar-Tigger	dfam term name
+Tc4	DNA/TcMar-Tc4	dfam term name
+m44	DNA/TcMar-m44	dfam term name
+Zator	DNA/Zator	dfam term name
+Zisupton	DNA/Zisupton	dfam term name
+hAT	DNA/hAT	dfam term name
+Activator	DNA/hAT-Ac	dfam term name
+Blackjack	DNA/hAT-Blackjack	dfam term name
+Charlie	DNA/hAT-Charlie	dfam term name
+Pegasus	DNA/hAT-Pegasus	dfam term name
+Restless	DNA/hAT-Restless	dfam term name
+Tag1	DNA/hAT-Tag1	dfam term name
+Tip100	DNA/hAT-Tip100	dfam term name
+hAT1	DNA/hAT-hAT1	dfam term name
+hAT19	DNA/hAT-hAT19	dfam term name
+hAT5	DNA/hAT-hAT5	dfam term name
+hAT6	DNA/hAT-hAT6	dfam term name
+hATm	DNA/hAT-hATm	dfam term name
+hATw	DNA/hAT-hATw	dfam term name
+hATx	DNA/hAT-hATx	dfam term name
+hobo	DNA/hAT-hobo	dfam term name
+IS481EU	DNA/IS481EU	dfam term name
+Crypton	DNA/Crypton	dfam term name
+Crypton-A	DNA/Crypton-A	dfam term name
+Crypton-C	DNA/Crypton-C	dfam term name
+Crypton-F	DNA/Crypton-F	dfam term name
+Crypton-H	DNA/Crypton-H	dfam term name
+Crypton-I	DNA/Crypton-I	dfam term name
+Crypton-R	DNA/Crypton-R	dfam term name
+Crypton-S	DNA/Crypton-S	dfam term name
+Crypton-V	DNA/Crypton-V	dfam term name
+Crypton-X	DNA/Crypton-X	dfam term name
+IS607EU	DNA/IS607EU	dfam term name
+Ambal	LINE/Ambal	dfam term name
+CRE	LINE/CRE	dfam term name
+Odin	LINE/Odin	dfam term name
+Tx1	LINE/L1-Tx1	dfam term name
+NeSL	LINE/R2-NeSL	dfam term name
+Proto-1	LINE/Proto1	dfam term name
+Hero	LINE/Hero	dfam term name
+Deceiver	LINE/Deceiver	dfam term name
+Dong-R4	LINE/Dong-R4	dfam term name
+RandI	LINE/RandI	dfam term name
+RTE-like	LINE/RTE	dfam term name
+BovB	LINE/RTE-BovB	dfam term name
+RTEX	LINE/RTEX	dfam term name
+Proto-2	LINE/Proto2	dfam term name
+CR1	LINE/CR1	dfam term name
+Rex-Babar	LINE/Rex-Babar	dfam term name
+LOA	LINE/R1-LOA	dfam term name
+Jockey	LINE/I-Jockey	dfam term name
+Tad1	LINE/Tad1	dfam term name
+Lacking_Small_RNA_pol_III_Promoter	Retroposon	dfam term name
+I-derived	Retroposon/I-derived	dfam term name
+SVA	Retroposon/SVA	dfam term name
+L2-derived	Retroposon/L2-derived	dfam term name
+R4-derived	Retroposon/R4-derived	dfam term name
+RTE-derived	Retroposon/RTE-derived	dfam term name
+5S-RNA_Promoter	SINE/5S	dfam term name
+7SL-RNA_Promoter	SINE/7SL	dfam term name
+Alu	SINE/Alu	dfam term name
+Mermaid	SINE/tRNA-Mermaid	dfam term name
+BovB-end	SINE/RTE-BovB	dfam term name
+Jockey-end	SINE/tRNA-Jockey	dfam term name
+R1-end	SINE/R1	dfam term name
+R2-end	SINE/tRNA-R2	dfam term name
+Rex-end	SINE/tRNA-Rex	dfam term name
+Tad1-end	SINE/tRNA-Tad1	dfam term name
+Long_Terminal_Repeat_Element	LTR	dfam term name
+Bel-Pao	LTR/Pao	dfam term name
+Gypsy	LTR/Gypsy	dfam term name
+Caulimoviridae	LTR/Caulimovirus	dfam term name
+Orthoretrovirinae	LTR/ERV	dfam term name
+ERV1	LTR/ERV1	dfam term name
+SINE-like	SINE/ERV1	dfam term name
+ERV2	LTR/ERVK	dfam term name
+ERV3	LTR/ERVL	dfam term name
+MaLR	LTR/ERVL-MaLR	dfam term name
+ERV4	LTR/ERV4	dfam term name
+Lenti	LTR/ERV-Lenti	dfam term name
+Spumaretrovirinae	LTR/ERV-Foamy	dfam term name
+Lodin	LTR/Lodin	dfam term name
+Lokiretrovirus	LTR/Loki	dfam term name
+Ty1-Copia	LTR/Copia	dfam term name
+Troyka	LTR/Troyka	dfam term name
+DIRS	YR/DIRS	dfam term name
+Ngaro	YR/Ngaro	dfam term name
+TATE	YR/TATE	dfam term name
+Viper	YR/Viper	dfam term name
+Penelope-like_Elements	PLE	dfam term name
+Athena	PLE/Athena	dfam term name
+Coprina	PLE/Coprina	dfam term name
+Hydra	PLE/Hydra	dfam term name
+Naiad	PLE/Naiad	dfam term name
+Nematis	PLE/Nematis	dfam term name
+Neptune	PLE/Neptune	dfam term name
+Poseidon	PLE/Poseidon	dfam term name
+Multicopy_RNA_Gene	RNA	dfam term name
+Acromeric	Satellite/acromeric	dfam term name
+Centromeric	Satellite/centromeric	dfam term name
+Macro	Satellite/macro	dfam term name
+Subtelomeric	Satellite/subtelomeric	dfam term name
+W-chromosomal	Satellite/W-chromosome	dfam term name
+Y-chromosomal	Satellite/Y-chromosome	dfam term name
+Simple	Simple_repeat	dfam term name
+DNA_virus	Other/DNA_virus	label subtype
+Casposons	DNA/Casposons	label subtype
+RC-Helitron	DNA/RC-Helitron	label subtype
+RC-Helitron1	DNA/RC-Helitron1	label subtype
+RC-Helitron2	DNA/RC-Helitron2	label subtype
+RC-Helentron	DNA/RC-Helentron	label subtype
+CMC-Chapaev	DNA/CMC-Chapaev	label subtype
+CMC-Chapaev-3	DNA/CMC-Chapaev-3	label subtype
+CMC-EnSpm	DNA/CMC-EnSpm	label subtype
+CMC-Mirage	DNA/CMC-Mirage	label subtype
+CMC-Plavaka	DNA/CMC-Plavaka	label subtype
+CMC-Transib	DNA/CMC-Transib	label subtype
+Kolobok-Hydra	DNA/Kolobok-Hydra	label subtype
+Kolobok-T2	DNA/Kolobok-T2	label subtype
+MULE	DNA/MULE	label subtype
+MULE-F	DNA/MULE-F	label subtype
+MULE-MuDR	DNA/MULE-MuDR	label subtype
+MULE-NOF	DNA/MULE-NOF	label subtype
+MULE-Ricksha	DNA/MULE-Ricksha	label subtype
+PIF	DNA/PIF	label subtype
+PIF-HarbS	DNA/PIF-HarbS	label subtype
+PIF-ISL2EU	DNA/PIF-ISL2EU	label subtype
+PIF-Spy	DNA/PIF-Spy	label subtype
+P-Fungi	DNA/P-Fungi	label subtype
+TcMar	DNA/TcMar	label subtype
+TcMar-Ant1	DNA/TcMar-Ant1	label subtype
+TcMar-Cweed	DNA/TcMar-Cweed	label subtype
+TcMar-Gizmo	DNA/TcMar-Gizmo	label subtype
+TcMar-IS885	DNA/TcMar-IS885	label subtype
+TcMar-ISRm11	DNA/TcMar-ISRm11	label subtype
+TcMar-Mariner	DNA/TcMar-Mariner	label subtype
+TcMar-Mogwai	DNA/TcMar-Mogwai	label subtype
+TcMar-Sagan	DNA/TcMar-Sagan	label subtype
+TcMar-Stowaway	DNA/TcMar-Stowaway	label subtype
+TcMar-Tc1	DNA/TcMar-Tc1	label subtype
+TcMar-Fot1	DNA/TcMar-Fot1	label subtype
+TcMar-Pogo	DNA/TcMar-Pogo	label subtype
+TcMar-Tc2	DNA/TcMar-Tc2	label subtype
+TcMar-Tigger	DNA/TcMar-Tigger	label subtype
+TcMar-Tc4	DNA/TcMar-Tc4	label subtype
+TcMar-m44	DNA/TcMar-m44	label subtype
+hAT-Ac	DNA/hAT-Ac	label subtype
+hAT-Blackjack	DNA/hAT-Blackjack	label subtype
+hAT-Charlie	DNA/hAT-Charlie	label subtype
+hAT-Pegasus	DNA/hAT-Pegasus	label subtype
+hAT-Restless	DNA/hAT-Restless	label subtype
+hAT-Tag1	DNA/hAT-Tag1	label subtype
+hAT-Tip100	DNA/hAT-Tip100	label subtype
+hAT-hAT1	DNA/hAT-hAT1	label subtype
+hAT-hAT19	DNA/hAT-hAT19	label subtype
+hAT-hAT5	DNA/hAT-hAT5	label subtype
+hAT-hAT6	DNA/hAT-hAT6	label subtype
+hAT-hATm	DNA/hAT-hATm	label subtype
+hAT-hATw	DNA/hAT-hATw	label subtype
+hAT-hATx	DNA/hAT-hATx	label subtype
+hAT-hobo	DNA/hAT-hobo	label subtype
+L1	LINE/L1	label subtype
+L1-Tx1	LINE/L1-Tx1	label subtype
+R2-NeSL	LINE/R2-NeSL	label subtype
+R2	LINE/R2	label subtype
+Proto1	LINE/Proto1	label subtype
+Proto2	LINE/Proto2	label subtype
+L2	LINE/L2	label subtype
+R1-LOA	LINE/R1-LOA	label subtype
+I-Jockey	LINE/I-Jockey	label subtype
+L1-dep	Retroposon/L1-dep	label subtype
+L1-derived	Retroposon/L1-derived	label subtype
+5S	SINE/5S	label subtype
+5S-Deu-L2	SINE/5S-Deu-L2	label subtype
+5S-Deu	SINE/5S-Deu	label subtype
+5S-Core-RTE	SINE/5S-Core-RTE	label subtype
+5S-RTE	SINE/5S-RTE	label subtype
+5S-Sauria-RTE	SINE/5S-Sauria-RTE	label subtype
+7SL	SINE/7SL	label subtype
+U-L1	SINE/U-L1	label subtype
+Ceph	SINE/Ceph	label subtype
+Core-RTE	SINE/Core-RTE	label subtype
+Core	SINE/Core	label subtype
+tRNA-Ceph-RTE	SINE/tRNA-Ceph-RTE	label subtype
+tRNA-Ceph	SINE/tRNA-Ceph	label subtype
+tRNA-Deu-CR1	SINE/tRNA-Deu-CR1	label subtype
+tRNA-Deu-I	SINE/tRNA-Deu-I	label subtype
+tRNA-Deu-L2	SINE/tRNA-Deu-L2	label subtype
+tRNA-Deu-RTE	SINE/tRNA-Deu-RTE	label subtype
+tRNA-Deu	SINE/tRNA-Deu	label subtype
+MIR	SINE/MIR	label subtype
+tRNA-Mermaid	SINE/tRNA-Mermaid	label subtype
+tRNA-Core-RTE	SINE/tRNA-Core-RTE	label subtype
+tRNA-Core	SINE/tRNA-Core	label subtype
+tRNA-Meta	SINE/tRNA-Meta	label subtype
+ID	SINE/ID	label subtype
+B2	SINE/B2	label subtype
+tRNA-CR1	SINE/tRNA-CR1	label subtype
+tRNA-I	SINE/tRNA-I	label subtype
+tRNA-Jockey	SINE/tRNA-Jockey	label subtype
+tRNA-L1	SINE/tRNA-L1	label subtype
+tRNA-L2	SINE/tRNA-L2	label subtype
+tRNA-R2	SINE/tRNA-R2	label subtype
+tRNA-RTE	SINE/tRNA-RTE	label subtype
+tRNA-Rex	SINE/tRNA-Rex	label subtype
+tRNA-Tad1	SINE/tRNA-Tad1	label subtype
+tRNA-Sauria-L2	SINE/tRNA-Sauria-L2	label subtype
+tRNA-Sauria-RTE	SINE/tRNA-Sauria-RTE	label subtype
+tRNA-Sauria	SINE/tRNA-Sauria	label subtype
+tRNA-V-CR1	SINE/tRNA-V-CR1	label subtype
+tRNA-V-L2	SINE/tRNA-V-L2	label subtype
+tRNA-V-RTE	SINE/tRNA-V-RTE	label subtype
+tRNA-V	SINE/tRNA-V	label subtype
+tRNA-V-Core-L2	SINE/tRNA-V-Core-L2	label subtype
+tRNA-5S	SINE/tRNA-5S	label subtype
+B4	SINE/B4	label subtype
+tRNA-7SL	SINE/tRNA-7SL	label subtype
+sno	Retroposon/sno	label subtype
+sno-L1	Retroposon/sno-L1	label subtype
+Pao	LTR/Pao	label subtype
+Caulimovirus	LTR/Caulimovirus	label subtype
+ERV	LTR/ERV	label subtype
+ERVK	LTR/ERVK	label subtype
+ERVL	LTR/ERVL	label subtype
+ERVL-MaLR	LTR/ERVL-MaLR	label subtype
+ERV-Lenti	LTR/ERV-Lenti	label subtype
+ERV-Foamy	LTR/ERV-Foamy	label subtype
+Loki	LTR/Loki	label subtype
+Copia	LTR/Copia	label subtype
+DIRS-Q	YR/DIRS-Q	label subtype
+W-chromosome	Satellite/W-chromosome	label subtype
+Y-chromosome	Satellite/Y-chromosome	label subtype
+RC	DNA/RC-Helitron	general name
+Helitron	DNA/RC-Helitron	general name
+Penelope	PLE	general name
+LTR Retrotransposon	LTR	general name
+Non-LTR Retrotransposon	LINE	general name
+Endogenous Retrovirus	LTR/ERV	general name
+DNA transposon	DNA	general name
+LINE/Penelope	PLE	repeatclassifier 2022
+TIR/Tc1-mariner	DNA/TcMar	te_domains.tsv
+TIR/hAT	DNA/hAT	te_domains.tsv
+TIR/Mutator	DNA/MULE	te_domains.tsv
+TIR/CACTA	DNA/CMC	te_domains.tsv
+TIR/PIF-Harbinger	DNA/PIF	te_domains.tsv
+TIR/P-element	DNA/P	te_domains.tsv
+DHH	DNA/RC-Helitron	wicker code
+DMM	DNA/Maverick	wicker code
+DTA	DNA/hAT	wicker code
+DTB	DNA/PiggyBac	wicker code
+DTC	DNA/CMC	wicker code
+DTE	DNA/Merlin	wicker code
+DTH	DNA/PIF	wicker code
+DTM	DNA/MULE	wicker code
+DTP	DNA/P	wicker code
+DTR	DNA/CMC-Transib	wicker code
+DTT	DNA/TcMar	wicker code
+DTX	DNA	wicker code
+DYC	DNA/Crypton	wicker code
+RII	LINE/I	wicker code
+RIJ	LINE/I-Jockey	wicker code
+RIL	LINE/L1	wicker code
+RIT	LINE/RTE	wicker code
+RIX	LINE	wicker code
+RLB	LTR/Pao	wicker code
+RLC	LTR/Copia	wicker code
+RLE	LTR/ERV	wicker code
+RLG	LTR/Gypsy	wicker code
+RLR	LTR/Caulimovirus	wicker code
+RLX	LTR	wicker code
+RPP	PLE	wicker code
+RSL	SINE/7SL	wicker code
+RSS	SINE/5S	wicker code
+RST	SINE/tRNA	wicker code
+RSX	SINE	wicker code
+RYD	YR/DIRS	wicker code
+RYN	YR/Ngaro	wicker code
+RYV	YR/Viper	wicker code

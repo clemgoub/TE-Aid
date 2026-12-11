@@ -88,8 +88,10 @@ def class_of_repeatmasker_label(label: str | None) -> str:
         return "CRY"
     if "penelope" in lowered:
         return "PLE"
-    if "dirs" in lowered:
+    if "dirs" in lowered or lowered.startswith("yr/"):
         return "DIRS"
+    if lowered.startswith("dna/rc-"):
+        return "RC"
 
     head = text.split("/", 1)[0]
     if head == "DNA":

@@ -316,7 +316,10 @@ fully closed** coordinates. `copies.tsv` has one row per annotation row, with a
 `copy` number shared by the rows grouped into one insertion, so it can be read
 at either level. `protein_hits.tsv` is the sheet's hit table, `drawn` column
 included, and leads with a `consensus` column so tables from many families
-concatenate. Self hits keep blastn's orientation: `s_start > s_end` on a reverse
+concatenate. Its `class` column holds the Dfam/RepeatMasker label, `wicker` the
+Wicker three-letter code and `lineage` the Dfam lineage. A class the
+nomenclature does not know keeps the name it came with, and the other two
+columns are empty. Self hits keep blastn's orientation: `s_start > s_end` on a reverse
 hit.
 
 `<stem>` is the consensus name up to the first `#`, with every character outside

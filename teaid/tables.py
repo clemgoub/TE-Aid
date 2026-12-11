@@ -44,7 +44,8 @@ def write(data: SheetData, out_dir: Path, stem: str, *, copies: bool = False) ->
                           [[*o.coordinates_1based(), o.strand, o.length_aa] for o in data.orfs]))
     hits = protein_hit_rows(data)
     header = list(hits[0]) if hits else [
-        "consensus", "name", "class", "accession", "start", "end", "strand", "evalue",
+        "consensus", "name", "class", "wicker", "lineage", "accession", "start", "end",
+        "strand", "evalue",
         "score", "identity_pct", "model_coverage_pct", "frameshifts", "stop_codons",
         "source", "drawn", "reason"]
     written.append(_write(out_dir / f"{stem}.protein_hits.tsv", header,
