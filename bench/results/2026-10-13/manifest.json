@@ -1,0 +1,227 @@
+{
+  "created": "2026-10-13T19:54:33+00:00",
+  "teaid_commit": "61e87e32275086752cac187be746723e965fa396",
+  "protocol": {
+    "commit": "ce5151613ccf3a48b58a0b41ffe82678407af20c",
+    "committed_at": 1791920826,
+    "modified": false,
+    "signed": true
+  },
+  "tools": {
+    "bathsearch": "# BATH 2.0 (May 2026); https://github.com/TravisWheelerLab/BATH",
+    "hmmsearch": "# HMMER 3.4 (Aug 2023); http://hmmer.org/",
+    "blastp": "blastp: 2.16.0+",
+    "getorf": "EMBOSS:6.6.0.0"
+  },
+  "search_evalue": 1.0,
+  "sets": {
+    "shuffled": {
+      "fasta": "bench/results/2026-10-13/shuffled.fa",
+      "sha256": "7e047c06b12b8da4108b2b3a38d2cd8ab8db4c92d6778a61b97efff9b0e1e18c",
+      "families": 5,
+      "limit": null
+    },
+    "maverick": {
+      "fasta": "dev-data/dfam/maverick.fa",
+      "sha256": "787a9588b31e36829c987a659db00fe50ab1ad5afca3bffb90131963741386fc",
+      "families": 15,
+      "limit": null
+    },
+    "dmel": {
+      "fasta": "dev-data/dfam/dmel.fa",
+      "sha256": "c9cd7af0bbff3e235346cb0ff45ef0ec6597a44a1bd09160929b086c14ff86dc",
+      "families": 390,
+      "limit": null
+    },
+    "human": {
+      "fasta": "dev-data/dfam/human.fa",
+      "sha256": "c8a014b158c0815a1f4e730f956f01859e0758d385eb702dc7a135de5c485654",
+      "families": 1403,
+      "limit": null
+    },
+    "timing": {
+      "fasta": "dev-data/dfam/dmel.fa",
+      "sha256": "c9cd7af0bbff3e235346cb0ff45ef0ec6597a44a1bd09160929b086c14ff86dc",
+      "families": 10,
+      "limit": 10
+    }
+  },
+  "arms": {
+    "shuffled": {
+      "default": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T19:54:57+00:00"
+      },
+      "nofs": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T19:55:21+00:00"
+      },
+      "pfam-orf": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T19:55:21+00:00"
+      },
+      "tier3": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T19:55:22+00:00"
+      },
+      "deep": {
+        "cpus": 8,
+        "min_orf": 400,
+        "jobs": 1,
+        "batch": true,
+        "batch_z_mb": 1.0,
+        "evalue_rescale": "E * consensus length / (Z * 1e6)",
+        "evalue_precision": "BATH prints 2 significant digits, so rescaled E-values are +/-5%",
+        "finished": "2026-10-13T23:02:02+00:00"
+      }
+    },
+    "maverick": {
+      "default": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T19:56:17+00:00"
+      },
+      "pfam-orf": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:24:54+00:00"
+      },
+      "tier3": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:25:26+00:00"
+      },
+      "nofs": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:29:54+00:00"
+      },
+      "deep": {
+        "cpus": 8,
+        "min_orf": 400,
+        "jobs": 1,
+        "batch": true,
+        "batch_z_mb": 1.0,
+        "evalue_rescale": "E * consensus length / (Z * 1e6)",
+        "evalue_precision": "BATH prints 2 significant digits, so rescaled E-values are +/-5%",
+        "finished": "2026-10-13T23:18:00+00:00"
+      }
+    },
+    "dmel": {
+      "default": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T20:17:16+00:00"
+      },
+      "pfam-orf": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:25:01+00:00"
+      },
+      "tier3": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:27:05+00:00"
+      },
+      "nofs": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:48:04+00:00"
+      },
+      "deep": {
+        "cpus": 8,
+        "min_orf": 400,
+        "jobs": 1,
+        "batch": true,
+        "batch_z_mb": 1.0,
+        "evalue_rescale": "E * consensus length / (Z * 1e6)",
+        "evalue_precision": "BATH prints 2 significant digits, so rescaled E-values are +/-5%",
+        "finished": "2026-10-14T02:55:38+00:00"
+      }
+    },
+    "human": {
+      "default": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:24:53+00:00"
+      },
+      "pfam-orf": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:25:21+00:00"
+      },
+      "tier3": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T21:29:07+00:00"
+      },
+      "nofs": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 4,
+        "batch": false,
+        "finished": "2026-10-13T22:53:21+00:00"
+      },
+      "deep": {
+        "cpus": 8,
+        "min_orf": 400,
+        "jobs": 1,
+        "batch": true,
+        "batch_z_mb": 1.0,
+        "evalue_rescale": "E * consensus length / (Z * 1e6)",
+        "evalue_precision": "BATH prints 2 significant digits, so rescaled E-values are +/-5%",
+        "finished": "2026-10-14T04:31:14+00:00"
+      }
+    },
+    "timing": {
+      "default": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 1,
+        "batch": false,
+        "finished": "2026-10-14T04:32:53+00:00"
+      },
+      "deep": {
+        "cpus": 2,
+        "min_orf": 400,
+        "jobs": 1,
+        "batch": false,
+        "finished": "2026-10-14T05:23:34+00:00"
+      }
+    }
+  }
+}

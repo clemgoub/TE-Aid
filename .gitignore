@@ -24,3 +24,6 @@ dev-data/protein-cache/
 # generated review artifacts for te_domains.tsv (see tools/build_review_page.py)
 te_domains_review.html
 te_domains_review.xlsx
+
+# Benchmark --deep hit tables are too large for git; verdict.json records their sha256.
+bench/results/*/*/deep/hits.tsv

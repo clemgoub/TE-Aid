@@ -1989,11 +1989,13 @@ _HTML_TEMPLATE = r"""<!doctype html>
 def protein_hit_rows(data: SheetData) -> list[dict]:
     """Every protein hit as one row, 1-based, for the sheet's table and for files.
 
-    ``drawn`` says whether panel 5 shows the hit: the panel collapses competing
-    hits and caps its lanes, and the table is where the rest can be found.
+    ``drawn`` says whether panel 5 shows the hit, and ``reason`` says why not:
+    held back as weak, short of its model, beaten for its region, or past the
+    rows the panel has room for. The table is where those hits can be found.
     """
     hits = list(data.homology_all or data.homology)
     drawn = {id(h) for h in homology_lanes(list(data.homology))}
+    selected = {id(h) for h in data.homology}
     rows = []
     for hit in sorted(hits, key=lambda h: (h.start, h.evalue)):
         start, end = hit.coordinates_1based()
@@ -2013,8 +2015,18 @@ def protein_hit_rows(data: SheetData) -> list[dict]:
             "stop_codons": hit.stop_codons,
             "source": getattr(hit, "source", "pfam"),
             "drawn": "yes" if id(hit) in drawn else "no",
+            "reason": _undrawn_reason(hit, id(hit) in drawn, id(hit) in selected),
         })
     return rows
+
+
+def _undrawn_reason(hit, drawn: bool, selected: bool) -> str:
+    """Why a hit is not on panel 5; empty for one that is."""
+    if drawn:
+        return ""
+    if selected:
+        return f"beyond the {MAX_HOMOLOGY_LANES} strongest hits the panel draws"
+    return getattr(hit, "left_out", "") or "lost its region to a stronger hit"
 
 
 def _hits_table(data: SheetData, theme: Theme, tsv_name: str) -> tuple[str, str]:
@@ -2033,9 +2045,10 @@ def _hits_table(data: SheetData, theme: Theme, tsv_name: str) -> tuple[str, str]
 
     headers = ["name", "class", "accession", "start", "end", "strand", "evalue",
                "score", "identity_pct", "model_coverage_pct", "frameshifts",
-               "stop_codons", "source", "drawn"]
+               "stop_codons", "source", "drawn", "reason"]
     labels = ["hit", "class", "accession", "start", "end", "str", "E-value",
-              "score", "% id", "% model", "shifts", "stops", "tier", "drawn"]
+              "score", "% id", "% model", "shifts", "stops", "tier", "drawn",
+              "why not drawn"]
 
     body = []
     for row in rows:
@@ -2053,7 +2066,8 @@ def _hits_table(data: SheetData, theme: Theme, tsv_name: str) -> tuple[str, str]
     hidden = len(rows) - n_drawn
     summary = (
         f"{len(rows)} protein hit{'s' if len(rows) != 1 else ''}"
-        + (f" — {n_drawn} drawn, {hidden} collapsed or capped" if hidden else " — all drawn")
+        + (f" — {n_drawn} drawn, {hidden} not drawn (the last column says why)"
+           if hidden else " — all drawn")
     )
 
     markup = (

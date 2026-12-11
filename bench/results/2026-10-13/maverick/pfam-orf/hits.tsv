@@ -1,0 +1,14 @@
+family	label	model	model_class	accession	source	start	end	strand	evalue	score	hmm_from	hmm_to	hmm_len	coverage	frameshifts	stop_codons
+Polinton-1_DR	DNA/Maverick	rve		PF00665.33	pfam-orf	3111	3363	+	1e-14	45.1	10	97	102	0.8627	0	0
+Maverick-1_AstCal	DNA/Maverick	rve		PF00665.33	pfam-orf	2253	2499	+	8.8e-15	45.0	10	95	102	0.8431	0	0
+Maverick-1_AstCal	DNA/Maverick	rve		PF00665.33	pfam-orf	2640	2706	+	6.5	-2.7	58	79	102	0.2157	0	0
+Maverick-1_AstCal	DNA/Maverick	rva_4		PF24764.2	pfam-orf	2304	2550	+	2.4e-06	17.5	28	111	194	0.4330	0	0
+Maverick-2_AstCal	DNA/Maverick	rve		PF00665.33	pfam-orf	13324	13603	-	2.2e-14	44.3	2	95	102	0.9216	0	0
+Maverick-2_AstCal	DNA/Maverick	rve_3		PF13683.13	pfam-orf	13702	13792	-	3.3	-1.7	4	33	67	0.4478	0	0
+Maverick-2_AstCal	DNA/Maverick	rve_3		PF13683.13	pfam-orf	13156	13300	-	0.00046	10.7	17	65	67	0.7313	0	0
+Maverick-3_AstCal	DNA/Maverick	rve		PF00665.33	pfam-orf	12626	12899	-	6.9e-16	48.7	3	94	102	0.9020	0	0
+Maverick-3_AstCal	DNA/Maverick	rve		PF00665.33	pfam-orf	12428	12506	-	3.6	-1.8	57	75	102	0.1863	0	0
+Maverick-3_AstCal	DNA/Maverick	rve_3		PF13683.13	pfam-orf	12461	12623	-	0.00018	11.5	9	63	67	0.8209	0	0
+Maverick-3_AstCal	DNA/Maverick	rva_4		PF24764.2	pfam-orf	12515	12812	-	2.1e-05	14.4	30	134	194	0.5412	0	0
+iRic1.5.2703	DNA/Maverick	rve		PF00665.33	pfam-orf	1383	1644	-	5.5e-13	38.6	7	94	102	0.8627	0	0
+iRic2.6.13275	DNA/Maverick	rve		PF00665.33	pfam-orf	6770	7031	+	6.5e-12	35.7	7	94	102	0.8627	0	0

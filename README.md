@@ -129,9 +129,37 @@ useful protein row** from tier 1 alone — you lose only the four superfamilies
 Pfam cannot model, and the sheet says so.
 
 `--deep` searches the whole of RepeatPeps as pHMMs, which is **~6.4 GB**. It
-*replaces* tiers 1–2 rather than adding to them, and turns off tier 3 too, so a
-deep run has no Pfam accessions and panel 5 loses its order-derived colours. See
-[`docs/BRIEF_v2.md`](docs/BRIEF_v2.md) §5.1a for why it is not the default.
+*replaces* tiers 1–2 rather than adding to them, so a deep run has no Pfam
+accessions and panel 5 loses its order-derived colours. Tier 3 runs as in any
+other mode. See [`docs/BRIEF_v2.md`](docs/BRIEF_v2.md) §5.1a for why it is not
+the default.
+
+### What panel 5 draws by default
+
+By default panel 5 draws these hits and lists the rest in the table under the
+grid:
+
+- A tier-1 hit is drawn at E ≤ 1e-3 (`--homology-evalue`).
+- A tier-2 hit is drawn at E ≤ 1e-5.
+- Where a Pfam domain and a tier-2 model overlap by half of the shorter one,
+  the Pfam domain keeps the region, even when the tier-2 model scores higher.
+- A tier-3 hit is always drawn: an ORF of at least `--min-orf` nt that matches
+  a RepeatPeps protein at E ≤ 1e-5.
+
+Tier 2 is one pHMM per RepeatPeps protein. On the curated fly and human
+families of the 2026-10-13 benchmark run, the two tier-2 rules lowered the
+share of drawn hits contradicting the family's order from 8.8% to 1.6% and from
+3.9% to 0.9%. We chose both rules after that run, on the same hits, and no
+second run has tested them. [`bench/README.md`](bench/README.md) gives the
+counts. They include a set of Maverick families where the share rises from 1.8%
+to 14.3%.
+
+To see what the default holds back, use one of two flags, **at your own risk**:
+
+- `--weak-hits` turns both tier-2 rules off and searches the same library.
+- `--deep` searches all of RepeatPeps as pHMMs and holds nothing back.
+
+A sheet made with either flag says so in its notes.
 
 A hit labelled **`2fs`** or **`1⊗`** carries that many frameshifts or in-frame
 stops: a domain that was once coding and has since been disrupted. Finding one is
@@ -142,9 +170,10 @@ than a domain model.
 
 Panel 5 draws only as many hits as it can show legibly, choosing the strongest
 within each tier. **Every hit found is listed in an expandable table under the
-grid**, with the collapsed ones dimmed, and can be exported with *Download TSV*
-or *Copy TSV* — so nothing the search found exists only in a note about how many
-were dropped.
+grid**, and can be exported with *Download TSV* or *Copy TSV*. A hit that is not
+drawn is dimmed there, and the last column gives the reason: held back as a weak
+tier-2 hit, short of `--min-model-coverage`, overlapped by a stronger hit, or
+beyond the rows the panel has room for.
 
 ## Usage
 

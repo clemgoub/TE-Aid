@@ -599,3 +599,69 @@ class TestModelCoverageFloor:
         blastp = hit(hmm_from=1, hmm_to=10, hmm_len=200, source="repeatpeps-blastp")
         kept, _ = homology.apply_coverage_floor([blastp], 0.5)
         assert kept == [blastp]
+
+
+class TestConfidenceGate:
+    """The default sheet holds back weak tier-2 hits and lets a Pfam domain
+    keep its region. On the fly and human families of the 2026-10-13 benchmark
+    run that cut the drawn hits naming the wrong order from 105 to 21.
+    --weak-hits and --deep turn both rules off."""
+
+    @staticmethod
+    def _tier2(**overrides):
+        base = dict(query="Polinton-5_NVi_int#DNA/Maverick", query_accession="-",
+                    start=2000, end=2600, score=30.0, evalue=3.8e-4, source="repeatpeps-gaps")
+        base.update(overrides)
+        return hit(**base)
+
+    def test_a_weak_tier_two_hit_is_left_out_and_says_why(self):
+        weak = self._tier2()
+        chosen = homology.select_for_sheet([weak])
+        assert chosen.drawn == [] and chosen.weak == [weak]
+        assert weak.left_out == "tier-2 hit weaker than E 1e-05"
+
+    def test_a_tier_two_hit_at_the_cutoff_is_drawn(self):
+        sure = self._tier2(evalue=1e-5)
+        assert homology.select_for_sheet([sure]).drawn == [sure] and sure.left_out == ""
+
+    def test_a_weak_pfam_hit_is_not_held_back(self):
+        """The cutoff is for tier 2 only. A Pfam hit is drawn down to
+        --homology-evalue."""
+        domain = hit(evalue=1e-4, source="pfam")
+        assert homology.select_for_sheet([domain]).drawn == [domain]
+
+    def test_a_pfam_domain_keeps_its_region_against_a_stronger_tier_two_model(self):
+        domain = hit(query="rve", start=0, end=600, score=40.0, source="pfam")
+        model = self._tier2(start=50, end=560, score=200.0, evalue=1e-50)
+        chosen = homology.select_for_sheet([domain, model])
+        assert chosen.drawn == [domain] and chosen.collapsed == [model]
+        assert model.left_out == "overlaps rve; a Pfam domain keeps the region"
+
+    def test_a_tier_two_model_keeps_a_region_no_pfam_domain_claims(self):
+        domain = hit(query="rve", start=0, end=600, score=40.0, source="pfam")
+        model = self._tier2(start=900, end=1500, score=200.0, evalue=1e-50)
+        assert homology.select_for_sheet([domain, model]).drawn == [domain, model]
+
+    def test_turning_the_gate_off_draws_weak_hits_and_ranks_by_score(self):
+        domain = hit(query="rve", start=0, end=600, score=40.0, source="pfam")
+        model = self._tier2(start=50, end=560, score=200.0, evalue=1e-50)
+        weak = self._tier2(start=2000, end=2600)
+        chosen = homology.select_for_sheet([domain, model, weak], gate=False)
+        assert chosen.drawn == [model, weak] and chosen.weak == []
+        assert domain.left_out == "overlaps Polinton-5_NVi_int, which scores higher"
+
+    def test_tier_three_is_never_held_back(self):
+        named = hit(query="Gyp2_Cis_pol", query_accession="-", start=0, end=3000,
+                    score=900.0, evalue=1e-4, source="repeatpeps-blastp")
+        assert homology.select_for_sheet([named]).drawn == [named]
+
+    def test_the_coverage_floor_still_applies_and_says_why(self):
+        short = hit(hmm_from=1, hmm_to=16, hmm_len=200)
+        chosen = homology.select_for_sheet([short], floor=0.5)
+        assert chosen.short == [short] and short.left_out == "spans under 50% of its model"
+
+    def test_a_second_selection_forgets_the_first_ones_reasons(self):
+        weak = self._tier2()
+        homology.select_for_sheet([weak])
+        homology.select_for_sheet([weak], gate=False)
+        assert weak.left_out == ""

@@ -411,7 +411,12 @@ def read_hits(path: Path) -> dict[str, list[Hit]]:
 
 
 def drawn(hits: list[Hit], evalue: float, floor: float) -> list[Hit]:
-    """What the sheet would draw for one family: E filter, coverage floor, best per region."""
+    """What the sheet drew for one family when the protocol was signed.
+
+    E filter, coverage floor, best per region. The registered analysis is
+    defined on this rule, so it stays as it was. The sheet's default has since
+    changed to homology.select_for_sheet (bench/README.md).
+    """
     kept = [h for h in hits if h.evalue <= evalue]
     kept, _ = homology.apply_coverage_floor(kept, floor)
     return homology.best_per_region(kept, OVERLAP)
@@ -487,7 +492,12 @@ def specificity(hits: dict[str, list[Hit]], th: dict) -> dict:
 
 
 def pfam_blind_group(label: str) -> str | None:
-    sub = label.partition("/")[2].casefold() or label.casefold()
+    head, _, sub = label.partition("/")
+    # Dfam files Penelope as its own type, PLE, with no subtype; RepeatMasker
+    # writes LINE/Penelope.
+    if head.upper() == "PLE":
+        return "Penelope"
+    sub = sub.casefold() or label.casefold()
     for group, prefixes in PFAM_BLIND.items():
         if sub.startswith(prefixes):
             return group
@@ -543,29 +553,52 @@ def cmd_compare(args) -> None:
     print(f"wrote {len(rows)} regions to {out}", file=sys.stderr)
 
 
+def joint_floor(grids: dict[str, list[dict]], th: dict) -> dict[str, float | None]:
+    """The Question 1 rule across species: the smallest floor that passes on all of them."""
+    out = {}
+    for evalue in E_GRID:
+        out[str(evalue)] = next((
+            floor for floor in FLOOR_GRID
+            if all(r["rate"] <= th["contradiction_ceiling"] + 1e-12
+                   and r["kept"] >= th["agreeing_kept"] - 1e-12
+                   for g in grids.values() for r in g
+                   if r["evalue"] == evalue and abs(r["floor"] - floor) < 1e-9)), None)
+    return out
+
+
+def _criteria_lines(criteria_: dict) -> list[str]:
+    return [f"- {name}: {'pass' if c['pass'] else 'FAIL'} "
+            + json.dumps({k: v for k, v in c.items() if k != 'pass'}) for name, c in criteria_.items()]
+
+
 def cmd_report(args) -> None:
     run = Path(args.run)
     th = load_thresholds(args.thresholds)
     manifest = json.loads((run / "manifest.json").read_text())
-    report = {"thresholds": th, "sets": {}}
+    report = {"thresholds": th, "species": args.species, "sets": {}, "files": {}}
     lines = [f"# Benchmark verdict: {run.name}", "",
              f"TE-Aid {manifest.get('teaid_commit', '?')[:10]}, protocol "
              f"{(manifest.get('protocol') or {}).get('commit') or 'uncommitted'}, "
              f"signed: {(manifest.get('protocol') or {}).get('signed')}.", "",
              "Thresholds: " + ", ".join(f"{k} {v}" for k, v in th.items()), ""]
+    timed = run / TIMING
+    cost_src = timed if (timed / "deep" / "timing.tsv").exists() else None
+    all_regions: dict[str, list[dict]] = {}
     for set_name in manifest["sets"]:
         set_dir = run / set_name
-        entry = {}
+        for hits_file in sorted(set_dir.glob("*/hits.tsv")):
+            report["files"][str(hits_file.relative_to(run))] = sha256(hits_file)
         if set_name in (SHUFFLED, TIMING):
             continue
+        entry = {}
         if (set_dir / "default" / "hits.tsv").exists():
             entry["specificity"] = specificity(read_hits(set_dir / "default" / "hits.tsv"), th)
         if (set_dir / "deep" / "hits.tsv").exists() and (set_dir / "default" / "hits.tsv").exists():
             regions = compare(read_hits(set_dir / "deep" / "hits.tsv"),
                               read_hits(set_dir / "default" / "hits.tsv"))
+            all_regions[set_name] = regions
             # A batched --deep run has no per-family time; the serial timing set does.
-            timed = run / TIMING
-            src = timed if (timed / "deep" / "timing.tsv").exists() else set_dir
+            src = cost_src or set_dir
             deep_s, default_s = median_seconds(src / "deep"), median_seconds(src / "default")
             cost = {"deep_median_s": deep_s, "default_median_s": default_s, "timed_on": src.name,
                     "ratio": deep_s / default_s if deep_s and default_s else None}
@@ -573,13 +606,33 @@ def cmd_report(args) -> None:
         report["sets"][set_name] = entry
         lines += [f"## {set_name}", ""]
         if "specificity" in entry:
-            lines += ["Question 1, floor chosen per E-value: " + ", ".join(
-                f"E <= {e}: {f if f is not None else 'none'}" for e, f in entry["specificity"]["chosen"].items()), ""]
+            lines += ["Question 1 on this set alone, floor per E-value: " + ", ".join(
+                f"E <= {e}: {f if f is not None else 'none'}"
+                for e, f in entry["specificity"]["chosen"].items()), ""]
         if "criteria" in entry:
-            for name, c in entry["criteria"].items():
-                lines.append(f"- {name}: {'pass' if c['pass'] else 'FAIL'} "
-                             + json.dumps({k: v for k, v in c.items() if k != 'pass'}))
-            lines.append("")
+            lines += _criteria_lines(entry["criteria"]) + [""]
+
+    # bench/PROTOCOL.md applies Question 1 on both species at once, and names no
+    # aggregation for A1-A4, so they are given per set above and pooled here.
+    species = [s for s in args.species if "specificity" in report["sets"].get(s, {})]
+    if species:
+        joint = joint_floor({s: report["sets"][s]["specificity"]["grid"] for s in species}, th)
+        report["question1_joint"] = {"species": species, "floor": joint}
+        lines += [f"## Question 1 on {' and '.join(species)} together", "",
+                  "Smallest floor meeting both conditions on every species: " + ", ".join(
+                      f"E <= {e}: {f if f is not None else 'none'}" for e, f in joint.items()), ""]
+    pooled_sets = [s for s in all_regions if s in args.species]
+    if pooled_sets:
+        regions = [r for s in pooled_sets for r in all_regions[s]]
+        any_cost = next(iter(report["sets"][s]["criteria"]["A4"] for s in pooled_sets))
+        pooled = criteria(regions, {k: v for k, v in any_cost.items() if k != "pass"}, th)
+        # A3 is about the four superfamilies wherever they occur, the Maverick set included.
+        blind = criteria([r for rs in all_regions.values() for r in rs], {"ratio": None}, th)["A3"]
+        pooled["A3"] = blind
+        report["pooled"] = {"sets": pooled_sets, "a3_sets": list(all_regions), "criteria": pooled}
+        lines += [f"## A1-A4 pooled over {' and '.join(pooled_sets)} (A3 over every set)", ""]
+        lines += _criteria_lines(pooled) + [""]
+    lines += ["Hit tables (sha256) are listed in verdict.json."]
     (run / "verdict.json").write_text(json.dumps(report, indent=2) + "\n")
     (run / "verdict.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
@@ -685,6 +738,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("report", help="Question 1 grid and criteria A1-A4")
     p.add_argument("run")
     p.add_argument("--thresholds", help="JSON with the signed numbers; the draft's otherwise")
+    p.add_argument("--species", nargs="+", default=["dmel", "human"],
+                   help="the sets Question 1 must pass on together (default: dmel human)")
     p = sub.add_parser("verify", help="the protocol's checks before any number counts")
     p.add_argument("run")
     p.add_argument("--repeat", help="a second run of the same arms, for determinism")

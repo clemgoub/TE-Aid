@@ -46,7 +46,7 @@ def write(data: SheetData, out_dir: Path, stem: str, *, copies: bool = False) ->
     header = list(hits[0]) if hits else [
         "consensus", "name", "class", "accession", "start", "end", "strand", "evalue",
         "score", "identity_pct", "model_coverage_pct", "frameshifts", "stop_codons",
-        "source", "drawn"]
+        "source", "drawn", "reason"]
     written.append(_write(out_dir / f"{stem}.protein_hits.tsv", header,
                           [[row[k] for k in header] for row in hits]))
     if copies:

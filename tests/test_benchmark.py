@@ -92,7 +92,7 @@ class TestSpecificity:
 class TestCriteria:
     @pytest.mark.parametrize("label, group", [
         ("DNA/PiggyBac", "piggyBac"), ("DNA/Maverick", "Maverick"), ("DNA/Crypton-A", "Crypton"),
-        ("LINE/Penelope", "Penelope"), ("PLE", None), ("LTR/Gypsy", None),
+        ("LINE/Penelope", "Penelope"), ("PLE", "Penelope"), ("LTR/Gypsy", None),
     ])
     def test_pfam_blind_groups(self, label, group):
         assert bm.pfam_blind_group(label) == group
@@ -117,6 +117,18 @@ def test_a_batched_search_is_rescaled_to_each_consensus_alone():
     out = bm.rescale(found, {"short": 100, "long": 2000})
     assert [h.evalue for h in out["short"]] == [pytest.approx(0.2)]
     assert [h.evalue for h in out["long"]] == [pytest.approx(0.001)]
+
+
+def test_question_1_must_pass_on_every_species_at_once():
+    row = lambda e, f, rate, kept: {"evalue": e, "floor": f, "rate": rate, "kept": kept}
+    grids = {
+        "fly": [row(1e-3, f, 0.03 if f < 0.6 else 0.01, 0.99) for f in bm.FLOOR_GRID],
+        "human": [row(1e-3, f, 0.01, 0.99 if f < 0.5 else 0.8) for f in bm.FLOOR_GRID],
+    }
+    th = {"contradiction_ceiling": 0.025, "agreeing_kept": 0.94}
+    assert bm.joint_floor(grids, th)["0.001"] is None
+    grids["human"] = [row(1e-3, f, 0.01, 0.99) for f in bm.FLOOR_GRID]
+    assert bm.joint_floor(grids, th)["0.001"] == 0.6
 
 
 class TestGuard:
