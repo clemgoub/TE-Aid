@@ -88,9 +88,12 @@ BATH = Package(
         ("Darwin", "x86_64"): (
             "BATH-v2.0.0-rc9.macos-latest.x64.tar.gz",
             "7d2c0f905492857a5344d04b02c3a6fd148f6c9db271b81e9b169c9dc10755d8", 4657262),
-        # The Linux builds need glibc 2.43 or later (read from the x64 build's
-        # ELF version table). RHEL 9 has 2.34 and Ubuntu 24.04 has 2.39. On such
-        # machines the test run fails and TE-Aid falls back to a bathsearch on PATH.
+        # The glibc a Linux build needs depends on the machine that compiled it
+        # (read from the ELF version tables of the three programs). The x64 build,
+        # compiled on Ubuntu 26.04, needs 2.43 for bathsearch's sqrtf; the arm64
+        # build, compiled on Ubuntu 24.04, needs 2.38 for fmod. Rocky Linux 9 has
+        # 2.34. Where a build does not run, the test run fails and TE-Aid falls
+        # back to a bathsearch on PATH.
         ("Linux", "x86_64"): (
             "BATH-v2.0.0-rc9.ubuntu-latest.x64.tar.gz",
             "0a31d58befd6c2bdda389aa869658614621baba3325749a99d0a3e76767b9e72", 5597543),
