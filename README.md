@@ -121,10 +121,10 @@ nothing.
   macOS arm64 only. Elsewhere TE-Aid uses the BLAST+ programs and `rmblastn`
   found on `PATH`. Without `rmblastn` it leaves the known-TE rows out and says
   so.
-- **BATH on Linux:** the BATH 2.0.0-rc9 builds for Linux need glibc 2.43 or
-  later. RHEL 9 has 2.34 and Ubuntu 24.04 has 2.39. Where they do not run, TE-Aid uses a
-  `bathsearch` on `PATH`, which you can build from the BATH source or install
-  from bioconda.
+- **BATH on Linux:** the BATH 2.0.0-rc9 Linux builds need glibc 2.43 or later
+  on x64 and 2.38 or later on arm64. Rocky Linux 9 and RHEL 9 have 2.34. Where
+  a build does not run, TE-Aid uses a `bathsearch` on `PATH`, which you can
+  build from the BATH source or install from bioconda.
 - **A failed install:** when a download fails, or a downloaded program does not
   run on the machine, TE-Aid warns, falls back to `PATH`, and does not download
   again until you run `teaid --setup`.
