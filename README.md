@@ -78,6 +78,18 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e .              # add '[static]' for PNG/PDF export via kaleido
 ```
 
+Or with conda, from the same clone:
+
+```bash
+conda env create -f environment.yml
+conda activate teaid-v2
+```
+
+Conda installs RMBlast and BATH from bioconda into that environment (BATH
+2.0.0rc7 there), and TE-Aid then downloads no programs. A bioconda package named `te-aid-v2` is planned
+for the v2.0.0 release ([draft recipe](packaging/bioconda/te-aid-v2/meta.yaml)).
+The bioconda package `te-aid` stays at v1, for the pipelines that depend on it.
+
 Requires Python ≥ 3.10. TE-Aid finds ORFs itself, with the rules of EMBOSS
 `getorf`, so EMBOSS is not needed.
 
@@ -125,7 +137,7 @@ nothing.
 > `loop_TE-Aid.sh`, `extractfasta.sh`, `getlength.sh`, `dev/` and `Example/` are
 > the published shell+R implementation, kept here until the `v2.0` tag. In
 > particular **do not use `TE_AID.yml`** — it is v1's conda environment, pinning
-> R and EMBOSS with no Python and no BATH. Use the venv above.
+> R and EMBOSS with no Python and no BATH. Use the venv or `environment.yml` above.
 
 ### The protein library
 

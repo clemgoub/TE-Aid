@@ -1,0 +1,71 @@
+# Draft bioconda recipe for TE-Aid v2, to submit to bioconda-recipes as
+# recipes/te-aid-v2/ once the v2.0.0 tag exists. Not built or linted yet.
+#
+# The package is te-aid-v2 rather than a new version of te-aid, so that
+# pipelines that depend on te-aid 1.x keep getting v1. Later v2 releases
+# update this package.
+#
+# To check before submitting:
+# - the sha256 of the tag's archive;
+# - that the build installs only the teaid command: pip also writes the
+#   TE-Aid alias from pyproject.toml, and te-aid 1.x installs a TE-Aid script
+#   of its own;
+# - bioconda's current lint rules for noarch Python recipes.
+{% set name = "te-aid-v2" %}
+{% set version = "2.0.0" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://github.com/clemgoub/TE-Aid/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: 0000000000000000000000000000000000000000000000000000000000000000
+
+build:
+  noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  entry_points:
+    - teaid = teaid.cli:main
+  run_exports:
+    - {{ pin_subpackage(name, max_pin="x") }}
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - hatchling
+  run:
+    - python >=3.10
+    - numpy >=1.24
+    - plotly >=5.20
+    # rmblast also provides blastn, blastp, makeblastdb and blastdbcmd, so
+    # the recipe does not depend on blast.
+    - rmblast >=2.17
+    - bath >=2.0.0rc7
+
+test:
+  imports:
+    - teaid
+  commands:
+    - teaid --version
+    # Exits non-zero when a program TE-Aid runs is missing from the environment.
+    - TEAID_OFFLINE=1 teaid --check
+
+about:
+  home: https://github.com/clemgoub/TE-Aid
+  dev_url: https://github.com/clemgoub/TE-Aid
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: "Evidence sheets for the manual curation of transposable element consensus sequences (TE-Aid v2)"
+  description: |
+    TE-Aid v2 draws one evidence sheet per transposable element consensus:
+    genomic copies and their divergence, coverage, a self dot-plot, ORFs,
+    protein domains found with BATH, and the known TE families the consensus
+    aligns to with RMBlast. Version 1 (shell and R) remains available as te-aid.
+
+extra:
+  recipe-maintainers:
+    - clemgoub
