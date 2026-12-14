@@ -1,0 +1,19 @@
+# Conda environment for TE-Aid v2 run from a clone of this repository:
+#   conda env create -f environment.yml
+#   conda activate teaid-v2
+# TE-Aid finds rmblastn, the BLAST+ programs and BATH in the environment and
+# downloads no programs of its own.
+name: teaid-v2
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python >=3.10
+  - numpy >=1.24
+  - plotly >=5.20
+  - rmblast >=2.17
+  - bath >=2.0.0rc7
+  - pytest >=7.4
+  - pip
+  - pip:
+      - --editable .
