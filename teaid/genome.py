@@ -24,12 +24,12 @@ Nor is ``-r/--remove-redundant`` v1's rule; see :func:`remove_redundant`.
 from __future__ import annotations
 
 import hashlib
-import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+from . import tools
 from .records import Annotation, Copy, DivergenceKind
 
 # v1's default, written the way v1 wrote it (TE-Aid shell script, EVALUE).
@@ -48,24 +48,20 @@ OVERLAP = 0.5
 _BIN = 10_000
 
 
-class BlastnNotFound(RuntimeError):
-    pass
+# Raised when a BLAST+ program cannot be found or installed.
+BlastnNotFound = tools.Missing
 
 
 def _require(tool: str) -> str:
-    path = shutil.which(tool)
-    if path is None:
-        raise BlastnNotFound(
-            f"{tool} not found on PATH; the genome route needs NCBI BLAST+ "
-            "(https://blast.ncbi.nlm.nih.gov/)"
-        )
-    return path
+    return str(tools.find(tool))
 
 
 def _is_database(prefix: Path) -> bool:
-    if shutil.which("blastdbcmd") is None:
+    try:
+        blastdbcmd = _require("blastdbcmd")
+    except tools.Missing:
         return any(prefix.with_name(prefix.name + ext).exists() for ext in (".nin", ".nal"))
-    result = subprocess.run(["blastdbcmd", "-db", str(prefix), "-info"],
+    result = subprocess.run([blastdbcmd, "-db", str(prefix), "-info"],
                             capture_output=True, text=True, check=False)
     return result.returncode == 0
 
@@ -81,7 +77,7 @@ def ensure_database(genome: Path, *, log=print) -> Path:
 
     if _is_database(genome):
         return genome
-    _require("makeblastdb")
+    makeblastdb = _require("makeblastdb")
     stat = genome.stat()
     key = hashlib.sha256(f"{genome.resolve()}:{stat.st_size}:{stat.st_mtime_ns}".encode())
     fallback = cache_root() / "genomes" / key.hexdigest()[:16] / genome.name
@@ -97,7 +93,7 @@ def ensure_database(genome: Path, *, log=print) -> Path:
         log(f"building a blastn database for {genome.name} at {prefix.parent} (once per genome)")
         # No -parse_seqids, as in v1: it rejects some headers v1 accepted.
         result = subprocess.run(
-            ["makeblastdb", "-in", str(genome), "-out", str(prefix), "-dbtype", "nucl"],
+            [makeblastdb, "-in", str(genome), "-out", str(prefix), "-dbtype", "nucl"],
             capture_output=True, text=True, check=False,
         )
         if result.returncode == 0 and _is_database(prefix):

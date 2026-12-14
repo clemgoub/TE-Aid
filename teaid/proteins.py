@@ -63,7 +63,6 @@ import fcntl
 import gzip
 import hashlib
 import os
-import shutil
 import subprocess
 import tempfile
 import time
@@ -71,6 +70,8 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
+
+from . import tools
 
 DATA = Path(__file__).parent / "data"
 TE_DOMAINS = DATA / "te_domains.tsv"
@@ -160,13 +161,10 @@ def _signature(deep: bool, repeatpeps: Path | None) -> str:
 
 
 def _require(tool: str) -> str:
-    found = shutil.which(tool)
-    if found is None:
-        raise LibraryError(
-            f"{tool} not found on PATH. BATH provides bathbuild/bathconvert/bathsearch; "
-            f"build it from https://github.com/TravisWheelerLab/BATH"
-        )
-    return found
+    try:
+        return str(tools.find(tool))
+    except tools.Missing as exc:
+        raise LibraryError(str(exc)) from exc
 
 
 def fetch_pfam_hmms(accessions: list[str], dest: Path, *, log=print) -> int:

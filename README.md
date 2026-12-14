@@ -78,36 +78,44 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e .              # add '[static]' for PNG/PDF export via kaleido
 ```
 
-Requires Python ≥ 3.10, plus external tools on `PATH`:
+Requires Python ≥ 3.10, plus two external tools on `PATH`:
 
-- `blastn` ([NCBI BLAST+](https://blast.ncbi.nlm.nih.gov/)) for the self dot-plot
 - `getorf` ([EMBOSS](https://emboss.sourceforge.net/)) for the ORF track
 - `bathsearch`, `bathbuild`, `bathconvert` ([BATH](https://github.com/TravisWheelerLab/BATH))
   for the protein row
 
-Any may be absent: the sheet still renders, and the affected quadrant says what
-is missing rather than disappearing.
+Either may be absent. The sheet still renders, with a note in the affected panel
+saying what is missing.
 
 TE-Aid installs three more things for itself, on first use or ahead of time
 with `teaid --setup`:
 
 | What | From | Download | Kept on disk |
 |---|---|---|---|
-| RMBlast 2.17.1 (`rmblastn`, `makeblastdb`) | <https://www.repeatmasker.org/rmblast/> | 186 MB (macOS arm64) or 237 MB (Linux x64) | 52 MB |
+| RMBlast 2.17.1 (`rmblastn`, and the BLAST+ programs `blastn`, `blastp`, `makeblastdb`, `blastdbcmd`) | <https://www.repeatmasker.org/rmblast/> | 186 MB (macOS arm64) or 237 MB (Linux x64) | 137 MB |
 | Dfam's curated families, 30,646 in Dfam 4.0 | <https://www.dfam.org/releases/current/families/> | 31 MB | 81 MB |
 | The protein library (below) | InterPro, and your RepeatPeps.lib | 130 small requests | 240 MB |
 
 They go under `~/.teaid/`, or `$TEAID_CACHE` when that is set. TE-Aid checks the
 RMBlast package against a SHA-256 recorded in
-[`teaid/rmblast.py`](teaid/rmblast.py), and Dfam's file against the md5 Dfam
-publishes beside it.
+[`teaid/tools.py`](teaid/tools.py), test-runs each program it keeps, and checks
+Dfam's file against the md5 Dfam publishes beside it.
+
+TE-Aid looks for each program in its own install first, then beside the Python
+that runs it (a conda environment's `bin/`), then downloads it, then looks on
+`PATH`. `teaid --check` prints where each program comes from and downloads
+nothing.
 
 - **A machine without network access:** run `teaid --setup` once where there is
   access to the same `~/.teaid/` (a login node, say). With `TEAID_OFFLINE=1`
   TE-Aid downloads nothing and uses what is there.
 - **Another platform:** the RMBlast authors build packages for Linux x64 and
-  macOS arm64 only. Elsewhere TE-Aid uses an `rmblastn` and `makeblastdb` found
-  on `PATH`, and without them it leaves the known-TE rows out and says so.
+  macOS arm64 only. Elsewhere TE-Aid uses the BLAST+ programs and `rmblastn`
+  found on `PATH`. Without `rmblastn` it leaves the known-TE rows out and says
+  so.
+- **A failed install:** when a download fails, or a downloaded program does not
+  run on the machine, TE-Aid warns, falls back to `PATH`, and does not download
+  again until you run `teaid --setup`.
 - **Usage statistics:** RMBlast reports usage statistics to repeatmasker.org,
   as BLAST+ does to NCBI: the program version, some options, and the sizes of
   the database and the query, without sequences. TE-Aid does not change that

@@ -14,11 +14,12 @@ classification decision. TE-Aid renders the hits and leaves the verdict alone.
 from __future__ import annotations
 
 import hashlib
-import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+
+from . import tools
 
 # bathsearch --tblout columns, in order. Two of them are why BATH is here at all:
 # 'shifts' counts frameshifts inside the alignment and 'stops' counts in-frame
@@ -42,8 +43,8 @@ def _tblout_layout(text: str) -> tuple[str, ...]:
     return _TBL_FIELDS
 
 
-class BathNotFound(RuntimeError):
-    pass
+# Raised when bathsearch cannot be found or installed.
+BathNotFound = tools.Missing
 
 
 @dataclass(slots=True)
@@ -125,11 +126,7 @@ def search(
     """
     if library is None or library.hmm is None:
         return []
-    if shutil.which("bathsearch") is None:
-        raise BathNotFound(
-            "bathsearch not found on PATH; build BATH from "
-            "https://github.com/TravisWheelerLab/BATH to draw the protein row"
-        )
+    bathsearch = tools.find("bathsearch")
 
     with tempfile.TemporaryDirectory(prefix="teaid-bath-") as tmp:
         query = Path(tmp) / "consensus.fa"
@@ -137,7 +134,7 @@ def search(
         query.write_text(f">{name}\n{sequence}\n")
 
         command = [
-            "bathsearch",
+            str(bathsearch),
             "--tblout", str(table),
             "-o", "/dev/null",
             "-E", str(evalue),
@@ -256,7 +253,8 @@ def repeatpeps_database(repeatpeps: Path, *, scratch: Path) -> Path | None:
 
     def make(out: Path) -> bool:
         made = subprocess.run(
-            ["makeblastdb", "-in", str(repeatpeps), "-out", str(out), "-dbtype", "prot"],
+            [str(tools.find("makeblastdb")), "-in", str(repeatpeps), "-out", str(out),
+             "-dbtype", "prot"],
             capture_output=True, text=True, check=False,
         )
         return made.returncode == 0
@@ -295,7 +293,10 @@ def search_repeatpeps(
     """
     if not orfs or repeatpeps is None or not Path(repeatpeps).exists():
         return []
-    if shutil.which("blastp") is None or shutil.which("makeblastdb") is None:
+    try:
+        blastp = tools.find("blastp")
+        tools.find("makeblastdb")
+    except tools.Missing:
         return []
 
     with tempfile.TemporaryDirectory(prefix="teaid-blastp-") as tmp:
@@ -313,7 +314,7 @@ def search_repeatpeps(
             return []
 
         result = subprocess.run(
-            ["blastp", "-query", str(query), "-db", str(database), "-evalue", str(evalue),
+            [str(blastp), "-query", str(query), "-db", str(database), "-evalue", str(evalue),
              "-outfmt", "6 qseqid sseqid pident qstart qend evalue bitscore", "-max_target_seqs", "5"],
             capture_output=True, text=True, check=False,
         )
