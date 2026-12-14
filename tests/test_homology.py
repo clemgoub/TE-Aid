@@ -545,7 +545,7 @@ class TestTierLabels:
             Path(command[command.index("--tblout") + 1]).write_text(rows)
             return type("Done", (), {"returncode": 0, "stderr": ""})()
 
-        monkeypatch.setattr(homology.shutil, "which", lambda _: "/bin/bathsearch")
+        monkeypatch.setattr(homology.tools, "find", lambda program, **_: Path(f"/bin/{program}"))
         monkeypatch.setattr(homology.subprocess, "run", fake_run)
         library = proteins.Library(hmm=tmp_path / "x.bhmm", repeatpeps=None,
                                    tiers=("pfam:130", "repeatpeps-gaps"))
@@ -575,7 +575,7 @@ class TestRepeatPepsDatabaseIsBuiltOnce:
         first = homology.repeatpeps_database(peps, scratch=tmp_path)
         second = homology.repeatpeps_database(peps, scratch=tmp_path)
         assert first == second and first is not None
-        assert calls.count("makeblastdb") == 1
+        assert sum(Path(c).name == "makeblastdb" for c in calls) == 1
 
 
 class TestModelCoverageFloor:

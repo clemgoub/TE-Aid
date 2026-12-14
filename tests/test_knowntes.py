@@ -7,16 +7,14 @@ TEAID_OFFLINE, and each test that needs a program fakes it.
 from __future__ import annotations
 
 import hashlib
-import io
 import json
-import tarfile
 from pathlib import Path
 
 import pytest
 
 import numpy as np
 
-from teaid import cli, knowntes, report, rmblast, tables, theme
+from teaid import cli, knowntes, report, tables, theme, tools
 from teaid.knowntes import KnownTEHit
 from teaid.records import Copy, DivergenceKind, Insertion
 
@@ -222,76 +220,6 @@ class TestLibrary:
         assert first.db == second.db and len(made) == 1
 
 
-def package(tmp_path, programs=("rmblastn", "makeblastdb"), prefix="rmblast-9.9.9"):
-    """A stand-in RMBlast package whose programs are shell scripts."""
-    path = tmp_path / "rmblast-9.9.9+-test.tar.gz"
-    with tarfile.open(path, "w:gz") as tar:
-        def add(name, text):
-            data = text.encode()
-            info = tarfile.TarInfo(name)
-            info.size, info.mode = len(data), 0o755
-            tar.addfile(info, io.BytesIO(data))
-
-        for program in programs:
-            add(f"{prefix}/bin/{program}", f"#!/bin/sh\necho '{program}: 9.9.9+'\n")
-        add(f"{prefix}/bin/blastp", "#!/bin/sh\n")
-        add(f"{prefix}/LICENSE.rmblast", "Open Software License v2.1\n")
-    return path, hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-class TestRMBlastInstall:
-    @pytest.fixture
-    def pinned(self, tmp_path, monkeypatch):
-        """This machine's package is the stand-in, at its true checksum."""
-        monkeypatch.setenv("TEAID_CACHE", str(tmp_path / "cache"))
-        archive, sha = package(tmp_path)
-        monkeypatch.setattr(rmblast, "package", lambda: (archive.name, sha, archive.stat().st_size))
-        return archive
-
-    def test_only_the_two_programs_and_the_licence_are_kept(self, pinned):
-        target = rmblast.install(log=lambda _: None, archive=pinned)
-        assert sorted(p.name for p in (target / "bin").iterdir()) == ["makeblastdb", "rmblastn"]
-        assert (target / "LICENSE.rmblast").exists()
-        assert rmblast.installed("rmblastn") == target / "bin" / "rmblastn"
-        assert rmblast.ensure(log=lambda _: None)["makeblastdb"] == target / "bin" / "makeblastdb"
-
-    def test_a_package_that_fails_its_checksum_installs_nothing(self, pinned, monkeypatch):
-        monkeypatch.setattr(rmblast, "package", lambda: (pinned.name, "0" * 64, 1))
-        with pytest.raises(rmblast.Unavailable, match="checksum"):
-            rmblast.install(log=lambda _: None, archive=pinned)
-        assert rmblast.installed() is None and not rmblast.install_dir().exists()
-
-    def test_a_package_missing_a_program_installs_nothing(self, tmp_path, monkeypatch):
-        monkeypatch.setenv("TEAID_CACHE", str(tmp_path / "cache"))
-        archive, sha = package(tmp_path, programs=("rmblastn",))
-        monkeypatch.setattr(rmblast, "package", lambda: (archive.name, sha, 1))
-        with pytest.raises(rmblast.Unavailable, match="makeblastdb"):
-            rmblast.install(log=lambda _: None, archive=archive)
-        assert rmblast.installed() is None
-
-    def test_a_path_inside_the_archive_cannot_escape_the_install(self, tmp_path, monkeypatch):
-        monkeypatch.setenv("TEAID_CACHE", str(tmp_path / "cache"))
-        archive, sha = package(tmp_path, prefix="../../outside")
-        monkeypatch.setattr(rmblast, "package", lambda: (archive.name, sha, 1))
-        target = rmblast.install(log=lambda _: None, archive=archive)
-        assert (target / "bin" / "rmblastn").exists()
-        assert not (tmp_path / "outside").exists()
-
-    def test_offline_falls_back_to_path_and_otherwise_says_what_to_do(self, tmp_path, monkeypatch):
-        monkeypatch.setenv("TEAID_CACHE", str(tmp_path / "cache"))
-        monkeypatch.setattr(rmblast.shutil, "which", lambda program: f"/usr/bin/{program}")
-        found = rmblast.ensure(log=lambda _: None)
-        assert found["rmblastn"] == Path("/usr/bin/rmblastn")
-        assert rmblast.describe(found) == "rmblastn from PATH (/usr/bin/rmblastn)"
-        monkeypatch.setattr(rmblast.shutil, "which", lambda program: None)
-        with pytest.raises(rmblast.Unavailable, match="TEAID_OFFLINE is set.*teaid --setup"):
-            rmblast.ensure(log=lambda _: None)
-
-    def test_the_recorded_packages_are_the_ones_the_rmblast_page_lists(self):
-        for name, sha, size in rmblast.PACKAGES.values():
-            assert name.startswith(f"rmblast-{rmblast.VERSION}+-") and len(sha) == 64 and size > 1e8
-
-
 class TestSheet:
     def _known(self):
         return [hit(name="Gypsy-109_INT_AstCal", label="LTR/Gypsy", start=56, end=193, score=335),
@@ -406,11 +334,13 @@ class TestCommandLine:
         library = knowntes.Library(db=tmp_path / "x", label="Dfam 4.0 curated families",
                                    families=30646)
         programs = {"rmblastn": Path("/usr/bin/rmblastn"), "makeblastdb": Path("/usr/bin/m")}
+        monkeypatch.setattr(tools, "find", lambda program, **k: Path(f"/usr/bin/{program}"))
         monkeypatch.setattr(cli, "_known_te_library", lambda args, log: (programs, library))
         monkeypatch.setattr(proteins, "build", lambda **k: proteins.Library(
             hmm=tmp_path / "p", repeatpeps=None, tiers=("pfam:130",)))
         assert cli.main(["--setup"]) == cli.EXIT_OK
         out = capsys.readouterr().out
+        assert "RMBlast: rmblastn from PATH (/usr/bin/rmblastn)" in out
         assert "known TEs: Dfam 4.0 curated families, 30,646 families" in out
         assert "proteins: pfam:130" in out
 
@@ -418,8 +348,10 @@ class TestCommandLine:
         from teaid import proteins
 
         monkeypatch.setenv("TEAID_CACHE", str(tmp_path))
-        monkeypatch.setattr(rmblast.shutil, "which", lambda program: None)
+        monkeypatch.setattr(tools.shutil, "which", lambda program: None)
         monkeypatch.setattr(proteins, "build", lambda **k: proteins.Library(
             hmm=tmp_path / "p", repeatpeps=None, tiers=("pfam:130",)))
         assert cli.main(["--setup"]) == cli.EXIT_NO_INPUT
-        assert "known-TE rows will be skipped" in capsys.readouterr().err
+        err = capsys.readouterr().err
+        assert "rmblastn is not available: TEAID_OFFLINE is set" in err
+        assert "known-TE rows will be skipped" in err

@@ -32,7 +32,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import rmblast
+from . import rmblast, tools
 
 RELEASE = "https://www.dfam.org/releases/current/families"
 _EMBL = re.compile(r"Dfam-curated_only-\d+\.embl\.gz")
@@ -172,7 +172,7 @@ def _makeblastdb(programs: dict, fasta: Path) -> None:
 
 
 def dfam_dir() -> Path:
-    return rmblast.home() / "known-tes" / "dfam"
+    return tools.home() / "known-tes" / "dfam"
 
 
 def _cached_dfam() -> Library | None:
@@ -202,7 +202,7 @@ def build(*, programs: dict, fasta: str | Path | None = None, force: bool = Fals
     cached = _cached_dfam()
     if cached is not None and not force:
         return cached
-    if rmblast.offline():
+    if tools.offline():
         if cached is not None:
             return cached
         raise LibraryError("no known-TE library is cached and TEAID_OFFLINE is set; run "
@@ -270,7 +270,7 @@ def _build_custom(fasta: Path, programs: dict) -> Library:
     if not fasta.exists():
         raise LibraryError(f"known-TE library not found: {fasta}")
     key = hashlib.sha256(f"{fasta.resolve()}:{fasta.stat().st_size}".encode()).hexdigest()[:16]
-    home = rmblast.home() / "known-tes" / f"custom-{key}"
+    home = tools.home() / "known-tes" / f"custom-{key}"
     copy, done = home / "library.fa", home / "done"
     try:
         with proteins._exclusive(home.parent / f"{home.name}.lock", log=lambda _: None):

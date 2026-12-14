@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -10,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import tools
 from .records import Annotation, Insertion
 
 
@@ -105,8 +105,8 @@ class SelfHit:
         )
 
 
-class BlastNotFound(RuntimeError):
-    pass
+# Raised when blastn cannot be found or installed.
+BlastNotFound = tools.Missing
 
 
 def self_blast(
@@ -128,17 +128,14 @@ def self_blast(
     ``-task blastn`` is mandatory here — the default megablast task rejects word
     sizes below 16, so omitting it turns a sensitive search into an error.
     """
-    if shutil.which("blastn") is None:
-        raise BlastNotFound(
-            "blastn not found on PATH; install NCBI BLAST+ to draw the dot-plot"
-        )
+    blastn = tools.find("blastn")
 
     with tempfile.TemporaryDirectory(prefix="teaid-selfblast-") as tmp:
         fasta = Path(tmp) / "query.fa"
         fasta.write_text(f">{name}\n{sequence}\n")
 
         command = [
-            "blastn",
+            str(blastn),
             "-task", "blastn",
             "-query", str(fasta),
             "-subject", str(fasta),  # -subject avoids building a blastdb

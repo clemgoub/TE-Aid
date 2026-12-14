@@ -28,7 +28,7 @@ from dataclasses import field as dataclass_field
 from pathlib import Path
 
 from . import (__version__, analysis, classcheck, genome, homology, knowntes, orfs,
-               proteins, readers, report, rmblast, tables, theme)
+               proteins, readers, report, rmblast, tables, theme, tools)
 from .readers import stockholm
 from .records import Annotation, DivergenceKind
 from .sequences import Consensus, read_fasta
@@ -356,6 +356,10 @@ def build_parser() -> argparse.ArgumentParser:
              "and the protein library), then exit. Run it once where there is network "
              "access; later runs need none",
     )
+    parser.add_argument(
+        "--check", action="store_true",
+        help="print where TE-Aid finds each program it runs, then exit. Downloads nothing",
+    )
     parser.add_argument("--version", action="version", version=f"teaid {__version__}")
     return parser
 
@@ -403,10 +407,31 @@ def _known_tes(args, consensus, notes, sources, prep: "_Prepared") -> tuple[list
     return drawn, hits, library.label
 
 
+def _check() -> int:
+    """--check: where each program TE-Aid runs comes from, downloading nothing."""
+    rows = tools.report()
+    width = max(len(program) for program, _, _ in rows)
+    for program, where, _ in rows:
+        print(f"{program:<{width}}  {where}")
+    return EXIT_OK if all(usable for _, _, usable in rows) else EXIT_NO_INPUT
+
+
 def _setup(args) -> int:
-    """--setup: install RMBlast and build both libraries, reporting each."""
+    """--setup: install the programs and build both libraries, reporting each."""
     log = lambda m: print(f"teaid: {m}", file=sys.stderr)  # noqa: E731
     failed = False
+    tools.clear_failures()
+    for package in tools.PACKAGES:
+        try:
+            found = [tools.find(program, log=log) for program in package.programs]
+            if all(path.parent == tools.install_dir(package) / "bin" for path in found):
+                print(f"{package.name} {package.version}: {tools.install_dir(package)}")
+            else:
+                for path in found:
+                    print(f"{package.name}: {tools.origin(path)}")
+        except tools.Missing as exc:
+            print(f"teaid: {exc}", file=sys.stderr)
+            failed = True
     try:
         programs, library = _known_te_library(args, log)
         print(f"known TEs: {library.label}, {library.families:,} families "
@@ -838,6 +863,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.setup:
         return _setup(args)
+    if args.check:
+        return _check()
 
     if not 0 < args.full_length_threshold <= 1:
         parser.error("--full-length-threshold must be in (0, 1]")
