@@ -178,6 +178,14 @@ class TestRecordedBuilds:
             assert name.startswith(f"rmblast-{tools.RMBLAST.version}+-")
             assert len(sha) == 64 and size > 1e8
 
+    def test_bath_builds_are_the_release_assets(self):
+        assert set(tools.BATH.builds) == {("Darwin", "arm64"), ("Darwin", "x86_64"),
+                                          ("Linux", "x86_64"), ("Linux", "aarch64")}
+        for name, sha, size in tools.BATH.builds.values():
+            assert name.startswith(f"BATH-v{tools.BATH.version}.")
+            assert len(sha) == 64 and 1e6 < size < 1e7
+            assert tools.BATH.url.format(file=name).endswith(f"/v{tools.BATH.version}/{name}")
+
     def test_every_program_teaid_runs_is_checked(self):
         for package in tools.PACKAGES:
             assert set(package.programs) <= set(tools.PROGRAMS)

@@ -499,7 +499,11 @@ def _protein_homology(args, consensus, found_orfs, notes, sources,
         print(f"teaid: warning: protein row skipped: {exc}", file=sys.stderr)
         notes.append(f"protein row skipped: {exc}")
         return [], []
-    sources.append(f"proteins <b>{', '.join(library.tiers)}</b> (bathsearch)")
+    try:
+        searched_with = tools.origin(tools.find("bathsearch", download=False))
+    except tools.Missing:
+        searched_with = "bathsearch"
+    sources.append(f"proteins <b>{', '.join(library.tiers)}</b> ({searched_with})")
 
     # Tier 3: named-element evidence from RepeatPeps, via the ORF peptides.
     # Answers a different question from tiers 1-2 -- which named element this

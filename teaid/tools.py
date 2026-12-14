@@ -74,7 +74,35 @@ RMBLAST = Package(
     in_bin=True,
 )
 
-PACKAGES = (RMBLAST,)
+BATH = Package(
+    name="BATH",
+    key="bath",
+    version="2.0.0-rc9",
+    page="https://github.com/TravisWheelerLab/BATH/releases/tag/v2.0.0-rc9",
+    url="https://github.com/TravisWheelerLab/BATH/releases/download/v2.0.0-rc9/{file}",
+    # Checksums as GitHub lists them for the release assets.
+    builds={
+        ("Darwin", "arm64"): (
+            "BATH-v2.0.0-rc9.macos-latest.arm64.tar.gz",
+            "b0df26577e11c9490c5f721593a789a3eec3e80aa766a48afaa17c01ef15f236", 3508539),
+        ("Darwin", "x86_64"): (
+            "BATH-v2.0.0-rc9.macos-latest.x64.tar.gz",
+            "7d2c0f905492857a5344d04b02c3a6fd148f6c9db271b81e9b169c9dc10755d8", 4657262),
+        # The Linux builds need glibc 2.43 or later (read from the x64 build's
+        # ELF version table). RHEL 9 has 2.34 and Ubuntu 24.04 has 2.39. On such
+        # machines the test run fails and TE-Aid falls back to a bathsearch on PATH.
+        ("Linux", "x86_64"): (
+            "BATH-v2.0.0-rc9.ubuntu-latest.x64.tar.gz",
+            "0a31d58befd6c2bdda389aa869658614621baba3325749a99d0a3e76767b9e72", 5597543),
+        ("Linux", "aarch64"): (
+            "BATH-v2.0.0-rc9.ubuntu-latest.arm64.tar.gz",
+            "07c512732a29a06ddbce0828df250f6606a9aa045a05a0ed2d4a847a80879b4e", 4311780),
+    },
+    programs=("bathsearch", "bathbuild", "bathconvert"),
+    test_args=("-h",),
+)
+
+PACKAGES = (RMBLAST, BATH)
 
 
 class Missing(RuntimeError):
