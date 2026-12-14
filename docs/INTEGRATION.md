@@ -135,12 +135,13 @@ errors from `argparse` itself carry the `usage` slug too, and they arrive as
 A multi-record seed given without `--family` is not an argument error. It reports
 `bad-seed` and exit 6, because the file was read and found ambiguous.
 
-**Exit 0 is not "complete".** The sheet is fail-soft by design: if `blastn`,
-`getorf` or `bathsearch` is missing or fails, the affected panel is dropped, a
-`teaid: warning: …` line goes to stderr with **no slug**, and the run still
-exits 0. Missing `blastn` costs the dot-plot and the terminal-repeat candidates
-(panels 3 and 4); missing `getorf` costs the ORF rectangles; missing
-`bathsearch`, or an unbuildable protein library, costs the domain arrows. A
+**Exit 0 is not "complete".** The sheet is fail-soft by design: if TE-Aid can
+neither find nor install `blastn`, `rmblastn` or `bathsearch`, or one of them
+fails, the affected panel is dropped, a `teaid: warning: …` line goes to stderr
+with **no slug**, and the run still exits 0. Missing `blastn` costs the dot-plot
+and the terminal-repeat candidates (panels 3 and 4); missing `rmblastn` costs the
+known-TE rows; missing `bathsearch`, or an unbuildable protein library, costs the
+domain arrows. A
 caller that needs a *full* sheet must scan stderr for `warning:`, because the
 exit code will not tell it.
 
@@ -422,10 +423,9 @@ better terminal-repeat heuristic, a panel that any curator would want.
 | Panel 7, consensus vs contributing library entries | an agreed input hook — see below |
 | TSD detection, `#=GF TD` output | the flank-analysis path; work-order step 9 |
 
-Panel 5's **protein** row ships: ORFs from `getorf` with frameshift-aware domain
-hits from `bathsearch`. TE-Aid installs BATH itself; `getorf` must be on `PATH`.
-Without BATH, TE-Aid drops the protein row with a warning; without `getorf`, it
-drops the ORF track. Either way the run exits 0.
+Panel 5's **protein** row ships: ORFs with frameshift-aware domain
+hits from `bathsearch`. TE-Aid finds the ORFs itself and installs BATH. Without
+BATH, TE-Aid drops the protein row with a warning and the run still exits 0.
 
 **Panel 7's input hook is deliberately unspecified.** It needs the source
 library entries a rebuilt consensus came from, which only a producer has. When

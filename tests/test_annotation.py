@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from teaid import annotation_rows, orfs as orfs_mod, tetypes
+from teaid import annotation_rows, tetypes
 from teaid.annotation_rows import reading_frame
 from teaid.homology import ProteinHit
 from teaid.orfs import ORF
@@ -170,19 +170,3 @@ class TestV1Palette:
     def test_a_pfam_hit_is_classified_from_the_curated_table(self):
         h = hit(0, 300, query="Dimer_Tnp_hAT", query_accession="PF05699.1")
         assert tetypes.classify_hit(h, {"PF05699": "TIR/hAT"}) == "TIR"
-
-
-class TestOrfInvocation:
-    def test_getorf_is_pinned_to_stop_to_stop_blocks(self):
-        """The 'domains in one frame cannot overlap' guarantee, and 'the
-        rectangle's edge is where the frame closes', both depend on getorf's
-        default -find 0 (translate between stops). Passing a different -find
-        would invalidate both, silently."""
-        command = orfs_mod.build_command("q.fa", "o.fa", 400, True)
-        assert "-find" not in command
-        assert command[:1] == ["getorf"]
-        assert "-minsize" in command and "400" in command
-
-    def test_reverse_orfs_are_opt_out_not_opt_in(self):
-        assert "-reverse" in orfs_mod.build_command("q", "o", 400, True)
-        assert "-noreverse" in orfs_mod.build_command("q", "o", 400, False)

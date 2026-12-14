@@ -114,7 +114,7 @@ def build(orfs: list, hits: list, consensus_length: int) -> list[Row]:
     Rows are ordered by the consensus start of their leftmost feature, with no
     above/below zoning. A zone rule would import a "demoted" valence and would
     conflate four different reasons a hit is unhoused — opposite strand, another
-    register, an ORF below the length floor, or getorf not having run at all.
+    register, an ORF below the length floor, or the ORF track not having run at all.
     """
     remaining = list(hits)
     rows: list[Row] = []

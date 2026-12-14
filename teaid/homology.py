@@ -4,8 +4,9 @@
 whole reason it replaces v1's ``getorf`` + ``blastp`` for *homology*: an
 ORF-finder-then-align approach cannot see a frameshifted or pseudogenised ORF by
 construction, and those are exactly the copies that make TE proteins hard to
-annotate. The ORF track stays ``getorf``-based and complementary — ORFs show
-open frames, this shows homology regardless of frame integrity.
+annotate. The ORF track (``teaid/orfs.py``, which follows ``getorf``'s rules)
+stays alongside it: ORFs show open frames, this shows homology regardless of
+frame integrity.
 
 Borrowed from RepeatClassifier's *evidence search*, explicitly not its
 classification decision. TE-Aid renders the hits and leaves the verdict alone.

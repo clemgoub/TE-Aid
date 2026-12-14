@@ -78,9 +78,8 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e .              # add '[static]' for PNG/PDF export via kaleido
 ```
 
-Requires Python ≥ 3.10, plus `getorf` ([EMBOSS](https://emboss.sourceforge.net/))
-on `PATH` for the ORF track. Without it the sheet still renders, with a note
-saying the ORF track is missing.
+Requires Python ≥ 3.10. TE-Aid finds ORFs itself, with the rules of EMBOSS
+`getorf`, so EMBOSS is not needed.
 
 TE-Aid installs four more things for itself, on first use or ahead of time with
 `teaid --setup`:
