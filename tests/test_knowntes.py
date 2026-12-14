@@ -335,6 +335,8 @@ class TestCommandLine:
                                    families=30646)
         programs = {"rmblastn": Path("/usr/bin/rmblastn"), "makeblastdb": Path("/usr/bin/m")}
         monkeypatch.setattr(tools, "find", lambda program, **k: Path(f"/usr/bin/{program}"))
+        monkeypatch.setattr(cli.repeatpeps, "fetch", lambda **k: tmp_path / "RepeatPeps.lib")
+        monkeypatch.setattr(cli.repeatpeps, "describe", lambda: "RepeatPeps.lib of Dfam 4.0")
         monkeypatch.setattr(cli, "_known_te_library", lambda args, log: (programs, library))
         monkeypatch.setattr(proteins, "build", lambda **k: proteins.Library(
             hmm=tmp_path / "p", repeatpeps=None, tiers=("pfam:130",)))
@@ -342,6 +344,7 @@ class TestCommandLine:
         out = capsys.readouterr().out
         assert "RMBlast: rmblastn from PATH (/usr/bin/rmblastn)" in out
         assert "known TEs: Dfam 4.0 curated families, 30,646 families" in out
+        assert "RepeatPeps: RepeatPeps.lib of Dfam 4.0" in out
         assert "proteins: pfam:130" in out
 
     def test_setup_reports_what_it_could_not_install(self, tmp_path, monkeypatch, capsys):

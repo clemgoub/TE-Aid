@@ -93,7 +93,7 @@ The bioconda package `te-aid` stays at v1, for the pipelines that depend on it.
 Requires Python ≥ 3.10. TE-Aid finds ORFs itself, with the rules of EMBOSS
 `getorf`, so EMBOSS is not needed.
 
-TE-Aid installs four more things for itself, on first use or ahead of time with
+TE-Aid installs five more things for itself, on first use or ahead of time with
 `teaid --setup`:
 
 | What | From | Download | Kept on disk |
@@ -101,12 +101,13 @@ TE-Aid installs four more things for itself, on first use or ahead of time with
 | RMBlast 2.17.1 (`rmblastn`, and the BLAST+ programs `blastn`, `blastp`, `makeblastdb`, `blastdbcmd`) | <https://www.repeatmasker.org/rmblast/> | 186 MB (macOS arm64) or 237 MB (Linux x64) | 137 MB |
 | BATH 2.0.0-rc9 (`bathsearch`, `bathbuild`, `bathconvert`) | <https://github.com/TravisWheelerLab/BATH/releases/tag/v2.0.0-rc9> | 4 to 6 MB | 4 MB |
 | Dfam's curated families, 30,646 in Dfam 4.0 | <https://www.dfam.org/releases/current/families/> | 31 MB | 81 MB |
-| The protein library (below) | InterPro, and your RepeatPeps.lib | 130 small requests | 240 MB |
+| RepeatPeps.lib of Dfam 4.0, 18,011 proteins | the root file of Dfam's FamDB, <https://www.dfam.org/releases/current/families/FamDB/> | 61 MB, unpacked to 448 MB while TE-Aid reads it | 18 MB |
+| The protein library (below) | InterPro, and RepeatPeps.lib | 130 small requests | 240 MB |
 
 They go under `~/.teaid/`, or `$TEAID_CACHE` when that is set. TE-Aid checks the
 RMBlast and BATH packages against SHA-256 checksums recorded in
 [`teaid/tools.py`](teaid/tools.py), test-runs each program it keeps, and checks
-Dfam's file against the md5 Dfam publishes beside it.
+Dfam's files against the md5 checksums Dfam publishes beside them.
 
 TE-Aid looks for each program in its own install first, then beside the Python
 that runs it (a conda environment's `bin/`), then downloads it, then looks on
@@ -163,15 +164,16 @@ than silently reusing a stale library. Three flags cover the awkward cases:
   The route for offline or read-only machines. It replaces tiers 1–2 only;
   tier 3 still runs when RepeatPeps.lib is found.
 - `--rebuild-proteins` — force a rebuild, if a cache is ever suspect.
-- `--repeatpeps FILE` — point at `RepeatPeps.lib` explicitly.
+- `--repeatpeps FILE` — use another `RepeatPeps.lib` than the one TE-Aid fetches.
 
-Tiers 2 and 3 need **`RepeatPeps.lib`**, which is not separately downloadable: it
-ships inside a [RepeatMasker](https://www.repeatmasker.org/) installation, under
-`Libraries/`. TE-Aid looks in `~/`, `~/Downloads/RepeatMasker/Libraries/`,
-`/usr/local/RepeatMasker/Libraries/`, `/opt/RepeatMasker/Libraries/` and
-`/opt/homebrew/share/RepeatMasker/Libraries/`. **Without it you still get a
-useful protein row** from tier 1 alone — you lose only the four superfamilies
-Pfam cannot model, and the sheet says so.
+Tiers 2 and 3 need **`RepeatPeps.lib`**. RepeatMasker 4.2.4 no longer ships it:
+RepeatMasker reads it from the root file of Dfam's FamDB, and TE-Aid does the
+same (see the table above). When TE-Aid has no copy and cannot fetch one, it
+looks for an older [RepeatMasker](https://www.repeatmasker.org/) installation in
+`~/`, `~/Downloads/RepeatMasker/Libraries/`, `/usr/local/RepeatMasker/Libraries/`,
+`/opt/RepeatMasker/Libraries/` and `/opt/homebrew/share/RepeatMasker/Libraries/`.
+**Without it you still get a useful protein row** from tier 1 alone — you lose
+only the four superfamilies Pfam cannot model, and the sheet says so.
 
 `--deep` searches the whole of RepeatPeps as pHMMs, which is **~6.4 GB**. It
 *replaces* tiers 1–2 rather than adding to them, so a deep run has no Pfam

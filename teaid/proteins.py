@@ -87,9 +87,10 @@ PFAM_BLIND_SUPERFAMILIES = {
 
 _HMM_URL = "https://www.ebi.ac.uk/interpro/api/entry/pfam/{}/?annotation=hmm"
 
-# Where RepeatPeps is looked for when it is not given explicitly. It ships with
-# RepeatMasker rather than being separately downloadable — the URL v1 used is
-# dead, since RepeatMasker moved to Dfam-consortium and dropped it from git.
+# Where TE-Aid looks for RepeatPeps when it is not given explicitly, TE-Aid
+# holds no copy of its own, and a fetch fails. Older RepeatMasker releases
+# shipped it under Libraries/; RepeatMasker 4.2.4 reads it from Dfam's FamDB,
+# as TE-Aid does (teaid/repeatpeps.py).
 _REPEATPEPS_GUESSES = (
     "~/RepeatPeps.lib",
     "~/Downloads/RepeatMasker/Libraries/RepeatPeps.lib",
@@ -135,13 +136,30 @@ def curated_accessions() -> list[tuple[str, str]]:
     return out
 
 
-def find_repeatpeps(explicit: str | Path | None = None) -> Path | None:
-    """Locate RepeatPeps.lib, which ships inside a RepeatMasker installation."""
+def find_repeatpeps(explicit: str | Path | None = None, *, log=tools._stderr) -> Path | None:
+    """Locate RepeatPeps.lib, fetching it from Dfam when TE-Aid holds no copy.
+
+    In order: ``explicit``; TE-Aid's own copy; a fetch from Dfam's FamDB
+    (unless ``TEAID_OFFLINE`` is set or an earlier fetch failed); a
+    RepeatMasker installation in one of ``_REPEATPEPS_GUESSES``.
+    """
+    from . import repeatpeps
+
     if explicit:
         path = Path(explicit).expanduser()
         if not path.exists():
             raise LibraryError(f"RepeatPeps not found: {path}")
         return path
+    own = repeatpeps.cached()
+    if own is not None:
+        return own
+    if not tools.offline():
+        failed_before = repeatpeps._failed_marker().exists()
+        try:
+            return repeatpeps.fetch(log=log)
+        except repeatpeps.Unavailable as exc:
+            if not failed_before:
+                log(f"warning: {exc}")
     for guess in _REPEATPEPS_GUESSES:
         path = Path(guess).expanduser()
         if path.exists():
@@ -245,7 +263,7 @@ def build(
     Degrades rather than failing: without RepeatPeps, tier 1 alone is still a
     usable library and the sheet says which tiers it had.
     """
-    peps = find_repeatpeps(repeatpeps)
+    peps = find_repeatpeps(repeatpeps, log=log)
     signature = _signature(deep, peps)
     home = cache_root() / signature
     hmm = home / ("deep.bhmm" if deep else "default.bhmm")
@@ -287,7 +305,8 @@ def _build(home: Path, hmm: Path, stamp: Path, *, deep: bool, peps: Path | None,
     if deep:
         if peps is None:
             raise LibraryError(
-                "--deep needs RepeatPeps.lib; pass --repeatpeps or install RepeatMasker"
+                "--deep needs RepeatPeps.lib; run 'teaid --setup' with network access, or "
+                "pass --repeatpeps"
             )
         log("building the deep library: all of RepeatPeps as pHMMs (~6.4 GB, slow)")
         deep_hmm = home / "repeatpeps.bhmm"

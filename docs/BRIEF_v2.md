@@ -842,13 +842,15 @@ Not in git, so not obvious from a clean checkout:
   to avoid a rebuild, which re-fetches 130 Pfam models from InterPro and takes
   ~5 minutes. The test suite isolates itself (`tests/conftest.py`), so plain
   `pytest` never touches either cache.
-- **`RepeatPeps.lib`** is auto-discovered. Discovery returns the **first** of
+- **`RepeatPeps.lib`** comes, in order, from `--repeatpeps`, TE-Aid's own copy
+  in `~/.teaid/repeatpeps/`, a fetch from the root file of Dfam's FamDB
+  (`teaid/repeatpeps.py`, since 2026-12-14), and then the first of
   `~/RepeatPeps.lib`, `~/Downloads/RepeatMasker/Libraries/RepeatPeps.lib`,
-  `/usr/local/…`, `/opt/…`, `/opt/homebrew/…` — on this machine both of the
-  first two exist and `~/RepeatPeps.lib` wins. It ships inside RepeatMasker and
-  is no longer in that project's git. `proteins._signature()` keys on
-  `name:size`, so any same-named copy of the same file keeps a prebuilt cache
-  valid.
+  `/usr/local/…`, `/opt/…`, `/opt/homebrew/…`. RepeatMasker 4.2.4 no longer
+  ships the file; it reads it from FamDB too. The copy in Dfam 4.0's root file
+  is byte-identical to `dev-data/RepeatPeps.lib`. `proteins._signature()` keys
+  on `name:size`, so any same-named copy of the same file keeps a prebuilt
+  cache valid.
 - **Verifying the HTML in a browser**: `file://` URLs are blocked by the Chrome
   tooling, so serve the directory (`python3 -m http.server`) and open
   `http://localhost:…`. Worth doing for anything interactive — two bugs got
