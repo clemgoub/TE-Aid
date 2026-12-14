@@ -55,7 +55,7 @@ opinion. Do not add a "predicted class" line.
 | Language / output | Python 3; interactive HTML sheet + static export |
 | Plotting stack | Plotly, with `kaleido` for static export. The HTML sheet loads plotly.js from a CDN, so it needs network to *view*; static exports are self-contained |
 | v1 compatibility | **Not** maintained in v2. `v1-legacy` cut from `main` (done); README points at it. |
-| EMBOSS | **Kept** — `getorf` for the ORF track (§5.3). `dotmatcher` retired (self-blastn dot plot replaces it, §5.2) |
+| EMBOSS | **Retired** (2026-12-14). TE-Aid finds ORFs itself with `getorf`'s rules (§5.3). `dotmatcher` was retired earlier (self-blastn dot plot replaces it, §5.2) |
 | Seed-QC panels | Flag-gated `--seed-qc`; off by default. Appended as a row *below* the 2×2 grid, so the default sheet has the **same layout** whatever the input was — only the provenance line under the title differs |
 | Classification | Never asserted (§1) |
 | Protein library | **Three tiers (decided 2026-08-25, see §5.1a).** Default = curated Pfam pHMMs ∪ pHMMs for only the superfamilies Pfam cannot model — 233 MB searched. Fallback = `blastp` vs full RepeatPeps, as v1. `--deep` = full RepeatPeps as single-sequence pHMMs (~6.4 GB), built on demand and cached; it **replaces** tiers 1–2; tier 3 also runs under `--deep` (2026-11-24). The default draws confident hits only (2026-11-24, §5.1a). The original "Pfam ∪ all of RepeatPeps as pHMMs" is **superseded**: it is a 6.4 GB model file |
@@ -479,6 +479,14 @@ shows homology regardless of frame integrity. Draw both — for now. The
 benchmark (§5.5) should additionally measure whether the ORF track is
 redundant once BATH's coding annotation is drawn; if it never shows anything
 BATH does not, retiring `getorf` can be revisited then, with data.
+
+*Updated 2026-12-14.* The maintainer chose to drop EMBOSS as a dependency.
+`teaid/orfs.py` now finds the ORFs itself with `getorf`'s rules: stretches
+between stop codons, `-minsize` rounded down to whole codons, ambiguous
+codons translated as `getorf` translates them. On 2,217 consensus sequences
+(the goby families and the Dfam fly, human and Maverick sets) it reported
+the same ORFs as `getorf` 6.6.0 at minimum sizes 400 and 30. The ORF track
+stays.
 
 ### 5.4 `teaid/data/te_domains.tsv` — a deliverable, and a trap to avoid
 

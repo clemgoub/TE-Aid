@@ -282,10 +282,10 @@ def build_parser() -> argparse.ArgumentParser:
         "-R",
         "--no-reverse-orfs",
         action="store_true",
-        help="only report ORFs on the forward strand (getorf -noreverse)",
+        help="only report ORFs on the forward strand",
     )
     tuning.add_argument(
-        "--no-orfs", action="store_true", help="skip the ORF track (no getorf call)"
+        "--no-orfs", action="store_true", help="skip the ORF track"
     )
 
     homology_group = parser.add_argument_group("protein homology (panel 5)")
@@ -976,16 +976,11 @@ def _draw(args, chosen: str, prep: _Prepared) -> int:
 
     found_orfs = []
     if not args.no_orfs:
-        try:
-            found_orfs = orfs.find_orfs(
-                consensus.sequence,
-                name=consensus.bare_name,
-                min_size=args.min_orf,
-                reverse=not args.no_reverse_orfs,
-            )
-        except (orfs.GetorfNotFound, RuntimeError) as exc:
-            notes.append(f"ORF track skipped: {exc}")
-            print(f"teaid: warning: {exc}", file=sys.stderr)
+        found_orfs = orfs.find_orfs(
+            consensus.sequence,
+            min_size=args.min_orf,
+            reverse=not args.no_reverse_orfs,
+        )
 
     protein_hits: list = []
     all_hits: list = []

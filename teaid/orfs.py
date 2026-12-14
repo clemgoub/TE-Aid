@@ -1,40 +1,62 @@
-"""Open reading frames, via EMBOSS ``getorf``.
+"""Open reading frames, found as EMBOSS ``getorf`` finds them.
 
-Kept as an external ``getorf`` call rather than reimplemented, matching v1 (see
-``docs/BRIEF_v2.md`` §5.3). EMBOSS stays a dependency; only ``dotmatcher`` was
-retired, replaced by the self-blastn dot-plot.
+Until December 2026 TE-Aid ran ``getorf`` from EMBOSS, as v1 did. It now
+finds the same ORFs itself, so EMBOSS is no longer a dependency. The rules
+are those of ``getorf`` run with v1's options (``-find 0``, ``-minsize``,
+``-reverse``):
 
-``getorf`` writes each ORF as a FASTA record whose header carries the
-nucleotide interval on the input sequence::
+- An ORF is a stretch of one reading frame between two stop codons, or
+  between an end of the sequence and a stop codon, translated with the
+  standard genetic code. It need not start with ATG.
+- ``getorf`` rounds ``-minsize`` down to whole codons: an ORF is kept when it
+  has at least ``min_size // 3`` codons, the stop codon not counted.
+- A codon with ambiguous bases translates to the amino acid that all its
+  readings share, and to X when they differ. For 13 codons ``getorf`` gives
+  another answer; TE-Aid copies it (``_GETORF``).
+- With ``reverse``, the reverse complement is searched too.
 
-    >consensus_1 [412 - 1683] Description
-    >consensus_2 [2210 - 1109] (REVERSE SENSE) Description
+``tests/data/getorf_*`` hold what ``getorf`` 6.6.0 reports for 44 test
+sequences and for every codon; the tests check that TE-Aid gives the same.
 
-On reverse-sense ORFs the two numbers descend. Both are 1-based fully closed and
-are normalised here to 0-based half-open, ascending, with the direction carried
-by ``strand`` instead of by coordinate order.
+Panel 5 relies on the ORFs being stretches between stop codons: two domains
+in one reading frame cannot overlap, and an ORF rectangle ends at the base
+where the frame closes.
 
-The ORF track and the protein homology row answer different questions: an ORF
-shows an intact open frame, while a translated pHMM search finds homology
+The ORF track and the protein homology row answer different questions: an
+ORF shows an intact open frame, while a translated pHMM search finds homology
 whether or not the frame survived. A pseudogenised copy shows protein homology
-and no ORF, which is informative rather than contradictory.
+and no ORF.
 """
 
 from __future__ import annotations
 
-import re
-import shutil
-import subprocess
-import tempfile
+import itertools
 from dataclasses import dataclass
-from pathlib import Path
+from functools import lru_cache
 
-# '[start - end]' optionally followed by '(REVERSE SENSE)'
-_HEADER = re.compile(r"\[\s*(\d+)\s*-\s*(\d+)\s*\]\s*(\(REVERSE SENSE\))?")
+# The standard genetic code, codons in TCAG order.
+_BASES = "TCAG"
+_AMINO_ACIDS = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"
+_CODE = {"".join(codon): amino for codon, amino
+         in zip(itertools.product(_BASES, repeat=3), _AMINO_ACIDS)}
 
+# The bases each IUPAC code stands for.
+_IUPAC = {"A": "A", "C": "C", "G": "G", "T": "T", "U": "T", "R": "AG", "Y": "CT",
+          "S": "CG", "W": "AT", "K": "GT", "M": "AC", "B": "CGT", "D": "AGT",
+          "H": "ACT", "V": "ACG", "N": "ACGT"}
+_COMPLEMENT = str.maketrans("ACGTURYSWKMBDHVNacgturyswkmbdhvn",
+                            "TGCAAYRSWMKVHDBNtgcaayrswmkvhdbn")
 
-class GetorfNotFound(RuntimeError):
-    pass
+# The 13 codons that getorf 6.6.0 translates otherwise than by the rule above,
+# read from its output for all 3,375 codons of A, C, G, T and the 11 ambiguity
+# codes (tests/data/getorf_codons.tsv). Two of them change where an ORF ends:
+# TRA, whose readings TAA and TGA are both stops, is not a stop for getorf,
+# and TRR, which can read TGG (W), is.
+_GETORF = {
+    "ATS": "I", "ATW": "X", "MGA": "X", "MGG": "X", "MGN": "R", "MGR": "X",
+    "TRA": "X", "TRR": "*", "WSN": "S", "YTA": "X", "YTG": "X", "YTN": "L",
+    "YTR": "X",
+}
 
 
 @dataclass(slots=True)
@@ -58,23 +80,18 @@ class ORF:
         return self.start + 1, self.end
 
 
-def build_command(query, out, min_size: int, reverse: bool) -> list[str]:
-    """The getorf invocation, v1's exactly.
-
-    ``-find`` is deliberately absent so getorf's default ``-find 0`` applies:
-    translate the regions *between stop codons*. Panel 5 leans on that in two
-    places — two domains in one reading frame cannot overlap, and an ORF
-    rectangle's edge is the precise base where the frame closes — so a different
-    ``-find`` would quietly invalidate both. Exposed as a function so a test can
-    pin it.
-    """
-    return [
-        "getorf",
-        "-sequence", str(query),
-        "-outseq", str(out),
-        "-minsize", str(min_size),
-        "-reverse" if reverse else "-noreverse",
-    ]
+@lru_cache(maxsize=None)
+def translate(codon: str) -> str:
+    """The amino acid of one codon, ``*`` for a stop, as ``getorf`` translates it."""
+    codon = codon.upper()
+    if codon in _GETORF:
+        return _GETORF[codon]
+    try:
+        first, second, third = (_IUPAC[base] for base in codon)
+    except (KeyError, ValueError):
+        return "X"
+    amino = {_CODE[a + b + c] for a in first for b in second for c in third}
+    return amino.pop() if len(amino) == 1 else "X"
 
 
 def find_orfs(
@@ -84,64 +101,34 @@ def find_orfs(
     min_size: int = 400,
     reverse: bool = True,
 ) -> list[ORF]:
-    """Run ``getorf`` over a consensus and return ORFs sorted by position.
+    """The ORFs of a consensus, sorted by position.
 
-    ``min_size`` is in nucleotides and matches v1's ``--min-orf`` default of 400.
-    ``getorf`` is invoked with its default ``-find 0`` (translate the regions
-    between stop codons), also as in v1.
+    ``min_size`` is in nucleotides and matches v1's ``--min-orf`` default of
+    400. ``name`` is unused; it remains so that callers written for the
+    ``getorf`` version still work.
     """
-    if shutil.which("getorf") is None:
-        raise GetorfNotFound(
-            "getorf not found on PATH; install EMBOSS to draw the ORF track"
-        )
-
-    with tempfile.TemporaryDirectory(prefix="teaid-getorf-") as tmp:
-        query = Path(tmp) / "query.fa"
-        out = Path(tmp) / "orfs.fa"
-        query.write_text(f">{name}\n{sequence}\n")
-
-        command = build_command(query, out, min_size, reverse)
-        result = subprocess.run(command, capture_output=True, text=True, check=False)
-        if result.returncode != 0:
-            raise RuntimeError(f"getorf failed: {result.stderr.strip()}")
-
-        text = out.read_text() if out.exists() else ""
-
-    return _parse(text, len(sequence))
+    codons = max(1, min_size // 3)
+    found = [ORF(start, end, "+", peptide)
+             for start, end, peptide in _one_strand(sequence, codons)]
+    if reverse:
+        length = len(sequence)
+        complement = sequence.translate(_COMPLEMENT)[::-1]
+        found += [ORF(length - end, length - start, "-", peptide)
+                  for start, end, peptide in _one_strand(complement, codons)]
+    return sorted(found, key=lambda o: (o.start, o.end))
 
 
-def _parse(fasta_text: str, sequence_length: int) -> list[ORF]:
-    orfs: list[ORF] = []
-    header: str | None = None
-    chunks: list[str] = []
-
-    def flush() -> None:
-        if header is None:
-            return
-        match = _HEADER.search(header)
-        if match is None:
-            return
-        first, second = int(match.group(1)), int(match.group(2))
-        reverse_sense = match.group(3) is not None
-        start, end = (second, first) if first > second else (first, second)
-        orf = ORF(
-            start=max(0, start - 1),
-            end=min(sequence_length, end),
-            strand="-" if reverse_sense or first > second else "+",
-            peptide="".join(chunks),
-        )
-        if orf.end > orf.start:
-            orfs.append(orf)
-
-    for line in fasta_text.splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        if line.startswith(">"):
-            flush()
-            header, chunks = line, []
-        else:
-            chunks.append(line)
-    flush()
-
-    return sorted(orfs, key=lambda o: (o.start, o.end))
+def _one_strand(sequence: str, codons: int):
+    """(start, end, peptide) of each ORF of at least ``codons`` codons on one strand."""
+    for frame in range(3):
+        start, peptide = frame, []
+        for position in range(frame, len(sequence) - 2, 3):
+            amino = translate(sequence[position:position + 3])
+            if amino != "*":
+                peptide.append(amino)
+                continue
+            if len(peptide) >= codons:
+                yield start, position, "".join(peptide)
+            start, peptide = position + 3, []
+        if len(peptide) >= codons:
+            yield start, start + 3 * len(peptide), "".join(peptide)
