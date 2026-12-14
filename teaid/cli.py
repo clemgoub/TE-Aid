@@ -28,7 +28,7 @@ from dataclasses import field as dataclass_field
 from pathlib import Path
 
 from . import (__version__, analysis, classcheck, genome, homology, knowntes, orfs,
-               proteins, readers, report, rmblast, tables, theme, tools)
+               proteins, readers, report, repeatpeps, rmblast, tables, theme, tools)
 from .readers import stockholm
 from .records import Annotation, DivergenceKind
 from .sequences import Consensus, read_fasta
@@ -309,8 +309,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     homology_group.add_argument(
         "--repeatpeps", metavar="FILE",
-        help="path to RepeatPeps.lib (ships with RepeatMasker). Needed for the "
-             "superfamilies Pfam cannot model: piggyBac, Maverick, Crypton, Penelope",
+        help="a RepeatPeps.lib to use instead of the one TE-Aid fetches from Dfam. Needed "
+             "for the superfamilies Pfam cannot model: piggyBac, Maverick, Crypton, Penelope",
     )
     homology_group.add_argument(
         "--weak-hits", action="store_true",
@@ -439,6 +439,15 @@ def _setup(args) -> int:
     except (rmblast.Unavailable, knowntes.LibraryError, OSError) as exc:
         print(f"teaid: known-TE rows will be skipped: {exc}", file=sys.stderr)
         failed = True
+    if not args.repeatpeps:
+        repeatpeps.clear_failure()
+        try:
+            repeatpeps.fetch(force=args.rebuild_proteins, log=log)
+            print(f"RepeatPeps: {repeatpeps.describe()}")
+        except repeatpeps.Unavailable as exc:
+            print(f"teaid: tiers 2 and 3 will look for a RepeatMasker install: {exc}",
+                  file=sys.stderr)
+            failed = True
     try:
         library = proteins.build(deep=args.deep, repeatpeps=args.repeatpeps,
                                  force=args.rebuild_proteins, log=log)
@@ -518,7 +527,9 @@ def _protein_homology(args, consensus, found_orfs, notes, sources,
     else:
         hits += homology.search_repeatpeps(found_orfs, library.repeatpeps,
                                            target=consensus.bare_name)
-        sources.append(f"<b>{library.repeatpeps.name}</b> (blastp)")
+        own = library.repeatpeps == repeatpeps.cached()
+        sources.append(f"<b>{library.repeatpeps.name}</b>"
+                       f"{' of Dfam ' + repeatpeps.release() if own else ''} (blastp)")
 
     # The default draws confident hits only. --weak-hits and --deep are the two
     # ways to ask for the rest, and the sheet says when either was used.

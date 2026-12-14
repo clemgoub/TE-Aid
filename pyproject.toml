@@ -23,6 +23,8 @@ classifiers = [
 dependencies = [
     "numpy>=1.24",
     "plotly>=5.20",
+    # Reads RepeatPeps.lib out of Dfam's FamDB root file (teaid/repeatpeps.py).
+    "h5py>=3",
 ]
 
 [project.optional-dependencies]
