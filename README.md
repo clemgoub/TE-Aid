@@ -78,26 +78,22 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e .              # add '[static]' for PNG/PDF export via kaleido
 ```
 
-Requires Python ≥ 3.10, plus two external tools on `PATH`:
+Requires Python ≥ 3.10, plus `getorf` ([EMBOSS](https://emboss.sourceforge.net/))
+on `PATH` for the ORF track. Without it the sheet still renders, with a note
+saying the ORF track is missing.
 
-- `getorf` ([EMBOSS](https://emboss.sourceforge.net/)) for the ORF track
-- `bathsearch`, `bathbuild`, `bathconvert` ([BATH](https://github.com/TravisWheelerLab/BATH))
-  for the protein row
-
-Either may be absent. The sheet still renders, with a note in the affected panel
-saying what is missing.
-
-TE-Aid installs three more things for itself, on first use or ahead of time
-with `teaid --setup`:
+TE-Aid installs four more things for itself, on first use or ahead of time with
+`teaid --setup`:
 
 | What | From | Download | Kept on disk |
 |---|---|---|---|
 | RMBlast 2.17.1 (`rmblastn`, and the BLAST+ programs `blastn`, `blastp`, `makeblastdb`, `blastdbcmd`) | <https://www.repeatmasker.org/rmblast/> | 186 MB (macOS arm64) or 237 MB (Linux x64) | 137 MB |
+| BATH 2.0.0-rc9 (`bathsearch`, `bathbuild`, `bathconvert`) | <https://github.com/TravisWheelerLab/BATH/releases/tag/v2.0.0-rc9> | 4 to 6 MB | 4 MB |
 | Dfam's curated families, 30,646 in Dfam 4.0 | <https://www.dfam.org/releases/current/families/> | 31 MB | 81 MB |
 | The protein library (below) | InterPro, and your RepeatPeps.lib | 130 small requests | 240 MB |
 
 They go under `~/.teaid/`, or `$TEAID_CACHE` when that is set. TE-Aid checks the
-RMBlast package against a SHA-256 recorded in
+RMBlast and BATH packages against SHA-256 checksums recorded in
 [`teaid/tools.py`](teaid/tools.py), test-runs each program it keeps, and checks
 Dfam's file against the md5 Dfam publishes beside it.
 
@@ -113,6 +109,10 @@ nothing.
   macOS arm64 only. Elsewhere TE-Aid uses the BLAST+ programs and `rmblastn`
   found on `PATH`. Without `rmblastn` it leaves the known-TE rows out and says
   so.
+- **BATH on Linux:** the BATH 2.0.0-rc9 builds for Linux need glibc 2.43 or
+  later. RHEL 9 has 2.34 and Ubuntu 24.04 has 2.39. Where they do not run, TE-Aid uses a
+  `bathsearch` on `PATH`, which you can build from the BATH source or install
+  from bioconda.
 - **A failed install:** when a download fails, or a downloaded program does not
   run on the machine, TE-Aid warns, falls back to `PATH`, and does not download
   again until you run `teaid --setup`.
@@ -422,7 +422,7 @@ teaid: error [no-family]: family 'x' not in families.fa
 
 Parse the slug, not the prose. Only code 1, an uncaught exception, carries no
 slug. **Exit 0 does not mean a complete sheet:** a missing
-`blastn`, `getorf` or `bathsearch` drops the affected panel with a
+program that TE-Aid can neither find nor install drops the affected panel with a
 `teaid: warning: …` line and still exits 0. Callers that need a full sheet must
 check stderr for warnings.
 
@@ -467,8 +467,8 @@ should end with exactly:
 ltr-1_family-65: 13 copies (16 annotation rows), 1 full length, consensus 2,092 bp, terminal-repeat candidates: 1 LTR-like, 1 TIR-like
 ```
 
-If BATH is not on `PATH` you also get `warning: protein row skipped: …` and still
-exit 0 — that is the fail-soft contract working, not a broken tree.
+If BATH cannot be found or installed you also get `warning: protein row skipped: …`
+and still exit 0 — that is the fail-soft contract working, not a broken tree.
 
 Test data used during development comes from the
 [GenomeArk systematic repeat annotations](https://genomeark.s3.amazonaws.com/index.html?prefix=downstream_analyses/repeats/systematic_annotations/RepeatModeler-v2.0.8/)

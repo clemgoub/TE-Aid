@@ -381,12 +381,13 @@ We chose the two tier-2 rules after the run, on its own hits.
   FamDB and no `--species`: searching all 30,646 families of Dfam 4.0 took
   0.3 to 17 s per consensus in the first tests.
 - **Any dependency of TE-Aid is delivered with it or installed by it**
-  (maintainer, 2026-11-24). RMBlast is the first to follow the rule:
-  `teaid/rmblast.py` pins a release from repeatmasker.org/rmblast and installs
-  it. `comparison.matrix`, from RepeatModeler, ships in `teaid/data/matrices/`;
-  the maintainer confirmed that this raises no licensing issue. BLAST+, EMBOSS
-  and BATH are still installed by the user, and moving them under the rule is
-  open.
+  (maintainer, 2026-11-24). `teaid/tools.py` pins a release of RMBlast from
+  repeatmasker.org/rmblast and installs it, and TE-Aid takes its BLAST+
+  programs from the same package. Since 2026-12-14 it also installs BATH
+  2.0.0-rc9 from the BATH GitHub releases (the maintainer chose rc9).
+  `comparison.matrix`, from RepeatModeler, ships in `teaid/data/matrices/`; the
+  maintainer confirmed that this raises no licensing issue. EMBOSS is still
+  installed by the user.
 
 *Superseded plan, kept for the record:*
 

@@ -423,8 +423,9 @@ better terminal-repeat heuristic, a panel that any curator would want.
 | TSD detection, `#=GF TD` output | the flank-analysis path; work-order step 9 |
 
 Panel 5's **protein** row ships: ORFs from `getorf` with frameshift-aware domain
-hits from `bathsearch`. It needs BATH and EMBOSS on `PATH`; without them the row
-is dropped with a warning and the run still exits 0.
+hits from `bathsearch`. TE-Aid installs BATH itself; `getorf` must be on `PATH`.
+Without BATH, TE-Aid drops the protein row with a warning; without `getorf`, it
+drops the ORF track. Either way the run exits 0.
 
 **Panel 7's input hook is deliberately unspecified.** It needs the source
 library entries a rebuilt consensus came from, which only a producer has. When
